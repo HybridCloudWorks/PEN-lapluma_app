@@ -1,6 +1,6 @@
 import Foundation
 
-/// A LaPluma session token as `POST /auth/token` returns it: an RS256 JWT the app treats as
+/// A Foliocliq session token as `POST /auth/token` returns it: an RS256 JWT the app treats as
 /// opaque, valid for one hour. It lives only in memory, never in a URL, a log, or `UserDefaults`.
 public struct SessionCredential: Sendable, Equatable {
     public let accessToken: String

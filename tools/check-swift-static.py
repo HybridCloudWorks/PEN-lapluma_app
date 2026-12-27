@@ -168,8 +168,8 @@ def main() -> int:
         used_app_keys: set[str] = set()
         for path in sorted(app.rglob("*.swift")):
             src = path.read_text(encoding="utf-8")
-            used_app_keys |= set(re.findall(rf'LaPlumaString\(\s*{SWIFT_STRING}', src))
-            used_app_keys |= set(re.findall(rf'LaPlumaFormat\(\s*{SWIFT_STRING}', src))
+            used_app_keys |= set(re.findall(rf'FoliocliqString\(\s*{SWIFT_STRING}', src))
+            used_app_keys |= set(re.findall(rf'FoliocliqFormat\(\s*{SWIFT_STRING}', src))
             for pattern in APP_LOCALIZED_LITERAL_PATTERNS:
                 for match in re.finditer(pattern, src):
                     key = match.group(1)
@@ -180,7 +180,7 @@ def main() -> int:
                     if "\\(" in key:
                         issues.append(
                             f"{path}:{line}: interpolated applicant-facing copy bypasses "
-                            "plural/format localization — use LaPlumaFormat"
+                            "plural/format localization — use FoliocliqFormat"
                         )
                     else:
                         used_app_keys.add(key)

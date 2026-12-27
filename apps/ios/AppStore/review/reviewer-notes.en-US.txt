@@ -1,12 +1,12 @@
 Testing Instructions for App Reviewer:
 
 1. Authentication & Onboarding:
-LaPluma signs organization staff in with their institution's single sign-on. The demo account uses Microsoft Entra ID; its user name and password are in the Sign-In Information above.
+Foliocliq signs organization staff in with their institution's single sign-on. The demo account uses Microsoft Entra ID; its user name and password are in the Sign-In Information above.
 To sign in:
 - Tap "Sign in" on the welcome screen. If asked for an account type, choose "Organization".
 - Work email: enter the user name from Sign-In Information.
 - Tap "Sign in with Microsoft Entra ID".
-- iOS asks to allow LaPluma to use the sign-in website; tap "Continue".
+- iOS asks to allow Foliocliq to use the sign-in website; tap "Continue".
 - On the Microsoft page, enter the password from Sign-In Information. If asked "Stay signed in?", tap "Yes".
 - The app opens the organization's workspace.
 Sessions last one hour. When one ends during use, the app signs in again through the same Microsoft session: tap "Continue" on the iOS prompt; no password is needed.
@@ -20,6 +20,6 @@ Alternatively, tap "Create account" on the welcome screen, enter any email (e.g.
 - Accessibility & Bilingual Support: Fully supports Dynamic Type, high contrast tokens, and bilingual (English/Spanish) localization.
 
 3. Legal & Regulatory Notice:
-LaPluma is an organizational and documentation workflow tool; it is not a law firm and does not provide legal advice.
+Foliocliq is an organizational and documentation workflow tool; it is not a law firm and does not provide legal advice.
 
 If you have any questions during review, please contact the developer via the phone number or email provided in App Store Connect.

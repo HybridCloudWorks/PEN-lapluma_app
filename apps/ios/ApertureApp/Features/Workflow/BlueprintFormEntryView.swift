@@ -53,7 +53,7 @@ struct BlueprintFormEntryView: View {
                         ProgressView()
                             .progressViewStyle(.circular)
                     } else {
-                        Text(LaPlumaString("blueprint.entry.commit"))
+                        Text(FoliocliqString("blueprint.entry.commit"))
                             .font(Aperture.Typography.body.weight(.medium))
                     }
                 }
@@ -82,7 +82,7 @@ struct BlueprintFormEntryView: View {
                         values.merge(conflict.serverValues) { _, new in new }
                         showConflictSheet = false
                         activeConflict = nil
-                        statusMessage = LaPlumaString("blueprint.conflict.acceptServer")
+                        statusMessage = FoliocliqString("blueprint.conflict.acceptServer")
                         session.dataDidChange()
                     },
                     onDismiss: {
@@ -101,14 +101,14 @@ struct BlueprintFormEntryView: View {
             VStack(alignment: .leading, spacing: Aperture.Spacing.s) {
                 if let url = g.officialInstructionsUrl {
                     Link(destination: url) {
-                        Label(LaPlumaString("blueprint.guidance.officialInstructions"), systemImage: "arrow.up.right.square")
+                        Label(FoliocliqString("blueprint.guidance.officialInstructions"), systemImage: "arrow.up.right.square")
                     }
                     .font(Aperture.Typography.body.weight(.medium))
                 }
 
                 if let citationUrl = g.feeScheduleCitationUrl {
                     Link(destination: citationUrl) {
-                        Label(LaPlumaString("blueprint.guidance.feeCitation"), systemImage: "dollarsign.circle")
+                        Label(FoliocliqString("blueprint.guidance.feeCitation"), systemImage: "dollarsign.circle")
                     }
                     .font(Aperture.Typography.body.weight(.medium))
                 }
@@ -123,7 +123,7 @@ struct BlueprintFormEntryView: View {
                     HStack {
                         Image(systemName: "building.columns.fill")
                             .foregroundStyle(Aperture.Palette.actionBlue)
-                        Text(LaPlumaString("blueprint.guidance.institutionNotes"))
+                        Text(FoliocliqString("blueprint.guidance.institutionNotes"))
                             .font(Aperture.Typography.caption)
                             .foregroundStyle(.secondary)
                     }
@@ -133,7 +133,7 @@ struct BlueprintFormEntryView: View {
             }
             .padding(Aperture.Spacing.xs)
         } header: {
-            Text(LaPlumaString("blueprint.guidance.header"))
+            Text(FoliocliqString("blueprint.guidance.header"))
         }
     }
 
@@ -167,7 +167,7 @@ struct BlueprintFormEntryView: View {
                             ApertureHaptics.impact(.light)
                             repeatedCounts[section.sectionId] = count + 1
                         } label: {
-                            Label(LaPlumaString("blueprint.entry.repeatableAdd"), systemImage: "plus.circle")
+                            Label(FoliocliqString("blueprint.entry.repeatableAdd"), systemImage: "plus.circle")
                         }
                     }
 
@@ -176,7 +176,7 @@ struct BlueprintFormEntryView: View {
                             ApertureHaptics.impact(.medium)
                             repeatedCounts[section.sectionId] = count - 1
                         } label: {
-                            Label(LaPlumaString("blueprint.entry.repeatableRemove"), systemImage: "minus.circle")
+                            Label(FoliocliqString("blueprint.entry.repeatableRemove"), systemImage: "minus.circle")
                         }
                     }
                 }
@@ -254,7 +254,7 @@ struct BlueprintFormEntryView: View {
                 }
             }
         } header: {
-            Text(LaPlumaString("blueprint.guidance.evidenceChecklist"))
+            Text(FoliocliqString("blueprint.guidance.evidenceChecklist"))
         }
     }
 
@@ -289,16 +289,16 @@ struct BlueprintFormEntryView: View {
             )
             ApertureHaptics.feedback(.success)
             if result.invalidatedApproval {
-                statusMessage = LaPlumaString("blueprint.entry.approvalInvalidated")
+                statusMessage = FoliocliqString("blueprint.entry.approvalInvalidated")
             } else if result.reopenedReview {
-                statusMessage = LaPlumaString("blueprint.entry.reviewReopened")
+                statusMessage = FoliocliqString("blueprint.entry.reviewReopened")
             } else {
-                statusMessage = LaPlumaString("blueprint.entry.committed")
+                statusMessage = FoliocliqString("blueprint.entry.committed")
             }
             session.dataDidChange()
         } catch let problem as ProblemDetails where problem.status == 412 {
             ApertureHaptics.feedback(.error)
-            statusMessage = LaPlumaString("blueprint.entry.conflictDetected")
+            statusMessage = FoliocliqString("blueprint.entry.conflictDetected")
             activeConflict = ConflictDetails(
                 sectionId: sectionId,
                 baseRevision: baseRev,
@@ -308,7 +308,7 @@ struct BlueprintFormEntryView: View {
             showConflictSheet = true
         } catch {
             ApertureHaptics.feedback(.error)
-            statusMessage = LaPlumaString("The section changed elsewhere. Reload before committing.")
+            statusMessage = FoliocliqString("The section changed elsewhere. Reload before committing.")
         }
     }
 }
@@ -324,7 +324,7 @@ struct ConflictResolutionSheet: View {
         NavigationStack {
             List {
                 Section {
-                    Text(LaPlumaString("blueprint.conflict.explanation"))
+                    Text(FoliocliqString("blueprint.conflict.explanation"))
                         .font(Aperture.Typography.body)
                         .foregroundStyle(.secondary)
                 }
@@ -335,7 +335,7 @@ struct ConflictResolutionSheet: View {
                             Text(verbatim: key)
                                 .font(Aperture.Typography.body.weight(.medium))
                             HStack {
-                                Text(LaPlumaString("blueprint.conflict.localVersion"))
+                                Text(FoliocliqString("blueprint.conflict.localVersion"))
                                     .foregroundStyle(.secondary)
                                 Spacer()
                                 Text(verbatim: conflict.localValues[key] ?? "")
@@ -345,29 +345,29 @@ struct ConflictResolutionSheet: View {
                         }
                     }
                 } header: {
-                    Text(LaPlumaString("blueprint.conflict.localVersion"))
+                    Text(FoliocliqString("blueprint.conflict.localVersion"))
                 }
 
                 Section {
                     Button {
                         onKeepLocal()
                     } label: {
-                        Text(LaPlumaString("blueprint.conflict.keepLocal"))
+                        Text(FoliocliqString("blueprint.conflict.keepLocal"))
                             .font(Aperture.Typography.body.weight(.medium))
                     }
 
                     Button {
                         onAcceptServer()
                     } label: {
-                        Text(LaPlumaString("blueprint.conflict.acceptServer"))
+                        Text(FoliocliqString("blueprint.conflict.acceptServer"))
                             .font(Aperture.Typography.body.weight(.medium))
                     }
                 }
             }
-            .navigationTitle(LaPlumaString("blueprint.conflict.title"))
+            .navigationTitle(FoliocliqString("blueprint.conflict.title"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(LaPlumaString("blueprint.conflict.close")) {
+                    Button(FoliocliqString("blueprint.conflict.close")) {
                         onDismiss()
                     }
                 }

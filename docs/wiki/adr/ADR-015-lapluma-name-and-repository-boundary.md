@@ -6,6 +6,9 @@ title: "ADR-015 — LaPluma identity and two-repository boundary"
 
 **Status:** Accepted · **Date:** 2026-08-02 · **Decider:** Product owner
 
+> **Product name superseded 2026-12-27** by [ADR-020](ADR-020-foliocliq-product-name.md): the
+> product is now Foliocliq. The repository boundary below still applies.
+
 ## Decision
 
 - The user-facing product name is **LaPluma** and its domain is `lapluma.ai`.

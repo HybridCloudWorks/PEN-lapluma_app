@@ -7,13 +7,13 @@ remediation, documentation, or handoff work in `PEN-lapluma_app`.
 
 ## 1. The tracking files and what each one is for
 
-Three files and the private LaPluma project boards carry the state of review
+Three files and the private Foliocliq project boards carry the state of review
 work. They answer different questions; do not merge or duplicate them.
 
 | Where | Answers | Lifecycle |
 |---|---|---|
 | `docs/project/CODE_REVIEW.md` | *What was wrong?* — findings with `file:line` evidence, severity, and a concrete failure scenario | Point-in-time record. Do not rewrite history; annotate status instead |
-| Private LaPluma project boards (formerly `TODO.md`) | *What are we doing about it, and where does it stand?* — tasks with priority, category, status, resolution | Living. The place to look for "what is left" |
+| Private Foliocliq project boards (formerly `TODO.md`) | *What are we doing about it, and where does it stand?* — tasks with priority, category, status, resolution | Living. The place to look for "what is left" |
 | `docs/project/REVIEW.md` | *What is needed from the user?* — blockers `R-n` an engineer cannot clear alone | Living. Shrinks as blockers are cleared |
 | `CHANGELOG.md` | *What shipped?* — Keep a Changelog format | Living |
 
@@ -37,7 +37,7 @@ sit in a file whose premise is "this needs the owner".
 ## 2. Triage routing — findings must land in the tracking files
 
 Any issue, risk, debt, bug, follow-up, question, dependency, or blocker
-discovered during any task must be recorded on the private LaPluma project
+discovered during any task must be recorded on the private Foliocliq project
 boards or in `docs/project/REVIEW.md`.
 **These always take priority as the destination for triage output.**
 
@@ -173,7 +173,7 @@ because these rules were not followed.
   must never reach a user (debug scaffolding), use `Text(verbatim:)` rather than
   adding the string to the localization tables.
 - Internal Swift module and target names may keep the `Aperture` codename per
-  ADR-015; **user-visible surfaces must say LaPluma**.
+  ADR-015; **user-visible surfaces must say Foliocliq** (ADR-020).
 - No third-party dependencies in `ApertureKit` — `Package.swift` declares
   `dependencies: []` and this is enforced deliberately.
 - Never commit credentials, production endpoints, or Apple key material.

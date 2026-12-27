@@ -23,10 +23,10 @@ struct FolderView: View {
 
         var title: String {
             switch self {
-            case .people: LaPlumaString("People")
-            case .documents: LaPlumaString("Documents")
-            case .cases: LaPlumaString("Cases")
-            case .access: LaPlumaString("Access")
+            case .people: FoliocliqString("People")
+            case .documents: FoliocliqString("Documents")
+            case .cases: FoliocliqString("Cases")
+            case .access: FoliocliqString("Access")
             }
         }
     }
@@ -63,7 +63,7 @@ struct FolderView: View {
                 }
             }
         }
-        .navigationTitle(loadState.value?.folder.name ?? LaPlumaString("Folder"))
+        .navigationTitle(loadState.value?.folder.name ?? FoliocliqString("Folder"))
         .task(id: session.dataRevision) { await load() }
         .sheet(isPresented: $isAddingPerson) {
             AddPersonView(
@@ -239,7 +239,7 @@ struct DocumentDetailView: View {
                     "Type",
                     value: document.documentClass.map {
                         ApertureString(String.LocalizationValue($0.localizationKey))
-                    } ?? LaPlumaString("Not yet classified")
+                    } ?? FoliocliqString("Not yet classified")
                 )
                 if let band = document.classificationBand {
                     Label(
@@ -390,7 +390,7 @@ private struct DocumentClassificationView: View {
             Button("Cancel", role: .cancel) {}
             Button("Keep sealed", role: .destructive) { save(.sealedMedical) }
         } message: {
-            Text("We will store possession only. LaPluma will never preview, read, or extract this document, and this cannot be undone.")
+            Text("We will store possession only. Foliocliq will never preview, read, or extract this document, and this cannot be undone.")
         }
     }
 
@@ -407,7 +407,7 @@ private struct DocumentClassificationView: View {
                 errorMessage = problem.title
                 isSaving = false
             } catch {
-                errorMessage = LaPlumaString("We couldn't save that document type. Try again.")
+                errorMessage = FoliocliqString("We couldn't save that document type. Try again.")
                 isSaving = false
             }
         }

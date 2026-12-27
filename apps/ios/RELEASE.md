@@ -1,4 +1,4 @@
-# LaPluma iOS release runbook
+# Foliocliq iOS release runbook
 
 The repository can produce and validate an unsigned Release archive without Apple
 credentials. Uploading to TestFlight remains intentionally blocked until the values in

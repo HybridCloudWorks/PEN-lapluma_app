@@ -1,4 +1,4 @@
-# LaPluma — iOS applicant app
+# Foliocliq — iOS applicant app
 
 > ## Verified mobile vertical slice
 >

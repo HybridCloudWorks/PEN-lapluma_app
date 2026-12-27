@@ -15,8 +15,8 @@ enum StubPackageArtifactFactory {
 
         var mediaBox = CGRect(x: 0, y: 0, width: 612, height: 792)
         let metadata = [
-            kCGPDFContextTitle as String: "LaPluma internal demo package",
-            kCGPDFContextCreator as String: "LaPluma local fixture"
+            kCGPDFContextTitle as String: "Foliocliq internal demo package",
+            kCGPDFContextCreator as String: "Foliocliq local fixture"
         ] as CFDictionary
         guard let context = CGContext(consumer: consumer, mediaBox: &mediaBox, metadata) else {
             throw artifactError()
@@ -70,7 +70,7 @@ enum StubPackageArtifactFactory {
                 : "-"
         }
         return PackageArtifact(
-            fileName: "LaPluma-Package-\(String(safeID)).pdf",
+            fileName: "Foliocliq-Package-\(String(safeID)).pdf",
             mimeType: "application/pdf",
             pageCount: renderedPageCount,
             contentSHA256: CapturePayloadProcessor.sha256(of: data),

@@ -74,7 +74,7 @@ class ContractCompatibilityTests(unittest.TestCase):
         self.assertTrue(OPENAPI_PATH.exists(), f"OpenAPI contract missing at {OPENAPI_PATH}")
         text = OPENAPI_PATH.read_text(encoding="utf-8")
         self.assertTrue(text.startswith("openapi: 3.1.0\n"), "Must declare openapi: 3.1.0 on first line")
-        self.assertIn("title: LaPluma Document Library API", text)
+        self.assertIn("title: Foliocliq Document Library API", text)
         self.assertIn("version: 0.2.0", text)
         self.assertIn('servers: [{url: "https://api.example.invalid/v1"}]', text)
         self.assertIn("bearerFormat: opaque-session", text)

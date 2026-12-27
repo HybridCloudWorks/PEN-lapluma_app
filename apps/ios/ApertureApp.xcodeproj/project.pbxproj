@@ -12,7 +12,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		A10000000000000000000010 /* LaPluma.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LaPluma.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000010 /* Foliocliq.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Foliocliq.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A20000000000000000000010 /* ApertureAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ApertureAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -79,7 +79,7 @@
 		A10000000000000000000014 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A10000000000000000000010 /* LaPluma.app */,
+				A10000000000000000000010 /* Foliocliq.app */,
 				A20000000000000000000010 /* ApertureAppUITests.xctest */,
 			);
 			name = Products;
@@ -118,7 +118,7 @@
 				A10000000000000000000033 /* ApertureUI */,
 			);
 			productName = ApertureApp;
-			productReference = A10000000000000000000010 /* LaPluma.app */;
+			productReference = A10000000000000000000010 /* Foliocliq.app */;
 			productType = "com.apple.product-type.application";
 		};
 		A20000000000000000000020 /* ApertureAppUITests */ = {
@@ -209,7 +209,7 @@
 			IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 			MARKETING_VERSION = 0.2.0;
 			PRODUCT_BUNDLE_IDENTIFIER = app.aperture.mobile;
-			PRODUCT_NAME = LaPluma;
+			PRODUCT_NAME = Foliocliq;
 			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 			SUPPORTS_MACCATALYST = NO;
 			SWIFT_EMIT_LOC_STRINGS = YES;
@@ -234,7 +234,7 @@
 			IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 			MARKETING_VERSION = 0.2.0;
 			PRODUCT_BUNDLE_IDENTIFIER = app.aperture.mobile;
-			PRODUCT_NAME = LaPluma;
+			PRODUCT_NAME = Foliocliq;
 			SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 			SUPPORTS_MACCATALYST = NO;
 			SWIFT_EMIT_LOC_STRINGS = YES;

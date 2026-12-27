@@ -498,7 +498,7 @@ final class AppSession {
 enum ExportScratch {
     static var directoryURL: URL {
         FileManager.default.temporaryDirectory
-            .appending(path: "LaPluma-Exports", directoryHint: .isDirectory)
+            .appending(path: "Foliocliq-Exports", directoryHint: .isDirectory)
     }
 
     /// A URL inside a fresh subdirectory. Callers write with complete protection and

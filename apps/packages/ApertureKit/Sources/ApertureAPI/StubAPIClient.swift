@@ -431,7 +431,7 @@ public actor StubAPIClient: ApertureAPIClient {
                 type: "https://api.aperture.app/problems/attestation-required",
                 title: "You need to confirm you chose these forms",
                 status: 422,
-                detail: "LaPluma cannot select a form package on your behalf."
+                detail: "Foliocliq cannot select a form package on your behalf."
             )
         }
         guard let package = storage.catalog.first(where: { $0.packageCode == packageCode }) else {
@@ -1483,7 +1483,7 @@ public actor StubAPIClient: ApertureAPIClient {
                 mismatches: 0
             ),
             preparer: PreparerAttribution(
-                organizationName: "Prepared with LaPluma",
+                organizationName: "Prepared with Foliocliq",
                 verificationStatus: "UNREPRESENTED",
                 verificationType: nil
             ),

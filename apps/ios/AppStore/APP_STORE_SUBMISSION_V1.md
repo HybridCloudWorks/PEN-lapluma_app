@@ -6,7 +6,7 @@ This document tracks all version-bound metadata, review account credentials, tes
 
 ## 1. App Information & Store Metadata (English - U.S.)
 
-- **App Name**: `LaPluma`
+- **App Name**: `Foliocliq`
 - **Subtitle**: `Immigration Paperwork & Forms` *(or Leave Empty)*
 - **Primary Language**: `English (U.S.)`
 - **Secondary Language**: `Spanish (Mexico)` / `Spanish (Latin America)`
@@ -22,13 +22,13 @@ Bring forms, documents, and missing answers into one clear, accessible workspace
 
 ### Description *(Max 4,000 characters)*
 ```text
-LaPluma helps you organize forms, supporting documents, and the questions that still need your attention.
+Foliocliq helps you organize forms, supporting documents, and the questions that still need your attention.
 
 Keep related paperwork together, scan paperwork, choose an image, or open files, and see clear next steps in one place. Color, icons, and plain-language status cards help distinguish required actions, helpful information, and items that need review.
 
 Choose how you answer missing questions: chat, voice, or structured typing. Review extracted information against its source before you confirm it, and keep a visible history when a value changes.
 
-LaPluma is an organization and documentation tool. It is not a law firm, does not provide legal advice, and does not promise an application outcome. Always review official instructions and your completed materials before filing.
+Foliocliq is an organization and documentation tool. It is not a law firm, does not provide legal advice, and does not promise an application outcome. Always review official instructions and your completed materials before filing.
 
 Accessibility features include Dynamic Type support, large touch targets, semantic status cues, Spanish navigation for the core journey, and a voice-first accessibility profile.
 ```
@@ -56,13 +56,13 @@ Reúne formularios, documentos y respuestas pendientes en un espacio claro y acc
 
 ### Description (Descripción)
 ```text
-LaPluma le ayuda a organizar formularios, documentos de respaldo y las preguntas que aún requieren su atención.
+Foliocliq le ayuda a organizar formularios, documentos de respaldo y las preguntas que aún requieren su atención.
 
 Mantenga los papeles relacionados juntos, escanee documentos, elija una foto o abra archivos, y vea los siguientes pasos con claridad en un solo lugar. El color, los íconos y las tarjetas de estado en lenguaje sencillo ayudan a distinguir las acciones obligatorias, la información útil y los elementos por revisar.
 
 Elija cómo responder las preguntas pendientes: chat, voz o escritura estructurada. Revise la información extraída frente a su documento de origen antes de confirmarla y conserve un historial visible de cualquier cambio.
 
-LaPluma es una herramienta de organización y documentación. No es un bufete de abogados, no brinda asesoría legal y no garantiza el resultado de ninguna solicitud. Revise siempre las instrucciones oficiales y sus materiales completos antes de presentarlos.
+Foliocliq es una herramienta de organización y documentación. No es un bufete de abogados, no brinda asesoría legal y no garantiza el resultado de ninguna solicitud. Revise siempre las instrucciones oficiales y sus materiales completos antes de presentarlos.
 
 Las funciones de accesibilidad incluyen compatibilidad con Tamaño Dinámico, áreas táctiles amplias, señales semánticas de estado, navegación en español para el recorrido principal y un perfil de accesibilidad centrado en voz.
 ```
@@ -95,12 +95,12 @@ documentos,formularios,trámites,organizador,papeles,escáner,archivos,solicitud
 Testing Instructions for App Reviewer:
 
 1. Authentication & Onboarding:
-LaPluma signs organization staff in with their institution's single sign-on. The demo account uses Microsoft Entra ID; its user name and password are in the Sign-In Information above.
+Foliocliq signs organization staff in with their institution's single sign-on. The demo account uses Microsoft Entra ID; its user name and password are in the Sign-In Information above.
 To sign in:
 - Tap "Sign in" on the welcome screen. If asked for an account type, choose "Organization".
 - Work email: enter the user name from Sign-In Information.
 - Tap "Sign in with Microsoft Entra ID".
-- iOS asks to allow LaPluma to use the sign-in website; tap "Continue".
+- iOS asks to allow Foliocliq to use the sign-in website; tap "Continue".
 - On the Microsoft page, enter the password from Sign-In Information. If asked "Stay signed in?", tap "Yes".
 - The app opens the organization's workspace.
 Sessions last one hour. When one ends during use, the app signs in again through the same Microsoft session: tap "Continue" on the iOS prompt; no password is needed.
@@ -114,7 +114,7 @@ Alternatively, tap "Create account" on the welcome screen, enter any email (e.g.
 - Accessibility & Bilingual Support: Fully supports Dynamic Type, high contrast tokens, and bilingual (English/Spanish) localization.
 
 3. Legal & Regulatory Notice:
-LaPluma is an organizational and documentation workflow tool; it is not a law firm and does not provide legal advice.
+Foliocliq is an organizational and documentation workflow tool; it is not a law firm and does not provide legal advice.
 
 If you have any questions during review, please contact the developer via the phone number or email provided above.
 ```

@@ -224,7 +224,7 @@ compliance constraints.
 
 **Layout (iPhone).** Logo · "Welcome back" · large primary button **Sign in with Face ID** ·
 secondary text link *Use a code sent to my email* · footer link *Trouble signing in?* ·
-persistent one-line footer: *LaPluma is not a law firm and does not give legal advice.*
+persistent one-line footer: *Foliocliq is not a law firm and does not give legal advice.*
 
 **Interactions.** Primary triggers the platform authenticator. On success, restore last screen. On
 failure, an inline explanation (not a modal) and the fallback remains visible. Five failures in
@@ -696,7 +696,7 @@ accessible disclosure. Reviewer/approver mode is read-only.
 **Private Relay.** Eligible evidence actions explain the privacy boundary before creation. The
 one-time credential screen keeps `Share link` and `Copy code` separate and explicitly tells the user
 not to send them in one message. Status and received-document review are authenticated. The public
-locked surface says only that a LaPluma user requested one document. The requested label appears
+locked surface says only that a Foliocliq user requested one document. The requested label appears
 only after the code succeeds. No case, person, package, form, counter, or other document is visible.
 Five failures lock, 72 hours expires, and one upload ends the recipient flow. The Debug recipient
 harness is simulator-only and absent from Release.

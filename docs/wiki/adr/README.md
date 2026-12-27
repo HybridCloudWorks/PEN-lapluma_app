@@ -24,11 +24,12 @@ mind produces a new ADR that supersedes it.
 | [ADR-012](ADR-012-no-third-party-client-sdks.md) | No third-party SDKs in the client | Accepted | — |
 | [ADR-013](ADR-013-alpha-02-platform-boundaries.md) | Alpha 0.2 platform and form-processing boundaries | Accepted | Clarifies ADR-003–009 |
 | [ADR-014](ADR-014-delivery-anchored-retention.md) | Delivery-anchored case retention | Proposed | Pending approval to supersede conflicting retention rules |
-| [ADR-015](ADR-015-lapluma-name-and-repository-boundary.md) | LaPluma identity and two-repository boundary | Accepted | — |
+| [ADR-015](ADR-015-lapluma-name-and-repository-boundary.md) | LaPluma identity and two-repository boundary | Accepted; product name superseded | ADR-020 |
 | [ADR-016](ADR-016-role-adaptive-platform-boundaries.md) | Role-adaptive platform boundaries | Accepted | — |
 | [ADR-017](ADR-017-isolated-demo-tenancy.md) | Isolated demo tenancy | Accepted | — |
 | [ADR-018](ADR-018-public-evidence-relay-capability.md) | Public evidence relay as an upload-only capability | Accepted | — |
 | [ADR-019](ADR-019-lean-gcp-document-library.md) | Lean GCP and reusable Document Library | Accepted target; implementation planned | Supersedes ADR-005/006 placement and conflicting cloud assumptions |
+| [ADR-020](ADR-020-foliocliq-product-name.md) | Foliocliq is the product name | Accepted | The product name in ADR-015 |
 
 ## Template
 

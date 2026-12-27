@@ -43,7 +43,7 @@ struct ChatInterviewView: View {
                         } else if let failure = model.failure {
                             VStack(alignment: .leading, spacing: Aperture.Spacing.s) {
                                 Label(
-                                    LaPlumaString(failure == .sendFailed ? "interview.sendFailed" : "interview.startFailed"),
+                                    FoliocliqString(failure == .sendFailed ? "interview.sendFailed" : "interview.startFailed"),
                                     systemImage: "exclamationmark.triangle.fill"
                                 )
                                     .font(Aperture.Typography.caption)
@@ -96,7 +96,7 @@ struct ChatInterviewView: View {
                         || model.isSending
                         || model.budgetExhausted
                 )
-                .accessibilityLabel(LaPlumaString("Send"))
+                .accessibilityLabel(FoliocliqString("Send"))
             }
             .padding(Aperture.Spacing.m)
 
@@ -119,7 +119,7 @@ struct ChatInterviewView: View {
         NavigationLink {
             StructuredQuestionsView(caseID: caseID, batchID: batchID, personID: personID)
         } label: {
-            Label(LaPlumaString("interview.useQuestionnaire"), systemImage: "list.bullet.clipboard")
+            Label(FoliocliqString("interview.useQuestionnaire"), systemImage: "list.bullet.clipboard")
         }
         .buttonStyle(.bordered)
         .accessibilityIdentifier("chat-questionnaire-fallback")
@@ -179,7 +179,7 @@ struct TurnBubble: View {
                 HStack(spacing: Aperture.Spacing.xs) {
                     Image(systemName: "checkmark.circle.fill")
                         .foregroundStyle(Aperture.Palette.positive)
-                    Text(LaPlumaString("interview.savedToApplication"))
+                    Text(FoliocliqString("interview.savedToApplication"))
                         .font(Aperture.Typography.caption)
                         .foregroundStyle(Aperture.Palette.positive)
                     Text(confirmedValue)
@@ -308,7 +308,7 @@ struct VoiceWaveformView: View {
         }
         .frame(height: 70)
         .accessibilityLabel(
-            isListening ? LaPlumaString("voice.listening") : (isSpeaking ? LaPlumaString("voice.speaking") : LaPlumaString("voice.idle"))
+            isListening ? FoliocliqString("voice.listening") : (isSpeaking ? FoliocliqString("voice.speaking") : FoliocliqString("voice.idle"))
         )
     }
 }
@@ -380,7 +380,7 @@ private struct VoiceControlsView: View {
     var body: some View {
         VStack(spacing: Aperture.Spacing.m) {
             if state == .permissionDenied {
-                Label(LaPlumaString("voice.permissionRequired"), systemImage: "mic.slash.fill")
+                Label(FoliocliqString("voice.permissionRequired"), systemImage: "mic.slash.fill")
                     .font(Aperture.Typography.caption)
                     .apertureStatusSurface(.critical)
             }
@@ -398,7 +398,7 @@ private struct VoiceControlsView: View {
 
             HStack(spacing: Aperture.Spacing.m) {
                 Button(action: onRepeatTap) {
-                    Label(LaPlumaString("voice.repeatQuestion"), systemImage: "arrow.clockwise")
+                    Label(FoliocliqString("voice.repeatQuestion"), systemImage: "arrow.clockwise")
                 }
                 .buttonStyle(.bordered)
                 .disabled(state == .speaking || state == .listening || !hasTurns)
@@ -422,13 +422,13 @@ private struct VoiceBudgetView: View {
         Group {
             if let budget {
                 if budget.isWaived {
-                    Label(LaPlumaString("No voice time limit"), systemImage: "infinity")
+                    Label(FoliocliqString("No voice time limit"), systemImage: "infinity")
                         .font(Aperture.Typography.caption)
                         .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
                         .accessibilityIdentifier("voice-budget-waived")
                 } else {
                     let mins = (budget.secondsRemaining + 59) / 60
-                    Text(LaPlumaFormat("interview.voiceMinutesRemaining", mins))
+                    Text(FoliocliqFormat("interview.voiceMinutesRemaining", mins))
                         .font(Aperture.Typography.caption)
                         .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
                 }
@@ -501,7 +501,7 @@ struct VoiceInterviewView: View {
             DisclosureFooter()
         }
         .padding(Aperture.Spacing.l)
-        .navigationTitle(LaPlumaString("Speaking"))
+        .navigationTitle(FoliocliqString("Speaking"))
         .navigationBarTitleDisplayMode(.inline)
         .task {
             await startVoiceSession()
@@ -531,10 +531,10 @@ struct VoiceInterviewView: View {
 
     private var actionLabel: String {
         switch voice.state {
-        case .listening: return LaPlumaString("voice.finishSpeaking")
-        case .speaking: return LaPlumaString("voice.stopSpeaking")
-        case .processing: return LaPlumaString("voice.processing")
-        default: return LaPlumaString("voice.tapToSpeak")
+        case .listening: return FoliocliqString("voice.finishSpeaking")
+        case .speaking: return FoliocliqString("voice.stopSpeaking")
+        case .processing: return FoliocliqString("voice.processing")
+        default: return FoliocliqString("voice.tapToSpeak")
         }
     }
 
@@ -673,7 +673,7 @@ struct StructuredQuestionsView: View {
             updated.turns.append(contentsOf: turns)
             interview = updated
         } catch {
-            errorMessage = LaPlumaString("The questions could not be loaded. Try again.")
+            errorMessage = FoliocliqString("The questions could not be loaded. Try again.")
         }
     }
 
@@ -721,7 +721,7 @@ struct StructuredQuestionsView: View {
                 }
             }
         } catch {
-            errorMessage = LaPlumaString("Your answer could not be saved. Try again.")
+            errorMessage = FoliocliqString("Your answer could not be saved. Try again.")
         }
     }
 }

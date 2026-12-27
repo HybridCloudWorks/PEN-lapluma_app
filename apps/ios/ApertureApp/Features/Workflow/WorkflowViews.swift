@@ -19,10 +19,10 @@ struct CaseWorkspaceView: View {
                             HStack {
                                 Image(systemName: "exclamationmark.octagon.fill")
                                     .foregroundStyle(Aperture.Palette.actionRed)
-                                Text(LaPlumaString("blueprint.drift.warningTitle"))
+                                Text(FoliocliqString("blueprint.drift.warningTitle"))
                                     .font(Aperture.Typography.body.weight(.medium))
                                 Spacer()
-                                Text(LaPlumaString("blueprint.drift.quarantinedBadge"))
+                                Text(FoliocliqString("blueprint.drift.quarantinedBadge"))
                                     .font(Aperture.Typography.caption)
                                     .padding(.horizontal, Aperture.Spacing.xs)
                                     .padding(.vertical, 2)
@@ -30,7 +30,7 @@ struct CaseWorkspaceView: View {
                                     .foregroundStyle(Aperture.Palette.actionRed)
                                     .clipShape(Capsule())
                             }
-                            Text(LaPlumaString("blueprint.drift.warningDetail"))
+                            Text(FoliocliqString("blueprint.drift.warningDetail"))
                                 .font(Aperture.Typography.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -76,7 +76,7 @@ struct CaseWorkspaceView: View {
                 ApertureMessageView(.failed(messageKey: "error.generic"), action: (ApertureString("common.retry"), { Task { await model.load(api: session.api, caseID: caseID) } }))
             } else { ApertureLoadingView() }
         }
-        .navigationTitle(model.workspace?.summary.packageTitle ?? LaPlumaString("Case workspace"))
+        .navigationTitle(model.workspace?.summary.packageTitle ?? FoliocliqString("Case workspace"))
         .task(id: session.dataRevision) {
             await model.load(api: session.api, caseID: caseID)
             if let summary = model.workspace?.summary {
@@ -91,7 +91,7 @@ struct CaseWorkspaceView: View {
 private struct AssignmentRow: View {
     let role: String
     let memberID: UserID?
-    var body: some View { LabeledContent(role, value: memberID?.rawValue ?? LaPlumaString("Unassigned")) }
+    var body: some View { LabeledContent(role, value: memberID?.rawValue ?? FoliocliqString("Unassigned")) }
 }
 
 struct EvidenceInboxView: View {
@@ -139,7 +139,7 @@ struct FormSectionListView: View {
             NavigationLink { FormSectionEditor(caseID: caseID, section: section) } label: {
                 VStack(alignment: .leading) {
                     Text(section.title).font(Aperture.Typography.value)
-                    Text(LaPlumaFormat("workflow.sectionSummary", section.formNumber, section.fields.count)).font(Aperture.Typography.caption).foregroundStyle(.secondary)
+                    Text(FoliocliqFormat("workflow.sectionSummary", section.formNumber, section.fields.count)).font(Aperture.Typography.caption).foregroundStyle(.secondary)
                 }
             }
         }
@@ -166,7 +166,7 @@ struct FormSectionEditor: View {
                     VStack(alignment: .leading, spacing: Aperture.Spacing.xs) {
                         TextField(field.label, text: Binding(get: { values[field.path.rawValue] ?? "" }, set: { values[field.path.rawValue] = $0 }))
                         ForEach(field.references, id: \.self) { reference in
-                            Text(LaPlumaFormat("workflow.formReference", reference.formNumber, reference.page, reference.fieldName)).font(Aperture.Typography.caption).foregroundStyle(.secondary)
+                            Text(FoliocliqFormat("workflow.formReference", reference.formNumber, reference.page, reference.fieldName)).font(Aperture.Typography.caption).foregroundStyle(.secondary)
                         }
                     }
                 }
@@ -182,9 +182,9 @@ struct FormSectionEditor: View {
     private func commit() async {
         do {
             let result = try await session.api.commitSection(caseID: caseID, sectionID: section.id, baseRevision: section.revision, values: values, idempotencyKey: IdempotencyKey.make())
-            message = result.invalidatedApproval ? LaPlumaString("Approval invalidated; review reopened") : result.reopenedReview ? LaPlumaString("Review reopened") : LaPlumaString("Values committed")
+            message = result.invalidatedApproval ? FoliocliqString("Approval invalidated; review reopened") : result.reopenedReview ? FoliocliqString("Review reopened") : FoliocliqString("Values committed")
             session.dataDidChange()
-        } catch { message = LaPlumaString("The section changed elsewhere. Reload before committing.") }
+        } catch { message = FoliocliqString("The section changed elsewhere. Reload before committing.") }
     }
 }
 
@@ -198,7 +198,7 @@ struct ReviewerQueueView: View {
                     VStack(alignment: .leading, spacing: Aperture.Spacing.xs) {
                         Text(item.clientLabel).font(Aperture.Typography.value)
                         Text(item.caseSummary.packageTitle)
-                        Text(LaPlumaFormat("workflow.queueSummary", item.ageDays, item.blockerCount)).font(Aperture.Typography.caption).foregroundStyle(.secondary)
+                        Text(FoliocliqFormat("workflow.queueSummary", item.ageDays, item.blockerCount)).font(Aperture.Typography.caption).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -234,9 +234,9 @@ struct WorkforceReviewView: View {
         }
         .navigationTitle("Review")
     }
-    private func transition(_ state: CaseState, message successMessage: String.LocalizationValue) async { if (try? await session.api.transition(caseID: workspace.summary.id, to: state, idempotencyKey: IdempotencyKey.make())) != nil { message = LaPlumaString(successMessage); session.dataDidChange() } }
-    private func transitionToReview() async { if (try? await session.api.transition(caseID: workspace.summary.id, to: .inReview, idempotencyKey: IdempotencyKey.make())) != nil { message = LaPlumaString("Submitted for review"); session.dataDidChange() } }
-    private func decide(_ outcome: ReviewOutcome) async { if (try? await session.api.recordReviewDecision(caseID: workspace.summary.id, outcome: outcome, note: note.isEmpty ? nil : note, idempotencyKey: IdempotencyKey.make())) != nil { message = LaPlumaString("Review decision recorded"); session.dataDidChange() } }
+    private func transition(_ state: CaseState, message successMessage: String.LocalizationValue) async { if (try? await session.api.transition(caseID: workspace.summary.id, to: state, idempotencyKey: IdempotencyKey.make())) != nil { message = FoliocliqString(successMessage); session.dataDidChange() } }
+    private func transitionToReview() async { if (try? await session.api.transition(caseID: workspace.summary.id, to: .inReview, idempotencyKey: IdempotencyKey.make())) != nil { message = FoliocliqString("Submitted for review"); session.dataDidChange() } }
+    private func decide(_ outcome: ReviewOutcome) async { if (try? await session.api.recordReviewDecision(caseID: workspace.summary.id, outcome: outcome, note: note.isEmpty ? nil : note, idempotencyKey: IdempotencyKey.make())) != nil { message = FoliocliqString("Review decision recorded"); session.dataDidChange() } }
 }
 
 struct DraftPreviewView: View {
@@ -265,7 +265,7 @@ struct DraftPreviewView: View {
         .navigationTitle("Form Preview")
         .task { preview = try? await session.api.draftPreview(caseID: caseID) }
     }
-    private func approve(_ preview: DraftFormPreview) async { if (try? await session.api.approve(caseID: caseID, preview: preview, stepUpChallenge: UUID().uuidString, attested: attested, idempotencyKey: IdempotencyKey.make())) != nil { message = LaPlumaString("Approval recorded. Package generation is now eligible."); session.dataDidChange() } }
+    private func approve(_ preview: DraftFormPreview) async { if (try? await session.api.approve(caseID: caseID, preview: preview, stepUpChallenge: UUID().uuidString, attested: attested, idempotencyKey: IdempotencyKey.make())) != nil { message = FoliocliqString("Approval recorded. Package generation is now eligible."); session.dataDidChange() } }
 }
 
 struct CaseHistoryView: View {

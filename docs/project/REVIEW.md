@@ -1,6 +1,6 @@
 # REVIEW — items blocked on user action or decisions
 
-Companion to [`CODE_REVIEW.md`](CODE_REVIEW.md) (findings) and the private LaPluma project boards (task tracking; formerly `TODO.md`). Each item below cannot be completed by an engineer alone: it needs a decision, a credential, or environment access. Another engineer should be able to pick any item up from this page without additional context.
+Companion to [`CODE_REVIEW.md`](CODE_REVIEW.md) (findings) and the private Foliocliq project boards (task tracking; formerly `TODO.md`). Each item below cannot be completed by an engineer alone: it needs a decision, a credential, or environment access. Another engineer should be able to pick any item up from this page without additional context.
 
 ---
 
@@ -60,7 +60,7 @@ Companion to [`CODE_REVIEW.md`](CODE_REVIEW.md) (findings) and the private LaPlu
 
 - **Engineering status:** The user-visible Aperture→LaPluma rename, broken legal-acknowledgment key, long-tail app copy, plural rules, accessibility hints, export manifests, and service-backed label families are localized mechanically. Static checks enforce en/es parity and prevent known runtime-string bypasses. Internal Aperture identifiers remain under ADR-015.
 - **Blocker:** Re-wording or approving legal/compliance copy—especially the Spanish translations—still requires professional Mexican-Spanish and legal-copy review (`MOBILE_NEXT_TASKS.md` § Voice and accessibility; `apps/ios/ApertureApp/README.md` known gaps).
-- **Why it exists:** ADR-015 allows internal Aperture module names but requires user-visible surfaces to say LaPluma; engineering can mechanically rename keys, but sign-off on legal wording is not an engineering call.
+- **Why it exists:** ADR-015 allows internal Aperture module names, and ADR-020 requires user-visible surfaces to say Foliocliq; engineering can mechanically rename keys, but sign-off on legal wording is not an engineering call.
 - **Impact if unresolved:** The corrected strings remain engineering translations without professional sign-off; future wording changes and App Review metadata could diverge.
 - **Steps required from you:**
   1. Commission the professional review of the renamed legal/long-tail copy. → *Outcome:* T-07/T-19 close fully.

@@ -9,7 +9,7 @@ let package = Package(
         .library(name: "ApertureDomain", targets: ["ApertureDomain"]),
         .library(name: "ApertureAPI", targets: ["ApertureAPI"]),
         .library(name: "ApertureUI", targets: ["ApertureUI"]),
-        .executable(name: "LaPlumaWorkforce", targets: ["LaPlumaWorkforce"])
+        .executable(name: "FoliocliqWorkforce", targets: ["FoliocliqWorkforce"])
     ],
     // No third-party dependencies. This is deliberate and enforced:
     // ADR-012 forbids third-party SDKs in the client. Adding one requires
@@ -24,7 +24,7 @@ let package = Package(
             resources: [.process("Resources")]
         ),
         .executableTarget(
-            name: "LaPlumaWorkforce",
+            name: "FoliocliqWorkforce",
             dependencies: ["ApertureDomain", "ApertureAPI", "ApertureUI"]
         ),
         .testTarget(name: "ApertureKitTests", dependencies: ["ApertureDomain", "ApertureAPI", "ApertureUI"])

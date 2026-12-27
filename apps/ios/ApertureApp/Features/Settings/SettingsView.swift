@@ -185,7 +185,7 @@ struct ConsentRow: View {
                 await onUpdated()
             } catch {
                 granted = previous
-                errorMessage = LaPlumaString("Your consent choice could not be saved. Try again.")
+                errorMessage = FoliocliqString("Your consent choice could not be saved. Try again.")
             }
             isSaving = false
         }
@@ -200,7 +200,7 @@ struct NotificationPreferencesView: View {
                 // and a trust demonstration (NT-002).
                 VStack(alignment: .leading, spacing: Aperture.Spacing.s) {
                     Text("On your lock screen").font(Aperture.Typography.value)
-                    Text("\"You have an update in LaPluma.\"")
+                    Text("\"You have an update in Foliocliq.\"")
                         .font(Aperture.Typography.body.italic())
                     Text("We never put your name, your case, or your form on a notification.")
                         .font(Aperture.Typography.caption)
@@ -246,7 +246,7 @@ struct ActivityLogView: View {
                 .foregroundStyle(Aperture.Palette.warning)
             Text(verbatim: "Danielle at Casa Legal reviewed your I-130 information.")
             Text(verbatim: "You gave Jorge permission to help with your documents.")
-            Text(verbatim: "LaPluma support looked at your case to investigate a problem you reported. Two managers approved this and it lasted 40 minutes.")
+            Text(verbatim: "Foliocliq support looked at your case to investigate a problem you reported. Two managers approved this and it lasted 40 minutes.")
         }
         .navigationTitle(Text(verbatim: "My activity (example data)"))
     }
@@ -307,13 +307,13 @@ struct DataExportView: View {
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             encoder.dateEncodingStrategy = .iso8601
-            let url = try ExportScratch.makeURL(named: "LaPluma-Data-Export.json")
+            let url = try ExportScratch.makeURL(named: "Foliocliq-Data-Export.json")
             try encoder.encode(payload).write(to: url, options: [.atomic, .completeFileProtection])
             // Preparing again replaces the copy rather than accumulating exports.
             ExportScratch.discard(exportURL)
             exportURL = url
         } catch {
-            errorMessage = LaPlumaString("Your export could not be prepared. Try again.")
+            errorMessage = FoliocliqString("Your export could not be prepared. Try again.")
         }
     }
 }
@@ -331,7 +331,7 @@ struct DeleteDataView: View {
                 Text("This permanently removes folders, documents, answers, interviews, packages, notifications, and consent records stored by this mobile build.")
                     .foregroundStyle(Aperture.Palette.critical)
             }
-            Section(LaPlumaFormat(
+            Section(FoliocliqFormat(
                 "settings.deleteConfirmationInstruction",
                 confirmationToken
             )) {
@@ -348,7 +348,7 @@ struct DeleteDataView: View {
                         do {
                             try await session.deleteAllLocalData()
                         } catch {
-                            errorMessage = LaPlumaString("Some local data could not be removed. Try again.")
+                            errorMessage = FoliocliqString("Some local data could not be removed. Try again.")
                         }
                         isDeleting = false
                     }
@@ -378,7 +378,7 @@ struct InboxView: View {
                 HStack(alignment: .top) {
                     if item.readAt == nil {
                         Circle().fill(Aperture.Palette.accent).frame(width: 8, height: 8)
-                            .accessibilityLabel(LaPlumaString("Unread"))
+                            .accessibilityLabel(FoliocliqString("Unread"))
                     }
                     VStack(alignment: .leading, spacing: Aperture.Spacing.xs) {
                         Text(item.title).font(Aperture.Typography.value)
