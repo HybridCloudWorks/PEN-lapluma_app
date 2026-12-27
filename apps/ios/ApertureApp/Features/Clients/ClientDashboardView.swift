@@ -24,7 +24,7 @@ struct ClientDashboardView: View {
                 case .failed:
                     ApertureMessageView(
                         .offline,
-                        action: (LaPlumaString("Try again"), { Task { await load() } })
+                        action: (FoliocliqString("Try again"), { Task { await load() } })
                     )
                 case .loaded:
                     content
@@ -134,11 +134,11 @@ struct ClientDashboardView: View {
                 Text("Workspace")
                     .font(Aperture.Typography.caption)
                     .foregroundStyle(Aperture.Palette.onSurface)
-                Text(session.currentWorkspaceCode ?? LaPlumaString("Workspace unavailable"))
+                Text(session.currentWorkspaceCode ?? FoliocliqString("Workspace unavailable"))
                     .font(Aperture.Typography.value)
             }
             Spacer()
-            Text(LaPlumaFormat("clients.visibleCount", visibleFolders.count, model.folders.count))
+            Text(FoliocliqFormat("clients.visibleCount", visibleFolders.count, model.folders.count))
                 .font(Aperture.Typography.caption)
                 .foregroundStyle(Aperture.Palette.onSurface)
         }
@@ -226,7 +226,7 @@ private struct ClientRecordRow: View {
                 stage
             }
 
-            Text(LaPlumaFormat("clients.folderSummary", folder.persons.count, folder.documentCount))
+            Text(FoliocliqFormat("clients.folderSummary", folder.persons.count, folder.documentCount))
                 .font(Aperture.Typography.caption)
                 .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
 
@@ -290,10 +290,10 @@ private enum ClientSort: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .attention: LaPlumaString("Needs attention first")
-        case .name: LaPlumaString("Client name")
-        case .stage: LaPlumaString("Case stage")
-        case .workRemaining: LaPlumaString("Least work remaining")
+        case .attention: FoliocliqString("Needs attention first")
+        case .name: FoliocliqString("Client name")
+        case .stage: FoliocliqString("Case stage")
+        case .workRemaining: FoliocliqString("Least work remaining")
         }
     }
 

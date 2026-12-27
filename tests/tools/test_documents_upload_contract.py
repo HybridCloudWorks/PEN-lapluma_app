@@ -45,7 +45,7 @@ class DocumentsUploadContractTests(unittest.TestCase):
             self.text.startswith("openapi: 3.1.0\n") or "openapi: 3.1.0" in self.text[:30],
             "Must declare openapi: 3.1.0",
         )
-        self.assertIn("title: LaPluma Documents Upload API", self.text)
+        self.assertIn("title: Foliocliq Documents Upload API", self.text)
         self.assertIn("version: 0.2.0", self.text)
         self.assertIn('servers: [{url: "https://api.example.invalid/v1"}]', self.text)
         self.assertIn("security: [{tenantSession: []}]", self.text)

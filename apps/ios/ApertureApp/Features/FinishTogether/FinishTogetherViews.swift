@@ -16,7 +16,7 @@ struct GuidedFinishSetupView: View {
             Section {
                 Label("Choose a short focus session", systemImage: "timer")
                     .font(Aperture.Typography.sectionTitle)
-                Text("LaPluma will group the paperwork tasks that fit. Required items stay ahead of optional items.")
+                Text("Foliocliq will group the paperwork tasks that fit. Required items stay ahead of optional items.")
                     .font(Aperture.Typography.body)
                     .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
             }
@@ -24,7 +24,7 @@ struct GuidedFinishSetupView: View {
             Section("Time available") {
                 Picker("Time available", selection: $minutes) {
                     ForEach(GuidedFinishPolicy.supportedBudgets, id: \.self) { option in
-                        Text(LaPlumaFormat("guided.minutes", option)).tag(option)
+                        Text(FoliocliqFormat("guided.minutes", option)).tag(option)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -74,7 +74,7 @@ struct GuidedFinishView: View {
             case .loaded(let plan):
                 Section {
                     Label(
-                        LaPlumaFormat("guided.sessionSummary", plan.estimatedMinutes, plan.steps.count),
+                        FoliocliqFormat("guided.sessionSummary", plan.estimatedMinutes, plan.steps.count),
                         systemImage: "timer"
                     )
                     .apertureStatusSurface(.information)
@@ -168,7 +168,7 @@ private struct GuidedFinishStepCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Aperture.Spacing.s) {
-            Text(LaPlumaFormat("guided.stepCount", position, total))
+            Text(FoliocliqFormat("guided.stepCount", position, total))
                 .font(Aperture.Typography.caption)
                 .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
             Text(step.title).font(Aperture.Typography.value)
@@ -177,7 +177,7 @@ private struct GuidedFinishStepCard: View {
 
             switch step.status {
             case .actionable:
-                Label(LaPlumaFormat("guided.estimatedMinutes", step.estimatedMinutes), systemImage: "clock")
+                Label(FoliocliqFormat("guided.estimatedMinutes", step.estimatedMinutes), systemImage: "clock")
                     .font(Aperture.Typography.caption)
                     .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
                 ForEach(step.resolutionPaths) { path in
@@ -260,7 +260,7 @@ struct ProofMapView: View {
                                         BilingualLabel(primary: proof.localizedLabel, english: proof.englishFormLabel)
                                         Text(proof.value ?? "—").font(Aperture.Typography.value)
                                         Label(
-                                            LaPlumaFormat("proof.destinationCount", proof.destinations.count),
+                                            FoliocliqFormat("proof.destinationCount", proof.destinations.count),
                                             systemImage: "arrow.triangle.branch"
                                         )
                                         .font(Aperture.Typography.caption)
@@ -309,11 +309,11 @@ struct ProofMapView: View {
     private func grouped(_ entries: [FieldProof]) -> [ProofPersonGroup] {
         Dictionary(grouping: entries) { ProofGroupKey(personID: $0.subjectPersonID, needsReview: $0.requiresHumanReview) }
             .map { key, fields in
-                let person = personLabels[key.personID] ?? LaPlumaString("Person")
+                let person = personLabels[key.personID] ?? FoliocliqString("Person")
                 return ProofPersonGroup(
                     personID: key.personID,
                     needsReview: key.needsReview,
-                    label: LaPlumaFormat(
+                    label: FoliocliqFormat(
                         key.needsReview ? "proof.personNeedsReview" : "proof.personConfirmed",
                         person
                     ),
@@ -366,7 +366,7 @@ private struct ProofMapDetailView: View {
                 ForEach(proof.destinations, id: \.self) { destination in
                     VStack(alignment: .leading, spacing: Aperture.Spacing.xs) {
                         Text(destination.formNumber).font(Aperture.Typography.value)
-                        Text(LaPlumaFormat("proof.formDestination", destination.page, destination.fieldName))
+                        Text(FoliocliqFormat("proof.formDestination", destination.page, destination.fieldName))
                             .font(Aperture.Typography.caption)
                             .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
                     }
@@ -386,7 +386,7 @@ private struct ProofMapDetailView: View {
         switch proof.provenance {
         case .document(let anchor):
             VStack(alignment: .leading, spacing: Aperture.Spacing.s) {
-                Text(LaPlumaFormat("proof.documentSource", anchor.documentName, anchor.pageNumber))
+                Text(FoliocliqFormat("proof.documentSource", anchor.documentName, anchor.pageNumber))
                 switch previewState {
                 case .idle, .loading:
                     ProgressView()
@@ -407,14 +407,14 @@ private struct ProofMapDetailView: View {
             }
         case .manualEntry(let userID, let date):
             Label(
-                LaPlumaFormat("proof.manualSource", actorLabel(userID), localized(date)),
+                FoliocliqFormat("proof.manualSource", actorLabel(userID), localized(date)),
                 systemImage: "keyboard"
             )
         case .interview(_, let userID, let onBehalfOf, let date):
             Label(
                 onBehalfOf == nil
-                    ? LaPlumaFormat("proof.interviewSource", actorLabel(userID), localized(date))
-                    : LaPlumaFormat(
+                    ? FoliocliqFormat("proof.interviewSource", actorLabel(userID), localized(date))
+                    : FoliocliqFormat(
                         "proof.interviewOnBehalfSource",
                         actorLabel(userID),
                         onBehalfOf?.rawValue ?? "",
@@ -432,7 +432,7 @@ private struct ProofMapDetailView: View {
     }
 
     private func actorLabel(_ userID: UserID) -> String {
-        session.currentUserID == userID ? LaPlumaString("You") : userID.rawValue
+        session.currentUserID == userID ? FoliocliqString("You") : userID.rawValue
     }
 
     private func loadPreviewIfNeeded() async {
@@ -561,7 +561,7 @@ struct PrivateRelayCreateView: View {
         Section("Share the link") {
             ShareLink(
                 item: result.shareURL,
-                subject: Text("Private LaPluma document request"),
+                subject: Text("Private Foliocliq document request"),
                 message: Text("Open this private upload link. I will send the access code separately.")
             ) {
                 Label("Share link", systemImage: "square.and.arrow.up")
@@ -625,7 +625,7 @@ struct PrivateRelayCreateView: View {
             errorMessage = problem.title
             await load()
         } catch {
-            errorMessage = LaPlumaString("relay.createFailed")
+            errorMessage = FoliocliqString("relay.createFailed")
         }
     }
 }
@@ -697,7 +697,7 @@ struct PrivateRelayDetailView: View {
             let folderID = try await session.api.caseSummary(id: caseID).folderID
             document = try await session.api.documents(folderID: folderID).first { $0.id == documentID }
         } catch {
-            errorMessage = LaPlumaString("relay.loadFailed")
+            errorMessage = FoliocliqString("relay.loadFailed")
         }
     }
 
@@ -715,7 +715,7 @@ struct PrivateRelayDetailView: View {
         } catch let problem as ProblemDetails {
             errorMessage = problem.title
         } catch {
-            errorMessage = LaPlumaString("relay.updateFailed")
+            errorMessage = FoliocliqString("relay.updateFailed")
         }
     }
 
@@ -735,13 +735,13 @@ private struct RelayStatusLabel: View {
 
     private var title: String {
         switch status {
-        case .active: LaPlumaString("Waiting for upload")
-        case .locked: LaPlumaString("Locked after incorrect codes")
-        case .received: LaPlumaString("Received — needs review")
-        case .accepted: LaPlumaString("Accepted for this request")
-        case .rejected: LaPlumaString("Upload rejected")
-        case .revoked: LaPlumaString("Request revoked")
-        case .expired: LaPlumaString("Request expired")
+        case .active: FoliocliqString("Waiting for upload")
+        case .locked: FoliocliqString("Locked after incorrect codes")
+        case .received: FoliocliqString("Received — needs review")
+        case .accepted: FoliocliqString("Accepted for this request")
+        case .rejected: FoliocliqString("Upload rejected")
+        case .revoked: FoliocliqString("Request revoked")
+        case .expired: FoliocliqString("Request expired")
         }
     }
 
@@ -780,7 +780,7 @@ private struct RelayRecipientHarnessView: View {
     var body: some View {
         List {
             Section {
-                Text("A LaPluma user asked you to send one document.")
+                Text("A Foliocliq user asked you to send one document.")
                 Text("Enter the code they sent separately. No request details are shown before the code is accepted.")
                     .font(Aperture.Typography.caption)
             }
@@ -834,7 +834,7 @@ private struct RelayRecipientHarnessView: View {
         } catch let problem as ProblemDetails {
             message = problem.title
         } catch {
-            message = LaPlumaString("That code could not be checked.")
+            message = FoliocliqString("That code could not be checked.")
         }
     }
 
@@ -856,12 +856,12 @@ private struct RelayRecipientHarnessView: View {
                 uploadedData: prepared.data,
                 idempotencyKey: IdempotencyKey.make()
             )
-            message = LaPlumaString("Upload received. The requester must review it before it is used.")
+            message = FoliocliqString("Upload received. The requester must review it before it is used.")
             session.dataDidChange()
         } catch let problem as ProblemDetails {
             message = problem.title
         } catch {
-            message = LaPlumaString("The upload could not be completed.")
+            message = FoliocliqString("The upload could not be completed.")
         }
     }
 }

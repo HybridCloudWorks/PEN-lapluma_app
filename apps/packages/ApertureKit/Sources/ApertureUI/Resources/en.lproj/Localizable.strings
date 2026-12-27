@@ -4,7 +4,7 @@
    strong case, likely. */
 
 /* Disclosure — never suppressible */
-"disclosure.notALawFirm" = "LaPluma is not a law firm and does not give legal advice.";
+"disclosure.notALawFirm" = "Foliocliq is not a law firm and does not give legal advice.";
 "disclosure.readinessNotPrediction" = "These counters show how much of the paperwork is filled in. They are not a prediction of any decision by any government agency.";
 "disclosure.notFiled" = "This package has NOT been filed. You must file it yourself.";
 
@@ -66,7 +66,7 @@
 "generation.reviewAction" = "Review information now";
 "generation.notReady" = "Your forms are not ready yet. Review the items that still need your attention.";
 "generation.ready" = "Ready to make your forms";
-"generation.ready.detail" = "Every required value has been reviewed and document disagreements are resolved. LaPluma can now make the local package.";
+"generation.ready.detail" = "Every required value has been reviewed and document disagreements are resolved. Foliocliq can now make the local package.";
 "generation.generateAction" = "Make forms";
 "generation.generating" = "Making forms…";
 "generation.failed" = "The forms could not be made. Your reviewed information is still saved. Try again.";
@@ -120,7 +120,7 @@
 
 /* Attestation */
 "attestation.title" = "You chose these forms.";
-"attestation.body" = "LaPluma did not choose them for you and cannot tell you whether they are right for your situation. If you are not sure, a nonprofit legal provider can help.";
+"attestation.body" = "Foliocliq did not choose them for you and cannot tell you whether they are right for your situation. If you are not sure, a nonprofit legal provider can help.";
 "attestation.confirm" = "I understand. I chose these forms myself, or my legal representative chose them for me.";
 
 /* Interview */
@@ -191,14 +191,14 @@
 "notification.category.FORM_EDITION_CHANGE" = "Form updated";
 "notification.category.SYSTEM" = "System";
 "consent.SERVICE_TERMS" = "Service terms";
-"consent.SERVICE_TERMS.consequence" = "These terms are required to use LaPluma.";
+"consent.SERVICE_TERMS.consequence" = "These terms are required to use Foliocliq.";
 "consent.AI_PROCESSING" = "AI-assisted document processing";
 "consent.AI_PROCESSING.consequence" = "Turning this off stops AI-assisted reading and form preparation.";
 "consent.VOICE_RECORDING" = "Voice answers";
 "consent.VOICE_RECORDING.consequence" = "Turning this off means you will answer by chat or typing.";
 "consent.VOICE_CLIP_RETENTION" = "Keep short voice clips";
 "consent.VOICE_CLIP_RETENTION.consequence" = "Turning this off deletes retained voice clips. Written answers remain.";
-"consent.ANALYTICS" = "Help improve LaPluma";
+"consent.ANALYTICS" = "Help improve Foliocliq";
 "consent.ANALYTICS.consequence" = "Turning this off stops optional usage analytics. The app still works.";
 "consent.HELPER_ACCESS" = "Helper access";
 "consent.HELPER_ACCESS.consequence" = "Turning this off removes access for people helping you.";
@@ -250,7 +250,7 @@
 "folder.casesEmpty" = "No form packages have been added to this folder.";
 "review.personFallback" = "Person";
 "common.dismiss" = "Dismiss";
-"privacyShield.title" = "LaPluma Secure Session";
+"privacyShield.title" = "Foliocliq Secure Session";
 "privacyShield.description" = "Confidential applicant records and personal details are concealed while this app is inactive.";
 "privacyShield.recordingDetected" = "Screen Recording Detected";
 "privacyShield.recordingMessage" = "Protected case documents are hidden while screen recording or mirroring is active.";

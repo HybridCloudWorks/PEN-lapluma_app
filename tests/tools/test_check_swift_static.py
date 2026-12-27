@@ -58,7 +58,7 @@ class GateFixture(unittest.TestCase):
             encoding="utf-8",
         )
         (app / "AppView.swift").write_text(
-            'import SwiftUI\nlet greeting = LaPlumaString("app.hello")\n',
+            'import SwiftUI\nlet greeting = FoliocliqString("app.hello")\n',
             encoding="utf-8",
         )
 

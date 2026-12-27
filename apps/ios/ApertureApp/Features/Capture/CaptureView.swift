@@ -42,9 +42,9 @@ struct CaptureView: View {
             ScrollView {
                 VStack(spacing: Aperture.Spacing.l) {
                     VStack(spacing: Aperture.Spacing.s) {
-                        Text(LaPlumaString("Add paperwork"))
+                        Text(FoliocliqString("Add paperwork"))
                             .font(Aperture.Typography.sectionTitle)
-                        Text(LaPlumaString("Scan paperwork, choose an image, or import a file."))
+                        Text(FoliocliqString("Scan paperwork, choose an image, or import a file."))
                             .font(Aperture.Typography.caption)
                             .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
                     }
@@ -54,7 +54,7 @@ struct CaptureView: View {
 
                     VStack(spacing: Aperture.Spacing.s) {
                         captureButton(
-                            title: Text(LaPlumaString("Smart document scanner")),
+                            title: Text(FoliocliqString("Smart document scanner")),
                             systemImage: "doc.viewfinder",
                             prominent: true
                         ) { showsScanner = true }
@@ -85,7 +85,7 @@ struct CaptureView: View {
                 .apertureReadableContentWidth(maximum: 760)
             }
         }
-        .navigationTitle(LaPlumaString("Add a document"))
+        .navigationTitle(FoliocliqString("Add a document"))
         .navigationBarTitleDisplayMode(.inline)
         .task(id: session.dataRevision) { await loadFolders() }
         .fullScreenCover(isPresented: $showsScanner) {
@@ -106,7 +106,7 @@ struct CaptureView: View {
             guard let item else { return }
             Task {
                 guard let data = try? await item.loadTransferable(type: Data.self) else {
-                    uploadState = .failed(LaPlumaString("That photo could not be opened."))
+                    uploadState = .failed(FoliocliqString("That photo could not be opened."))
                     // Cleared so re-picking the same photo fires onChange again;
                     // otherwise the retry is a silent no-op.
                     selectedPhoto = nil
@@ -117,7 +117,7 @@ struct CaptureView: View {
                     .format(Date())
                 await upload(
                     data: data,
-                    name: LaPlumaFormat("capture.photoFileName", date),
+                    name: FoliocliqFormat("capture.photoFileName", date),
                     source: .photoLibrary
                 )
                 selectedPhoto = nil
@@ -157,7 +157,7 @@ struct CaptureView: View {
 
     @MainActor private var photoPicker: some View {
         PhotosPicker(selection: $selectedPhoto, matching: .images) {
-            Label(LaPlumaString("Choose from Photos"), systemImage: "photo.on.rectangle")
+            Label(FoliocliqString("Choose from Photos"), systemImage: "photo.on.rectangle")
                 .font(Aperture.Typography.value)
                 .frame(maxWidth: .infinity, minHeight: Aperture.Spacing.minimumTarget)
         }
@@ -180,7 +180,7 @@ struct CaptureView: View {
     private var transferPreferences: some View {
         VStack(alignment: .leading, spacing: Aperture.Spacing.s) {
             Toggle(
-                LaPlumaString("Use Wi-Fi for uploads over 10 MB"),
+                FoliocliqString("Use Wi-Fi for uploads over 10 MB"),
                 isOn: Binding(
                     get: { session.waitsForWiFiForLargeUploads },
                     set: { newValue in
@@ -191,13 +191,13 @@ struct CaptureView: View {
             )
             .accessibilityIdentifier("wifi-only-upload-toggle")
 
-            Text(LaPlumaString("Large files wait for Wi-Fi."))
+            Text(FoliocliqString("Large files wait for Wi-Fi."))
                 .font(Aperture.Typography.caption)
                 .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
 
             if session.pendingCaptureCount > 0 {
                 Label(
-                    LaPlumaFormat(
+                    FoliocliqFormat(
                         "capture.pendingSummary",
                         session.pendingCaptureCount,
                         formattedPendingBytes
@@ -210,7 +210,7 @@ struct CaptureView: View {
 
                 if session.waitsForWiFiForLargeUploads,
                    session.connectivity.isExpensive || session.connectivity.isConstrained {
-                    Button(LaPlumaString("Upload using cellular")) {
+                    Button(FoliocliqString("Upload using cellular")) {
                         session.waitsForWiFiForLargeUploads = false
                         Task { await session.resumePendingCaptures() }
                     }
@@ -234,14 +234,14 @@ struct CaptureView: View {
         case .saving:
             HStack(spacing: Aperture.Spacing.s) {
                 ProgressView()
-                Label(LaPlumaString("Adding your document…"), systemImage: "doc.badge.arrow.up")
+                Label(FoliocliqString("Adding your document…"), systemImage: "doc.badge.arrow.up")
             }
             .apertureStatusSurface(.information)
         case let .uploaded(name):
-            Label(LaPlumaFormat("capture.addedDocument", name), systemImage: "checkmark.circle.fill")
+            Label(FoliocliqFormat("capture.addedDocument", name), systemImage: "checkmark.circle.fill")
                 .apertureStatusSurface(.positive)
         case let .queued(name):
-            Label(LaPlumaFormat("capture.queuedDocument", name),
+            Label(FoliocliqFormat("capture.queuedDocument", name),
                   systemImage: "clock.arrow.circlepath")
                 .apertureStatusSurface(.attention)
                 .accessibilityIdentifier("capture-queued-status")
@@ -259,7 +259,7 @@ struct CaptureView: View {
     @ViewBuilder private var destination: some View {
         if !folders.isEmpty {
             VStack(alignment: .leading, spacing: Aperture.Spacing.xs) {
-                Text(LaPlumaString("Where this goes"))
+                Text(FoliocliqString("Where this goes"))
                     .font(Aperture.Typography.caption)
                     .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
                 if folders.count == 1, let only = folders.first {
@@ -267,7 +267,7 @@ struct CaptureView: View {
                         .font(Aperture.Typography.value)
                         .accessibilityIdentifier("capture-destination")
                 } else {
-                    Picker(LaPlumaString("Where this goes"), selection: $selectedFolderID) {
+                    Picker(FoliocliqString("Where this goes"), selection: $selectedFolderID) {
                         ForEach(folders) { folder in
                             Text(folder.name).tag(Optional(folder.id))
                         }
@@ -313,7 +313,7 @@ struct CaptureView: View {
         } catch let error as CapturePayloadError {
             uploadState = .failed(message(for: error))
         } catch {
-            uploadState = .failed(LaPlumaString("That file could not be opened."))
+            uploadState = .failed(FoliocliqString("That file could not be opened."))
         }
     }
 
@@ -334,7 +334,7 @@ struct CaptureView: View {
             } else if let first = try await session.api.folders().first?.id {
                 folderID = first
             } else {
-                uploadState = .failed(LaPlumaString("Create a folder before adding a document."))
+                uploadState = .failed(FoliocliqString("Create a folder before adding a document."))
                 return
             }
             let result = try await session.saveCapture(
@@ -350,7 +350,7 @@ struct CaptureView: View {
             uploadState = .failed(message(for: error))
             ApertureHaptics.feedback(.error)
         } catch {
-            uploadState = .failed(LaPlumaString("The document could not be saved. Try again."))
+            uploadState = .failed(FoliocliqString("The document could not be saved. Try again."))
             ApertureHaptics.feedback(.error)
         }
     }
@@ -358,15 +358,15 @@ struct CaptureView: View {
     private func message(for error: CapturePayloadError) -> String {
         switch error {
         case .tooLarge:
-            LaPlumaString("That file is larger than 100 MB. Split it into smaller files and try again.")
+            FoliocliqString("That file is larger than 100 MB. Split it into smaller files and try again.")
         case .tooManyPages:
-            LaPlumaString("That PDF has more than 500 pages. Split it into smaller PDFs and try again.")
+            FoliocliqString("That PDF has more than 500 pages. Split it into smaller PDFs and try again.")
         case .dimensionsTooLarge:
-            LaPlumaString("That image is too large to process safely. Export a smaller copy and try again.")
+            FoliocliqString("That image is too large to process safely. Export a smaller copy and try again.")
         case .unsupportedType:
-            LaPlumaString("Choose a PDF or an image such as JPEG, PNG, or HEIC.")
+            FoliocliqString("Choose a PDF or an image such as JPEG, PNG, or HEIC.")
         case .empty, .unreadable:
-            LaPlumaString("That file could not be read. Choose another copy and try again.")
+            FoliocliqString("That file could not be read. Choose another copy and try again.")
         }
     }
 
@@ -422,15 +422,15 @@ struct DocumentScannerView: View {
                         },
                         onCancel: { dismiss() },
                         onError: { _ in
-                            errorMessage = LaPlumaString("The scanner stopped unexpectedly. Try again.")
+                            errorMessage = FoliocliqString("The scanner stopped unexpectedly. Try again.")
                         }
                     )
                     .ignoresSafeArea(edges: .bottom)
                 } else {
                     ContentUnavailableView(
-                        LaPlumaString("Scanner unavailable"),
+                        FoliocliqString("Scanner unavailable"),
                         systemImage: "camera.fill",
-                        description: Text(LaPlumaString("Use Photos or Files on this device."))
+                        description: Text(FoliocliqString("Use Photos or Files on this device."))
                     )
                 }
 
@@ -450,13 +450,13 @@ struct DocumentScannerView: View {
                         detectedDocumentTitle = nil
                     })
 
-                    Button(LaPlumaFormat("capture.scanUsePages", pages.count)) {
+                    Button(FoliocliqFormat("capture.scanUsePages", pages.count)) {
                         do {
                             let data = try ScannedDocumentEncoder.pdfData(for: pages)
-                            let docName = (detectedDocumentTitle ?? LaPlumaString("Scanned document")) + ".pdf"
+                            let docName = (detectedDocumentTitle ?? FoliocliqString("Scanned document")) + ".pdf"
                             onCapture(data, docName, quality)
                         } catch {
-                            errorMessage = LaPlumaString("capture.scanEncodingFailed")
+                            errorMessage = FoliocliqString("capture.scanEncodingFailed")
                         }
                     }
                     .buttonStyle(.borderedProminent)
@@ -469,7 +469,7 @@ struct DocumentScannerView: View {
                 Spacer()
             }
             .padding(Aperture.Spacing.l)
-            .navigationTitle(LaPlumaString("Scan"))
+            .navigationTitle(FoliocliqString("Scan"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(ApertureString("common.cancel")) { dismiss() }
@@ -662,7 +662,7 @@ struct CaptureQualityBanner: View {
                     announce(newIssue)
                 }
             } else {
-                Label(LaPlumaString("Looks good"), systemImage: "checkmark.circle.fill")
+                Label(FoliocliqString("Looks good"), systemImage: "checkmark.circle.fill")
                     .apertureStatusSurface(.positive)
             }
         }

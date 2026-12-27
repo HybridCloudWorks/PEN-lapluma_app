@@ -114,7 +114,7 @@ jobs:
       - name: Create signed Alpha archive
         run: |
           set -euo pipefail
-          archive_path="$RUNNER_TEMP/LaPluma-Alpha-0.2.xcarchive"
+          archive_path="$RUNNER_TEMP/Foliocliq-Alpha-0.2.xcarchive"
           xcodebuild \
             -project apps/ios/ApertureApp.xcodeproj \
             -scheme ApertureApp \
@@ -189,9 +189,9 @@ jobs:
           set -euo pipefail
           artifact_root="$RUNNER_TEMP/Alpha-0.2-Artifacts"
           mkdir -p "$artifact_root"
-          cp "$ALPHA_IPA_PATH" "$artifact_root/LaPluma-Alpha-0.2.ipa"
+          cp "$ALPHA_IPA_PATH" "$artifact_root/Foliocliq-Alpha-0.2.ipa"
           cp "$ALPHA_EXPORT_PLIST" "$artifact_root/ExportOptions-Resolved.plist"
-          ditto -c -k --keepParent "$ALPHA_ARCHIVE_PATH" "$artifact_root/LaPluma-Alpha-0.2.xcarchive.zip"
+          ditto -c -k --keepParent "$ALPHA_ARCHIVE_PATH" "$artifact_root/Foliocliq-Alpha-0.2.xcarchive.zip"
           manifest="$artifact_root/release-manifest.plist"
           /usr/libexec/PlistBuddy -c 'Add :releaseLabel string Alpha 0.2' "$manifest"
           /usr/libexec/PlistBuddy -c "Add :commit string $GITHUB_SHA" "$manifest"
@@ -201,7 +201,7 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Add :runtimeMode string internal-demo' "$manifest"
           /usr/libexec/PlistBuddy -c 'Add :distribution string internal-testflight' "$manifest"
           /usr/libexec/PlistBuddy -c 'Add :internalTestingOnly bool true' "$manifest"
-          (cd "$artifact_root" && shasum -a 256 LaPluma-Alpha-0.2.ipa LaPluma-Alpha-0.2.xcarchive.zip ExportOptions-Resolved.plist release-manifest.plist > SHA256SUMS)
+          (cd "$artifact_root" && shasum -a 256 Foliocliq-Alpha-0.2.ipa Foliocliq-Alpha-0.2.xcarchive.zip ExportOptions-Resolved.plist release-manifest.plist > SHA256SUMS)
           echo "ALPHA_ARTIFACT_ROOT=$artifact_root" >> "$GITHUB_ENV"
 
       - name: Validate and upload the exact retained IPA
@@ -235,7 +235,7 @@ jobs:
         if: always() && steps.package_artifacts.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: LaPluma-Alpha-0.2-${{ github.run_number }}-${{ github.run_attempt }}
+          name: Foliocliq-Alpha-0.2-${{ github.run_number }}-${{ github.run_attempt }}
           path: ${{ env.ALPHA_ARTIFACT_ROOT }}
           if-no-files-found: error
           compression-level: 0

@@ -6,7 +6,7 @@
 "Notifications" = "Notifications";
 "Scanner unavailable" = "Scanner unavailable";
 "Search by form number or title" = "Search by form number or title";
-"\"You have an update in LaPluma.\"" = "\"You have an update in LaPluma.\"";
+"\"You have an update in Foliocliq.\"" = "\"You have an update in Foliocliq.\"";
 "You're offline. Captures and typed answers stay on this device." = "You're offline. Captures and typed answers stay on this device.";
 "AI needs a connection. You can still use Type it in and save your answers." = "AI needs a connection. You can still use Type it in and save your answers.";
 
@@ -25,7 +25,7 @@
 "Email" = "Email";
 "Name" = "Name";
 "What should we call you?" = "What should we call you?";
-"I understand that LaPluma is not a law firm and cannot give me legal advice." = "I understand that LaPluma is not a law firm and cannot give me legal advice.";
+"I understand that Foliocliq is not a law firm and cannot give me legal advice." = "I understand that Foliocliq is not a law firm and cannot give me legal advice.";
 "Create passkey" = "Create passkey";
 "A few details, then Face ID." = "A few details, then Face ID.";
 "No password to create or remember." = "No password to create or remember.";
@@ -126,7 +126,7 @@
 "Keep this document sealed?" = "Keep this document sealed?";
 "Keep sealed" = "Keep sealed";
 "Cancel" = "Cancel";
-"We will store possession only. LaPluma will never preview, read, or extract this document, and this cannot be undone." = "We will store possession only. LaPluma will never preview, read, or extract this document, and this cannot be undone.";
+"We will store possession only. Foliocliq will never preview, read, or extract this document, and this cannot be undone." = "We will store possession only. Foliocliq will never preview, read, or extract this document, and this cannot be undone.";
 "We couldn't save that document type. Try again." = "We couldn't save that document type. Try again.";
 
 /* Package and delivery */
@@ -170,11 +170,11 @@
 "capture.photoFileName" = "Photo %@";
 "settings.deleteConfirmationInstruction" = "Type %@ to confirm.";
 "package.signByHand" = "Sign by hand: %1$@ %2$@";
-"package.manifestTitle" = "LaPluma application package";
+"package.manifestTitle" = "Foliocliq application package";
 "package.manifestGenerated" = "Generated: %@";
 "package.manifestVerification" = "Verification: %1$lld fields checked; %2$lld mismatches";
 "package.manifestIncludedOutputs" = "Included outputs:";
-"package.manifestNotFiled" = "LaPluma is not a law firm. This package has not been filed with any agency.";
+"package.manifestNotFiled" = "Foliocliq is not a law firm. This package has not been filed with any agency.";
 "package.exportPreparing" = "Preparing %@…";
 "package.exportFailed" = "The package could not be prepared. Check your connection and try again.";
 "package.outputKind.COVER_INDEX" = "Cover index";
@@ -186,7 +186,7 @@
 
 
 /* Remaining applicant-facing copy covered by the static localization gate */
-"A reviewer can help record why this item is unavailable and what the agency instructions permit next. LaPluma will not invent a substitute or decide whether one is sufficient." = "A reviewer can help record why this item is unavailable and what the agency instructions permit next. LaPluma will not invent a substitute or decide whether one is sufficient.";
+"A reviewer can help record why this item is unavailable and what the agency instructions permit next. Foliocliq will not invent a substitute or decide whether one is sufficient." = "A reviewer can help record why this item is unavailable and what the agency instructions permit next. Foliocliq will not invent a substitute or decide whether one is sufficient.";
 "Adding your document…" = "Adding your document…";
 "Agency source" = "Agency source";
 "Always on" = "Always on";
@@ -206,7 +206,7 @@
 "Has their own sign-in" = "Has their own sign-in";
 "I can't get this" = "I can't get this";
 "Internal demo · Do not use real information" = "Internal demo · Do not use real information";
-"LaPluma" = "LaPluma";
+"Foliocliq" = "Foliocliq";
 "Looks good" = "Looks good";
 "Makes speaking the default way to answer, uses larger buttons, and removes the voice time limit." = "Makes speaking the default way to answer, uses larger buttons, and removes the voice time limit.";
 "Notification settings" = "Notification settings";
@@ -378,7 +378,7 @@
 /* Finish Together MVP */
 "Guided Finish" = "Guided Finish";
 "Choose a short focus session" = "Choose a short focus session";
-"LaPluma will group the paperwork tasks that fit. Required items stay ahead of optional items." = "LaPluma will group the paperwork tasks that fit. Required items stay ahead of optional items.";
+"Foliocliq will group the paperwork tasks that fit. Required items stay ahead of optional items." = "Foliocliq will group the paperwork tasks that fit. Required items stay ahead of optional items.";
 "Time available" = "Time available";
 "Start focused session" = "Start focused session";
 "This orders paperwork tasks only. It does not predict an agency decision or rank the strength of evidence." = "This orders paperwork tasks only. It does not predict an agency decision or rank the strength of evidence.";
@@ -423,7 +423,7 @@
 "A connection is required to create or manage a private request." = "A connection is required to create or manage a private request.";
 "Share the link" = "Share the link";
 "Share link" = "Share link";
-"Private LaPluma document request" = "Private LaPluma document request";
+"Private Foliocliq document request" = "Private Foliocliq document request";
 "Open this private upload link. I will send the access code separately." = "Open this private upload link. I will send the access code separately.";
 "Send this code separately" = "Send this code separately";
 "Copy code" = "Copy code";
@@ -445,7 +445,7 @@
 "Request revoked" = "Request revoked";
 "Request expired" = "Request expired";
 "Private upload" = "Private upload";
-"A LaPluma user asked you to send one document." = "A LaPluma user asked you to send one document.";
+"A Foliocliq user asked you to send one document." = "A Foliocliq user asked you to send one document.";
 "Enter the code they sent separately. No request details are shown before the code is accepted." = "Enter the code they sent separately. No request details are shown before the code is accepted.";
 "Requested document" = "Requested document";
 "Submit sample document" = "Submit sample document";
@@ -498,25 +498,25 @@
 "Passwords and SMS codes are never used. Only approved Google Workspace and Microsoft Entra ID institutional directories can authenticate." = "Passwords and SMS codes are never used. Only approved Google Workspace and Microsoft Entra ID institutional directories can authenticate.";
 "Administrator Approval Required" = "Administrator Approval Required";
 "Enterprise SAML Consent" = "Enterprise SAML Consent";
-"Your organization requires an IT administrator to approve LaPluma before users can sign in." = "Your organization requires an IT administrator to approve LaPluma before users can sign in.";
+"Your organization requires an IT administrator to approve Foliocliq before users can sign in." = "Your organization requires an IT administrator to approve Foliocliq before users can sign in.";
 "To complete access:" = "To complete access:";
 "1. Contact your Microsoft Entra ID or Google Workspace administrator." = "1. Contact your Microsoft Entra ID or Google Workspace administrator.";
-"2. Request approval for the LaPluma enterprise application registration." = "2. Request approval for the LaPluma enterprise application registration.";
+"2. Request approval for the Foliocliq enterprise application registration." = "2. Request approval for the Foliocliq enterprise application registration.";
 "3. Once approved, sign in again with your institutional account." = "3. Once approved, sign in again with your institutional account.";
 "I Understand" = "I Understand";
 "App Approval" = "App Approval";
 "Administrator Consent Link" = "Administrator Consent Link";
 "Capture Document" = "Capture Document";
 "Close" = "Close";
-"LaPluma Enterprise App Admin Approval" = "LaPluma Enterprise App Admin Approval";
+"Foliocliq Enterprise App Admin Approval" = "Foliocliq Enterprise App Admin Approval";
 "Share Approval Link" = "Share Approval Link";
 "Share this link with your IT department to grant tenant-wide consent:" = "Share this link with your IT department to grant tenant-wide consent:";
 "Smart Loupe" = "Smart document scanner";
 "Smart document scanner" = "Smart document scanner";
 "Scanned document" = "Scanned document";
-"sso.adminApprovalMessage" = "Please grant tenant administrator consent for LaPluma Enterprise SSO: %@";
+"sso.adminApprovalMessage" = "Please grant tenant administrator consent for Foliocliq Enterprise SSO: %@";
 /* APP-16: applicant and workforce sign-in paths */
-"Sign in with the passkey you created for LaPluma. Any email address works." = "Sign in with the passkey you created for LaPluma. Any email address works.";
+"Sign in with the passkey you created for Foliocliq. Any email address works." = "Sign in with the passkey you created for Foliocliq. Any email address works.";
 "Account type" = "Account type";
 "Personal" = "Personal";
 "Organization" = "Organization";

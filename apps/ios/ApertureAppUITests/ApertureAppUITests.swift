@@ -11,7 +11,7 @@ final class ApertureAppUITests: XCTestCase {
         app.launchArguments = ["--ui-testing-reset"]
         app.launch()
 
-        XCTAssertTrue(app.staticTexts["LaPluma"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Foliocliq"].waitForExistence(timeout: 5))
         app.buttons["Create account"].tap()
 
         XCTAssertTrue(app.staticTexts["What we store"].waitForExistence(timeout: 2))
@@ -30,11 +30,11 @@ final class ApertureAppUITests: XCTestCase {
         XCTAssertTrue(returnKey.waitForExistence(timeout: 2))
         returnKey.tap()
 
-        let acknowledgment = app.switches["I understand that LaPluma is not a law firm and cannot give me legal advice."]
+        let acknowledgment = app.switches["I understand that Foliocliq is not a law firm and cannot give me legal advice."]
         flipSwitch(
             in: app,
             identifier: "registration-acknowledgment-toggle",
-            fallbackRowLabel: "I understand that LaPluma is not a law firm and cannot give me legal advice."
+            fallbackRowLabel: "I understand that Foliocliq is not a law firm and cannot give me legal advice."
         )
         let enabled = NSPredicate(format: "value == '1'")
         expectation(for: enabled, evaluatedWith: acknowledgment)
@@ -417,7 +417,7 @@ final class ApertureAppUITests: XCTestCase {
     // every later one, and each route is an independent launch anyway.
     func testMarketingWelcomeRouteUsesSafeFixture() {
         let app = launchMarketingRoute("welcome")
-        XCTAssertTrue(app.staticTexts["LaPluma"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Foliocliq"].waitForExistence(timeout: 5))
         assertNoInternalPersonas(in: app)
     }
 

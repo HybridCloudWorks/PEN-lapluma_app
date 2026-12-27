@@ -44,7 +44,7 @@ struct WelcomeView: View {
                                 .accessibilityHidden(true)
 
                             VStack(spacing: Aperture.Spacing.xs) {
-                                Text("LaPluma")
+                                Text("Foliocliq")
                                     .font(Aperture.Typography.screenTitle)
                                 Text("Secure client work, made clearer.")
                                     .font(Aperture.Typography.body)
@@ -98,9 +98,9 @@ struct WelcomeView: View {
                 .font(.title3)
                 .foregroundStyle(Aperture.Palette.onSurface)
                 .accessibilityHidden(true)
-            Text(LaPlumaString(String.LocalizationValue(title)))
+            Text(FoliocliqString(String.LocalizationValue(title)))
                 .font(Aperture.Typography.value)
-            Text(LaPlumaString(String.LocalizationValue(detail)))
+            Text(FoliocliqString(String.LocalizationValue(detail)))
                 .font(Aperture.Typography.caption)
                 .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
                 .multilineTextAlignment(.center)
@@ -146,9 +146,9 @@ struct WhatWeStoreView: View {
                                         .frame(width: 32, height: 32)
                                         .accessibilityHidden(true)
                                     VStack(alignment: .leading, spacing: Aperture.Spacing.xs) {
-                                        Text(LaPlumaString(String.LocalizationValue(point.title)))
+                                        Text(FoliocliqString(String.LocalizationValue(point.title)))
                                             .font(Aperture.Typography.value)
-                                        Text(LaPlumaString(String.LocalizationValue(point.text)))
+                                        Text(FoliocliqString(String.LocalizationValue(point.text)))
                                             .font(Aperture.Typography.caption)
                                             .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
                                     }

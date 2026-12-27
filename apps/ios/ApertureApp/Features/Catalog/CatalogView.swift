@@ -73,8 +73,8 @@ struct CatalogView: View {
                 }
             }
         }
-        .navigationTitle(LaPlumaString("Choose forms"))
-        .searchable(text: $query, prompt: Text(LaPlumaString("Search by form number or title")))
+        .navigationTitle(FoliocliqString("Choose forms"))
+        .searchable(text: $query, prompt: Text(FoliocliqString("Search by form number or title")))
         .task(id: query) { await model.load(api: session.api, query: query) }
     }
 
@@ -257,8 +257,8 @@ struct RequirementsView: View {
                 )
                 .accessibilityIdentifier("requirements-load-failed")
             case .loaded(let requirements):
-                Section(LaPlumaString("What you'll need")) {
-                    Text(LaPlumaFormat(
+                Section(FoliocliqString("What you'll need")) {
+                    Text(FoliocliqFormat(
                         "catalog.requirementsSummary",
                         requirements.fieldCount,
                         requirements.evidence.count
@@ -286,7 +286,7 @@ struct RequirementsView: View {
                 Button {
                     showsAttestation = true
                 } label: {
-                    Text(LaPlumaString("Use these forms"))
+                    Text(FoliocliqString("Use these forms"))
                         .apertureMinimumTouchTarget(expandHorizontally: true)
                 }
                 .buttonStyle(.borderedProminent)
@@ -361,7 +361,7 @@ struct SelectionAttestationView: View {
                 DisclosureFooter()
             }
             .padding(Aperture.Spacing.l)
-            .navigationTitle(LaPlumaString("Confirm"))
+            .navigationTitle(FoliocliqString("Confirm"))
             .navigationBarTitleDisplayMode(.inline)
         }
     }
@@ -376,7 +376,7 @@ struct SelectionAttestationView: View {
             } else if let first = try await session.api.folders().first?.id {
                 targetFolderID = first
             } else {
-                errorMessage = LaPlumaString("Create a folder before choosing forms.")
+                errorMessage = FoliocliqString("Create a folder before choosing forms.")
                 return
             }
             _ = try await session.api.createCase(
@@ -398,7 +398,7 @@ struct SelectionAttestationView: View {
             // fill the package's roles is the case creation now fails closed on.
             errorMessage = problem.title
         } catch {
-            errorMessage = LaPlumaString("The application could not be created. Try again.")
+            errorMessage = FoliocliqString("The application could not be created. Try again.")
         }
     }
 }

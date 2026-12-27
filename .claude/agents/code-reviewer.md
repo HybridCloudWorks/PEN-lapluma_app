@@ -121,7 +121,7 @@ blanket exclusion would have missed.
 | `README.md` | Repository purpose, install, quick start, configuration overview, navigation only |
 | `CHANGELOG.md` | Completed features, fixes, enhancements, security fixes only |
 | `docs/project/REVIEW.md` | **Blockers only a human can resolve** — missing approval, requirement, access, credential ownership; business, architecture, vendor, legal, or compliance decisions. If an engineer can resolve it alone, it does **not** belong here |
-| Private LaPluma project boards (formerly `TODO.md`) | **All actionable engineering work** — bugs, refactoring, debt, missing tests, security and performance remediation, cleanup, follow-up validation, and documentation tasks caused by the reviewed code |
+| Private Foliocliq project boards (formerly `TODO.md`) | **All actionable engineering work** — bugs, refactoring, debt, missing tests, security and performance remediation, cleanup, follow-up validation, and documentation tasks caused by the reviewed code |
 | `CHECKLIST.md` | **Required input inventory** — environment variables, placeholder variables, secret/API/key/certificate references, required deployment inputs and configuration dependencies |
 
 `docs/project/CODE_REVIEW.md` in this repository is the point-in-time findings record; it is

@@ -2,7 +2,7 @@
 
 **Status:** Mandatory living document
 **Owner:** Delivery team; reviewed by the architecture and security teams
-**Last updated:** 2026-10-16
+**Last updated:** 2026-12-27
 
 ## Working agreement
 
@@ -234,6 +234,29 @@ reconciliation; preview watermark/non-export; approval invalidation; localizatio
 platform navigation checks; and a complete synthetic case with every forbidden next action denied.
 
 ## Change ledger
+
+### 2026-12-27 — The product name becomes Foliocliq (ADR-020)
+
+**Implemented in the app and shared packages**
+
+- Every user-visible string, in English and Spanish, says Foliocliq: the home-screen name, permission
+  prompts, the legal disclosure, sign-in, exports, the package PDF, and the App Store text.
+- `PRODUCT_NAME` is `Foliocliq`, so the archive contains `Foliocliq.app`. The bundle ID is unchanged,
+  so an update still replaces the installed app and keeps its data.
+- Swift helpers and the macOS target are renamed (`FoliocliqString`, `FoliocliqFormat`,
+  `FoliocliqWorkforce`). Aperture module names are unchanged, as ADR-015 allows.
+- The three OpenAPI contracts change only in `title` and one description. Paths, schemas, problem
+  types, and `version: 0.2.0` are the same.
+
+**Expected cloud behavior**
+
+- None changes. Callback URL, API hosts, audience, problem type URNs, and storage names keep the old
+  name. The matching PEN-lapluma_infra change carries the same contract bytes and their new digest.
+
+**Security, tenancy, data and migration**
+
+- No trust boundary, permission, or stored data changes. Notes already saved on a device keep any
+  LaPluma wording they were written with.
 
 ### 2026-10-16 — Enterprise sign-in finishes with a PKCE code exchange (INT-22)
 

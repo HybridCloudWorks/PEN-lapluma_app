@@ -155,7 +155,7 @@ struct AddPersonView: View {
         } catch let problem as ProblemDetails {
             errorMessage = problem.title
         } catch {
-            errorMessage = LaPlumaString("This person could not be added. Try again.")
+            errorMessage = FoliocliqString("This person could not be added. Try again.")
         }
     }
 }

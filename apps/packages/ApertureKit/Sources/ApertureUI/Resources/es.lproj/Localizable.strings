@@ -1,7 +1,7 @@
 /* Aperture — Español. Los términos legales vienen del glosario fijado y nunca se
    traducen libremente (C-08). Nivel de lectura objetivo: 6.º grado. */
 
-"disclosure.notALawFirm" = "LaPluma no es un bufete de abogados y no da asesoría legal.";
+"disclosure.notALawFirm" = "Foliocliq no es un bufete de abogados y no da asesoría legal.";
 "disclosure.readinessNotPrediction" = "Estos contadores muestran cuánto del papeleo está completo. No son una predicción de ninguna decisión de ninguna agencia del gobierno.";
 "disclosure.notFiled" = "Este paquete NO ha sido presentado. Usted debe presentarlo.";
 "confidence.verified.chip" = "Dos fuentes coinciden";
@@ -51,7 +51,7 @@
 "generation.reviewAction" = "Revisar información ahora";
 "generation.notReady" = "Sus formularios aún no están listos. Revise los elementos que todavía necesitan su atención.";
 "generation.ready" = "Listo para crear sus formularios";
-"generation.ready.detail" = "Se revisaron todos los valores necesarios y se resolvieron las diferencias entre documentos. LaPluma ahora puede crear el paquete local.";
+"generation.ready.detail" = "Se revisaron todos los valores necesarios y se resolvieron las diferencias entre documentos. Foliocliq ahora puede crear el paquete local.";
 "generation.generateAction" = "Crear formularios";
 "generation.generating" = "Creando formularios…";
 "generation.failed" = "No se pudieron crear los formularios. Su información revisada sigue guardada. Inténtelo de nuevo.";
@@ -97,7 +97,7 @@
 "catalog.collectionMembers" = "Incluye %lld plantillas";
 "catalog.unsupportedCollection" = "No disponible para preparación automática";
 "attestation.title" = "Usted eligió estos formularios.";
-"attestation.body" = "LaPluma no los eligió por usted y no puede decirle si son correctos para su situación. Si no está seguro, una organización legal sin fines de lucro puede ayudarle.";
+"attestation.body" = "Foliocliq no los eligió por usted y no puede decirle si son correctos para su situación. Si no está seguro, una organización legal sin fines de lucro puede ayudarle.";
 "attestation.confirm" = "Entiendo. Yo elegí estos formularios, o mi representante legal los eligió por mí.";
 "interview.chooseHow" = "¿Cómo prefiere responder?";
 "interview.switchToTyping" = "Cambiar a escribir";
@@ -158,14 +158,14 @@
 "notification.category.FORM_EDITION_CHANGE" = "Formulario actualizado";
 "notification.category.SYSTEM" = "Sistema";
 "consent.SERVICE_TERMS" = "Términos del servicio";
-"consent.SERVICE_TERMS.consequence" = "Estos términos son necesarios para usar LaPluma.";
+"consent.SERVICE_TERMS.consequence" = "Estos términos son necesarios para usar Foliocliq.";
 "consent.AI_PROCESSING" = "Procesamiento de documentos asistido por IA";
 "consent.AI_PROCESSING.consequence" = "Al desactivarlo, se detienen la lectura y la preparación de formularios asistidas por IA.";
 "consent.VOICE_RECORDING" = "Respuestas por voz";
 "consent.VOICE_RECORDING.consequence" = "Al desactivarlo, responderá por chat o por escrito.";
 "consent.VOICE_CLIP_RETENTION" = "Guardar grabaciones cortas de voz";
 "consent.VOICE_CLIP_RETENTION.consequence" = "Al desactivarlo, se eliminan las grabaciones de voz guardadas. Las respuestas escritas permanecen.";
-"consent.ANALYTICS" = "Ayudar a mejorar LaPluma";
+"consent.ANALYTICS" = "Ayudar a mejorar Foliocliq";
 "consent.ANALYTICS.consequence" = "Al desactivarlo, se detienen los análisis opcionales de uso. La aplicación sigue funcionando.";
 "consent.HELPER_ACCESS" = "Acceso de ayudantes";
 "consent.HELPER_ACCESS.consequence" = "Al desactivarlo, se quita el acceso a las personas que le ayudan.";
@@ -217,7 +217,7 @@
 "folder.casesEmpty" = "No se han agregado paquetes de formularios a esta carpeta.";
 "review.personFallback" = "Persona";
 "common.dismiss" = "Cerrar";
-"privacyShield.title" = "Sesión segura de LaPluma";
+"privacyShield.title" = "Sesión segura de Foliocliq";
 "privacyShield.description" = "Los registros confidenciales y datos personales se ocultan mientras la aplicación está inactiva.";
 "privacyShield.recordingDetected" = "Grabación de pantalla detectada";
 "privacyShield.recordingMessage" = "Los documentos protegidos del caso se ocultan mientras la grabación o duplicación de pantalla esté activa.";

@@ -32,7 +32,7 @@ struct MissingItemsEntryView: View {
 
             case let .empty(folderID):
                 ContentUnavailableView {
-                    Label(LaPlumaString("missing.noApplication"), systemImage: "doc.badge.plus")
+                    Label(FoliocliqString("missing.noApplication"), systemImage: "doc.badge.plus")
                 } description: {
                     Text("missing.noApplication.detail")
                 } actions: {
@@ -40,7 +40,7 @@ struct MissingItemsEntryView: View {
                         NavigationLink {
                             CatalogView(folderID: folderID)
                         } label: {
-                            Label(LaPlumaString("missing.createApplication"), systemImage: "plus.circle.fill")
+                            Label(FoliocliqString("missing.createApplication"), systemImage: "plus.circle.fill")
                         }
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("missing-create-application")
@@ -48,7 +48,7 @@ struct MissingItemsEntryView: View {
                         Button {
                             showsCreateFolder = true
                         } label: {
-                            Label(LaPlumaString("missing.createFolder"), systemImage: "folder.badge.plus")
+                            Label(FoliocliqString("missing.createFolder"), systemImage: "folder.badge.plus")
                         }
                         .buttonStyle(.borderedProminent)
                         .accessibilityIdentifier("missing-create-folder")
@@ -58,7 +58,7 @@ struct MissingItemsEntryView: View {
 
             case .failed:
                 ContentUnavailableView {
-                    Label(LaPlumaString("missing.loadFailed"), systemImage: "exclamationmark.triangle.fill")
+                    Label(FoliocliqString("missing.loadFailed"), systemImage: "exclamationmark.triangle.fill")
                 } description: {
                     Text("missing.loadFailed.detail")
                 } actions: {
@@ -110,7 +110,7 @@ struct MissingItemsView: View {
 
             if model.loadFailed {
                 Section {
-                    Label(LaPlumaString("missing.itemsLoadFailed"), systemImage: "exclamationmark.triangle.fill")
+                    Label(FoliocliqString("missing.itemsLoadFailed"), systemImage: "exclamationmark.triangle.fill")
                         .apertureStatusSurface(.critical)
                     Button(ApertureString("common.retry")) {
                         Task { await model.load(api: session.api, caseID: caseID) }
@@ -282,7 +282,7 @@ struct BatchCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Aperture.Spacing.m) {
-            Text(LaPlumaFormat(
+            Text(FoliocliqFormat(
                 "missing.questionSummary",
                 batch.itemCount,
                 batch.estimatedMinutes
@@ -433,7 +433,7 @@ struct MissingItemRow: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityValue(Text(LaPlumaString(showsWhy ? "Expanded" : "Collapsed")))
+                .accessibilityValue(Text(FoliocliqString(showsWhy ? "Expanded" : "Collapsed")))
                 .font(Aperture.Typography.caption)
                 .apertureMinimumTouchTarget(expandHorizontally: true)
 
@@ -490,7 +490,7 @@ struct CannotObtainView: View {
     var body: some View {
         List {
             Section {
-                Text("A reviewer can help record why this item is unavailable and what the agency instructions permit next. LaPluma will not invent a substitute or decide whether one is sufficient.")
+                Text("A reviewer can help record why this item is unavailable and what the agency instructions permit next. Foliocliq will not invent a substitute or decide whether one is sufficient.")
             }
             if let citation = item.citation {
                 Section("Agency source") { CitationView(citation) }

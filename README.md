@@ -1,15 +1,15 @@
-# LaPluma — Application Preparation Platform
+# Foliocliq — Application Preparation Platform
 
 **Documentation:** [hybridcloudworks.github.io/PEN-lapluma_app](https://hybridcloudworks.github.io/PEN-lapluma_app/)
 
-Planning navigation: [approved GCP target and Document Library](docs/wiki/adr/ADR-019-lean-gcp-document-library.md). App and integration work is tracked on the private LaPluma project boards.
+Planning navigation: [approved GCP target and Document Library](docs/wiki/adr/ADR-019-lean-gcp-document-library.md). App and integration work is tracked on the private Foliocliq project boards.
 
 > **Architecture requirement:** Every feature or behavior change must update
 > [`ARCH-HANDOFF.md`](docs/project/ARCH-HANDOFF.md) in the same pull request with the implemented app behavior,
 > expected cloud contract, and any security, tenancy, data, API, or migration impact.
 
 **Codename:** Aperture
-**Product name:** LaPluma
+**Product name:** Foliocliq (LaPluma until 2026-12-27; live identifiers keep the old name, see [ADR-020](docs/wiki/adr/ADR-020-foliocliq-product-name.md))
 **Document class:** Enterprise Solution Definition (ESD) — **Rev B** (2026-08-01)
 **Status:** Rev B was conditionally signed off by all 18 discipline SMEs and approved for Architecture Review Board (ARB) and Security Review Board (SRB) intake. [ADR-019](docs/wiki/adr/ADR-019-lean-gcp-document-library.md) (2026-09-13) has since replaced its Azure platform choices with GCP; documents 00–14 have not yet been revised to match.
 
@@ -17,7 +17,7 @@ Planning navigation: [approved GCP target and Document Library](docs/wiki/adr/AD
 
 ## What this repository contains
 
-This repository holds the complete, board-ready solution definition for **LaPluma** (internal
+This repository holds the complete, board-ready solution definition for **Foliocliq** (internal
 codename **Aperture**), a native
 Apple-platform (iOS / iPadOS / macOS) application that helps applicants and administrators
 **prepare** immigration-related and government-agency applications — by collecting information,
@@ -26,7 +26,7 @@ official agency forms, and generating a reviewable, exportable application packa
 
 > ### Governing constraint — read this first
 >
-> **LaPluma is not a law firm and does not provide legal advice.** It does not assess eligibility,
+> **Foliocliq is not a law firm and does not provide legal advice.** It does not assess eligibility,
 > predict outcomes, recommend which benefit to seek, or represent anyone before any agency. It is a
 > *scrivener-class* tool: it organizes information the user supplies, transcribes it onto the
 > official form the user (or their authorized legal representative) selected, and shows the user
@@ -164,7 +164,7 @@ exit blockers. Two disciplines — Agentic AI and Responsible AI — sign condit
 | Path | Contents | Status |
 |---|---|---|
 | [`apps/packages/ApertureKit`](apps/packages/ApertureKit) | Shared Swift package: domain types, API client + stub, design system | **Builds; its Swift Testing suite runs in CI on every pull request** |
-| [`apps/ios/ApertureApp`](apps/ios/ApertureApp) | LaPluma iOS applicant app, screens S-01…S-15, plus [`ApertureApp.xcodeproj`](apps/ios/ApertureApp.xcodeproj) | **Builds in CI; its XCUITest journeys run in CI** |
+| [`apps/ios/ApertureApp`](apps/ios/ApertureApp) | Foliocliq iOS applicant app, screens S-01…S-15, plus [`ApertureApp.xcodeproj`](apps/ios/ApertureApp.xcodeproj) | **Builds in CI; its XCUITest journeys run in CI** |
 
 > **Checked by CI, not by a point-in-time claim.** Pull requests that change the app, the
 > shared package, or the contracts run the package's full Swift Testing suite on macOS 26 /
@@ -214,7 +214,7 @@ scaffolded.
 |---|---|
 | **Default branch** | `main` |
 | **Source of truth for documentation** | `docs/` on `main`: the solution definition and ADRs in `docs/wiki/`, internal review and delivery records in `docs/project/` |
-| **Review and implementation tracking** | The private LaPluma project boards, [`CODE_REVIEW.md`](docs/project/CODE_REVIEW.md), [`REVIEW.md`](docs/project/REVIEW.md), and [`MOBILE_IMPLEMENTATION_LEDGER.md`](docs/project/MOBILE_IMPLEMENTATION_LEDGER.md) |
+| **Review and implementation tracking** | The private Foliocliq project boards, [`CODE_REVIEW.md`](docs/project/CODE_REVIEW.md), [`REVIEW.md`](docs/project/REVIEW.md), and [`MOBILE_IMPLEMENTATION_LEDGER.md`](docs/project/MOBILE_IMPLEMENTATION_LEDGER.md) |
 | **Documentation site** | [hybridcloudworks.github.io/PEN-lapluma_app](https://hybridcloudworks.github.io/PEN-lapluma_app/), built from `docs/wiki/` by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push to `main` that changes it. Edit the files in `docs/wiki/` through a pull request |
 
 ## License

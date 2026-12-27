@@ -9,11 +9,11 @@ struct LocalizationTests {
     func complianceCopyUsesSelectedLocale() {
         #expect(
             ApertureString("disclosure.notALawFirm", locale: Locale(identifier: "en"))
-                == "LaPluma is not a law firm and does not give legal advice."
+                == "Foliocliq is not a law firm and does not give legal advice."
         )
         #expect(
             ApertureString("disclosure.notALawFirm", locale: Locale(identifier: "es"))
-                == "LaPluma no es un bufete de abogados y no da asesoría legal."
+                == "Foliocliq no es un bufete de abogados y no da asesoría legal."
         )
     }
 

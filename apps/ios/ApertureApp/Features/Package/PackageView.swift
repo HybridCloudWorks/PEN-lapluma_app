@@ -85,15 +85,15 @@ struct PackageView: View {
                 }
             }
 
-            Section(LaPlumaString("Filing checklist")) {
+            Section(FoliocliqString("Filing checklist")) {
                 if let fee = generated.filingChecklist.feeUSDCents {
-                    LabeledContent(LaPlumaString("Fee"), value: Decimal(fee) / 100, format: .currency(code: "USD"))
+                    LabeledContent(FoliocliqString("Fee"), value: Decimal(fee) / 100, format: .currency(code: "USD"))
                 }
                 if let address = generated.filingChecklist.filingAddress {
-                    LabeledContent(LaPlumaString("Where to file"), value: address)
+                    LabeledContent(FoliocliqString("Where to file"), value: address)
                 }
                 ForEach(generated.filingChecklist.wetInkSignaturePoints) { point in
-                    Label(LaPlumaFormat("package.signByHand", point.formNumber, point.partLabel),
+                    Label(FoliocliqFormat("package.signByHand", point.formNumber, point.partLabel),
                           systemImage: "signature")
                         .font(Aperture.Typography.caption)
                 }
@@ -114,7 +114,7 @@ struct PackageView: View {
                 }
                 if let exportingChannel {
                     ProgressView(
-                        LaPlumaFormat(
+                        FoliocliqFormat(
                             "package.exportPreparing",
                             ApertureString(String.LocalizationValue(exportingChannel.localizationKey))
                         )
@@ -289,7 +289,7 @@ struct PackageView: View {
             return
         } catch {
             ApertureHaptics.feedback(.error)
-            exportError = LaPlumaString("package.exportFailed")
+            exportError = FoliocliqString("package.exportFailed")
         }
     }
 }
@@ -414,7 +414,7 @@ private struct SecureLinkView: View {
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button(
-                        link == nil ? LaPlumaString("Cancel") : LaPlumaString("Done")
+                        link == nil ? FoliocliqString("Cancel") : FoliocliqString("Done")
                     ) { dismiss() }
                 }
             }
@@ -438,7 +438,7 @@ private struct SecureLinkView: View {
             }
             link = createdLink
         } catch {
-            errorMessage = LaPlumaString("The secure link could not be created. Try again.")
+            errorMessage = FoliocliqString("The secure link could not be created. Try again.")
         }
     }
 }
@@ -450,7 +450,7 @@ struct OutputRow: View {
         VStack(alignment: .leading, spacing: Aperture.Spacing.xs) {
             Text(output.formNumber ?? output.kind.localizedTitle)
                 .font(Aperture.Typography.value)
-            Text(LaPlumaFormat("package.pageCount", output.pageCount))
+            Text(FoliocliqFormat("package.pageCount", output.pageCount))
                 .font(Aperture.Typography.caption)
                 .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
 
@@ -476,6 +476,6 @@ struct OutputRow: View {
 
 private extension PDFOutput.Kind {
     var localizedTitle: String {
-        LaPlumaString(String.LocalizationValue("package.outputKind.\(rawValue)"))
+        FoliocliqString(String.LocalizationValue("package.outputKind.\(rawValue)"))
     }
 }

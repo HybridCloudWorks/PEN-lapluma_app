@@ -1,10 +1,10 @@
 ---
-title: LaPluma solution definition
+title: Foliocliq solution definition
 ---
 
-# LaPluma solution definition
+# Foliocliq solution definition
 
-LaPluma (internal codename **Aperture**) is a native Apple-platform application that helps
+Foliocliq (internal codename **Aperture**) is a native Apple-platform application that helps
 applicants and administrators **prepare** immigration-related and government-agency
 applications: it collects information, extracts data from the user's own documents, fills the
 official agency forms, and produces a reviewable, exportable package that the human files.
@@ -14,7 +14,7 @@ Architecture Decision Records. [ADR-019](adr/ADR-019-lean-gcp-document-library.m
 (2026-09-13) has since replaced the Azure platform choices with a lean GCP architecture and
 the Document Library; where documents 00–14 still describe Azure, ADR-019 takes precedence.
 
-> **LaPluma is not a law firm and does not give legal advice.** It is a scrivener-class tool:
+> **Foliocliq is not a law firm and does not give legal advice.** It is a scrivener-class tool:
 > it organizes information the user supplies and transcribes it onto the official form the
 > user, or their authorized legal representative, selected. See
 > [09 Responsible AI](09-responsible-ai.md).
@@ -76,6 +76,7 @@ sign-off.
 - [016 Role-Adaptive Boundaries](adr/ADR-016-role-adaptive-platform-boundaries.md)
 - [017 Isolated Demo Tenancy](adr/ADR-017-isolated-demo-tenancy.md)
 - [018 Public Evidence Relay](adr/ADR-018-public-evidence-relay-capability.md)
+- [020 Foliocliq Product Name](adr/ADR-020-foliocliq-product-name.md)
 
 **Appendices**
 

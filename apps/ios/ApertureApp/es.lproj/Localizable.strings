@@ -6,7 +6,7 @@
 "Notifications" = "Notificaciones";
 "Scanner unavailable" = "El escáner no está disponible";
 "Search by form number or title" = "Busque por número o título de formulario";
-"\"You have an update in LaPluma.\"" = "\"Tiene una actualización en LaPluma.\"";
+"\"You have an update in Foliocliq.\"" = "\"Tiene una actualización en Foliocliq.\"";
 "You're offline. Captures and typed answers stay on this device." = "No tiene conexión. Las capturas y respuestas escritas permanecen en este dispositivo.";
 "AI needs a connection. You can still use Type it in and save your answers." = "La IA necesita conexión. Puede usar Escribir respuestas y guardar sus respuestas.";
 
@@ -25,7 +25,7 @@
 "Email" = "Correo electrónico";
 "Name" = "Nombre";
 "What should we call you?" = "¿Cómo quiere que le llamemos?";
-"I understand that LaPluma is not a law firm and cannot give me legal advice." = "Entiendo que LaPluma no es un bufete de abogados y no puede darme asesoría legal.";
+"I understand that Foliocliq is not a law firm and cannot give me legal advice." = "Entiendo que Foliocliq no es un bufete de abogados y no puede darme asesoría legal.";
 "Create passkey" = "Crear llave de acceso";
 "A few details, then Face ID." = "Unos datos y luego Face ID.";
 "No password to create or remember." = "No necesita crear ni recordar una contraseña.";
@@ -126,7 +126,7 @@
 "Keep this document sealed?" = "¿Mantener este documento sellado?";
 "Keep sealed" = "Mantener sellado";
 "Cancel" = "Cancelar";
-"We will store possession only. LaPluma will never preview, read, or extract this document, and this cannot be undone." = "Solo registraremos que lo tiene. LaPluma nunca mostrará, leerá ni extraerá este documento, y esto no se puede deshacer.";
+"We will store possession only. Foliocliq will never preview, read, or extract this document, and this cannot be undone." = "Solo registraremos que lo tiene. Foliocliq nunca mostrará, leerá ni extraerá este documento, y esto no se puede deshacer.";
 "We couldn't save that document type. Try again." = "No pudimos guardar ese tipo de documento. Inténtelo de nuevo.";
 
 /* Paquete y entrega */
@@ -170,11 +170,11 @@
 "capture.photoFileName" = "Foto %@";
 "settings.deleteConfirmationInstruction" = "Escriba %@ para confirmar.";
 "package.signByHand" = "Firme a mano: %1$@ %2$@";
-"package.manifestTitle" = "Paquete de solicitud de LaPluma";
+"package.manifestTitle" = "Paquete de solicitud de Foliocliq";
 "package.manifestGenerated" = "Generado: %@";
 "package.manifestVerification" = "Verificación: %1$lld campos revisados; %2$lld diferencias";
 "package.manifestIncludedOutputs" = "Documentos incluidos:";
-"package.manifestNotFiled" = "LaPluma no es un bufete de abogados. Este paquete no se ha presentado ante ninguna agencia.";
+"package.manifestNotFiled" = "Foliocliq no es un bufete de abogados. Este paquete no se ha presentado ante ninguna agencia.";
 "package.exportPreparing" = "Preparando %@…";
 "package.exportFailed" = "No se pudo preparar el paquete. Revise su conexión e inténtelo de nuevo.";
 "package.outputKind.COVER_INDEX" = "Índice de portada";
@@ -186,7 +186,7 @@
 
 
 /* Texto restante para solicitantes cubierto por la verificación estática */
-"A reviewer can help record why this item is unavailable and what the agency instructions permit next. LaPluma will not invent a substitute or decide whether one is sufficient." = "Una persona revisora puede registrar por qué este elemento no está disponible y qué permiten hacer las instrucciones de la agencia. LaPluma no inventará un reemplazo ni decidirá si alguno es suficiente.";
+"A reviewer can help record why this item is unavailable and what the agency instructions permit next. Foliocliq will not invent a substitute or decide whether one is sufficient." = "Una persona revisora puede registrar por qué este elemento no está disponible y qué permiten hacer las instrucciones de la agencia. Foliocliq no inventará un reemplazo ni decidirá si alguno es suficiente.";
 "Adding your document…" = "Agregando su documento…";
 "Agency source" = "Fuente de la agencia";
 "Always on" = "Siempre activadas";
@@ -206,7 +206,7 @@
 "Has their own sign-in" = "Tiene su propio inicio de sesión";
 "I can't get this" = "No puedo conseguir esto";
 "Internal demo · Do not use real information" = "Demostración interna · No use información real";
-"LaPluma" = "LaPluma";
+"Foliocliq" = "Foliocliq";
 "Looks good" = "Se ve bien";
 "Makes speaking the default way to answer, uses larger buttons, and removes the voice time limit." = "Hace que hablar sea la forma predeterminada de responder, usa botones más grandes y elimina el límite de tiempo de voz.";
 "Notification settings" = "Configuración de notificaciones";
@@ -378,7 +378,7 @@
 /* MVP Terminar juntos */
 "Guided Finish" = "Finalización guiada";
 "Choose a short focus session" = "Elija una sesión breve";
-"LaPluma will group the paperwork tasks that fit. Required items stay ahead of optional items." = "LaPluma agrupará las tareas de documentación que alcancen. Los elementos obligatorios aparecerán antes que los opcionales.";
+"Foliocliq will group the paperwork tasks that fit. Required items stay ahead of optional items." = "Foliocliq agrupará las tareas de documentación que alcancen. Los elementos obligatorios aparecerán antes que los opcionales.";
 "Time available" = "Tiempo disponible";
 "Start focused session" = "Iniciar sesión enfocada";
 "This orders paperwork tasks only. It does not predict an agency decision or rank the strength of evidence." = "Esto solo ordena tareas de documentación. No predice una decisión de la agencia ni califica la solidez de la evidencia.";
@@ -423,7 +423,7 @@
 "A connection is required to create or manage a private request." = "Se necesita conexión para crear o administrar una solicitud privada.";
 "Share the link" = "Compartir el enlace";
 "Share link" = "Compartir enlace";
-"Private LaPluma document request" = "Solicitud privada de documento de LaPluma";
+"Private Foliocliq document request" = "Solicitud privada de documento de Foliocliq";
 "Open this private upload link. I will send the access code separately." = "Abra este enlace privado de carga. Le enviaré el código de acceso por separado.";
 "Send this code separately" = "Envíe este código por separado";
 "Copy code" = "Copiar código";
@@ -445,7 +445,7 @@
 "Request revoked" = "Solicitud revocada";
 "Request expired" = "Solicitud vencida";
 "Private upload" = "Carga privada";
-"A LaPluma user asked you to send one document." = "Una persona que usa LaPluma le pidió enviar un documento.";
+"A Foliocliq user asked you to send one document." = "Una persona que usa Foliocliq le pidió enviar un documento.";
 "Enter the code they sent separately. No request details are shown before the code is accepted." = "Ingrese el código que recibió por separado. No se muestran detalles de la solicitud hasta aceptar el código.";
 "Requested document" = "Documento solicitado";
 "Submit sample document" = "Enviar documento de muestra";
@@ -498,25 +498,25 @@
 "Passwords and SMS codes are never used. Only approved Google Workspace and Microsoft Entra ID institutional directories can authenticate." = "Nunca se usan contraseñas ni códigos por SMS. Solo los directorios institucionales aprobados de Google Workspace y Microsoft Entra ID pueden autenticarse.";
 "Administrator Approval Required" = "Se requiere aprobación del administrador";
 "Enterprise SAML Consent" = "Consentimiento empresarial SAML";
-"Your organization requires an IT administrator to approve LaPluma before users can sign in." = "Su organización requiere que un administrador de TI apruebe LaPluma antes de que los usuarios puedan iniciar sesión.";
+"Your organization requires an IT administrator to approve Foliocliq before users can sign in." = "Su organización requiere que un administrador de TI apruebe Foliocliq antes de que los usuarios puedan iniciar sesión.";
 "To complete access:" = "Para completar el acceso:";
 "1. Contact your Microsoft Entra ID or Google Workspace administrator." = "1. Comuníquese con su administrador de Microsoft Entra ID o Google Workspace.";
-"2. Request approval for the LaPluma enterprise application registration." = "2. Solicite la aprobación para el registro de la aplicación empresarial LaPluma.";
+"2. Request approval for the Foliocliq enterprise application registration." = "2. Solicite la aprobación para el registro de la aplicación empresarial Foliocliq.";
 "3. Once approved, sign in again with your institutional account." = "3. Una vez aprobada, vuelva a iniciar sesión con su cuenta institucional.";
 "I Understand" = "Entendido";
 "App Approval" = "Aprobación de la aplicación";
 "Administrator Consent Link" = "Enlace de consentimiento de administrador";
 "Capture Document" = "Capturar documento";
 "Close" = "Cerrar";
-"LaPluma Enterprise App Admin Approval" = "Aprobación de administrador para la aplicación empresarial LaPluma";
+"Foliocliq Enterprise App Admin Approval" = "Aprobación de administrador para la aplicación empresarial Foliocliq";
 "Share Approval Link" = "Compartir enlace de aprobación";
 "Share this link with your IT department to grant tenant-wide consent:" = "Comparta este enlace con su departamento de TI para otorgar el consentimiento para toda la organización:";
 "Smart Loupe" = "Escáner inteligente";
 "Smart document scanner" = "Escáner inteligente";
 "Scanned document" = "Documento escaneado";
-"sso.adminApprovalMessage" = "Otorgue el consentimiento de administrador de la organización para el inicio de sesión único empresarial de LaPluma: %@";
+"sso.adminApprovalMessage" = "Otorgue el consentimiento de administrador de la organización para el inicio de sesión único empresarial de Foliocliq: %@";
 /* APP-16: applicant and workforce sign-in paths */
-"Sign in with the passkey you created for LaPluma. Any email address works." = "Inicie sesión con la llave de acceso que creó para LaPluma. Sirve cualquier dirección de correo electrónico.";
+"Sign in with the passkey you created for Foliocliq. Any email address works." = "Inicie sesión con la llave de acceso que creó para Foliocliq. Sirve cualquier dirección de correo electrónico.";
 "Account type" = "Tipo de cuenta";
 "Personal" = "Personal";
 "Organization" = "Organización";

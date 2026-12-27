@@ -22,7 +22,7 @@ struct HomeView: View {
                 case .failed:
                     ApertureMessageView(
                         .offline,
-                        action: (LaPlumaString("Try again"), { Task { await model.load(api: session.api) } })
+                        action: (FoliocliqString("Try again"), { Task { await model.load(api: session.api) } })
                     )
                 case .loaded:
                     content
@@ -34,7 +34,7 @@ struct HomeView: View {
                     NavigationLink { InboxView() } label: {
                         Image(systemName: "bell")
                     }
-                    .accessibilityLabel(LaPlumaString("Notifications"))
+                    .accessibilityLabel(FoliocliqString("Notifications"))
                 }
             }
             .task(id: session.dataRevision) { await model.load(api: session.api) }
@@ -221,7 +221,7 @@ struct CreateFolderView: View {
             onCreated()
             dismiss()
         } catch {
-            errorMessage = LaPlumaString("The folder could not be created. Try again.")
+            errorMessage = FoliocliqString("The folder could not be created. Try again.")
         }
     }
 }
@@ -232,7 +232,7 @@ struct AttentionRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Aperture.Spacing.xs) {
             Text(item.title).font(Aperture.Typography.value)
-            Text(LaPlumaFormat("home.attentionCount", item.blockingCount))
+            Text(FoliocliqFormat("home.attentionCount", item.blockingCount))
                 .font(Aperture.Typography.caption.weight(.medium))
                 .foregroundStyle(Aperture.Palette.actionYellow)
         }
@@ -254,7 +254,7 @@ struct FolderCard: View {
 
             VStack(alignment: .leading, spacing: Aperture.Spacing.s) {
                 Text(folder.name).font(Aperture.Typography.value)
-                Text(LaPlumaFormat(
+                Text(FoliocliqFormat(
                     "home.folderSummary",
                     folder.persons.count,
                     folder.documentCount
@@ -293,7 +293,7 @@ private struct CompactProgressCounters: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(LaPlumaFormat(
+        .accessibilityLabel(FoliocliqFormat(
             "home.progressAccessibility",
             counters.fieldsFilled,
             counters.fieldsRequired,

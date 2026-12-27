@@ -16,7 +16,7 @@ import unittest
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 DESIGN_TOKENS_SWIFT = REPO_ROOT / "apps" / "packages" / "ApertureKit" / "Sources" / "ApertureUI" / "DesignTokens.swift"
-WORKFORCE_APP_SWIFT = REPO_ROOT / "apps" / "packages" / "ApertureKit" / "Sources" / "LaPlumaWorkforce" / "LaPlumaWorkforceApp.swift"
+WORKFORCE_APP_SWIFT = REPO_ROOT / "apps" / "packages" / "ApertureKit" / "Sources" / "FoliocliqWorkforce" / "FoliocliqWorkforceApp.swift"
 APERTURE_UI_EN = REPO_ROOT / "apps" / "packages" / "ApertureKit" / "Sources" / "ApertureUI" / "Resources" / "en.lproj" / "Localizable.strings"
 APERTURE_UI_ES = REPO_ROOT / "apps" / "packages" / "ApertureKit" / "Sources" / "ApertureUI" / "Resources" / "es.lproj" / "Localizable.strings"
 APERTURE_APP_EN = REPO_ROOT / "apps" / "ios" / "ApertureApp" / "en.lproj" / "Localizable.strings"

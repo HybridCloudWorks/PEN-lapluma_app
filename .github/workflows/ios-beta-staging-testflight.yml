@@ -110,8 +110,8 @@ jobs:
           APERTURE_BUILD_NUMBER_OVERRIDE: ${{ github.run_number }}
         run: |
           set -euo pipefail
-          tools/validate-ios-release.sh "$RUNNER_TEMP/LaPluma-Beta-0.3-Preflight.xcarchive"
-          echo "PREFLIGHT_ARCHIVE_PATH=$RUNNER_TEMP/LaPluma-Beta-0.3-Preflight.xcarchive" >> "$GITHUB_ENV"
+          tools/validate-ios-release.sh "$RUNNER_TEMP/Foliocliq-Beta-0.3-Preflight.xcarchive"
+          echo "PREFLIGHT_ARCHIVE_PATH=$RUNNER_TEMP/Foliocliq-Beta-0.3-Preflight.xcarchive" >> "$GITHUB_ENV"
 
       # Upload Mode Steps (run when upload_to_testflight is true)
       - name: Materialize protected App Store Connect key
@@ -179,9 +179,9 @@ jobs:
 
           # Install provisioning profile
           mkdir -p ~/Library/MobileDevice/"Provisioning Profiles"
-          echo "$APPLE_PROVISIONING_PROFILE_BASE64" | /usr/bin/base64 -D > "$RUNNER_TEMP/LaPluma.mobileprovision"
-          profile_uuid="$(/usr/libexec/PlistBuddy -c 'Print :UUID' /dev/stdin <<< $(security cms -D -i "$RUNNER_TEMP/LaPluma.mobileprovision"))"
-          cp "$RUNNER_TEMP/LaPluma.mobileprovision" ~/Library/MobileDevice/"Provisioning Profiles/${profile_uuid}.mobileprovision"
+          echo "$APPLE_PROVISIONING_PROFILE_BASE64" | /usr/bin/base64 -D > "$RUNNER_TEMP/Foliocliq.mobileprovision"
+          profile_uuid="$(/usr/libexec/PlistBuddy -c 'Print :UUID' /dev/stdin <<< $(security cms -D -i "$RUNNER_TEMP/Foliocliq.mobileprovision"))"
+          cp "$RUNNER_TEMP/Foliocliq.mobileprovision" ~/Library/MobileDevice/"Provisioning Profiles/${profile_uuid}.mobileprovision"
           echo "BETA_KEYCHAIN_PATH=$keychain_path" >> "$GITHUB_ENV"
           echo "Installed provisioning profile: ${profile_uuid}"
 
@@ -189,7 +189,7 @@ jobs:
         if: inputs.upload_to_testflight
         run: |
           set -euo pipefail
-          archive_path="$RUNNER_TEMP/LaPluma-Beta-0.3.xcarchive"
+          archive_path="$RUNNER_TEMP/Foliocliq-Beta-0.3.xcarchive"
           xcodebuild \
             -project apps/ios/ApertureApp.xcodeproj \
             -scheme ApertureApp \
@@ -272,15 +272,15 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Add :gatewayEndpoint string https://lp-gateway-staging-am9yq93d.uc.gateway.dev' "$manifest"
 
           if [[ -n "${BETA_IPA_PATH:-}" && -f "$BETA_IPA_PATH" ]]; then
-            cp "$BETA_IPA_PATH" "$artifact_root/LaPluma-Beta-0.3.ipa"
+            cp "$BETA_IPA_PATH" "$artifact_root/Foliocliq-Beta-0.3.ipa"
             cp "$BETA_EXPORT_PLIST" "$artifact_root/ExportOptions-Resolved.plist"
-            ditto -c -k --keepParent "$BETA_ARCHIVE_PATH" "$artifact_root/LaPluma-Beta-0.3.xcarchive.zip"
+            ditto -c -k --keepParent "$BETA_ARCHIVE_PATH" "$artifact_root/Foliocliq-Beta-0.3.xcarchive.zip"
             /usr/libexec/PlistBuddy -c 'Add :signed bool true' "$manifest"
-            (cd "$artifact_root" && shasum -a 256 LaPluma-Beta-0.3.ipa LaPluma-Beta-0.3.xcarchive.zip ExportOptions-Resolved.plist release-manifest.plist > SHA256SUMS)
+            (cd "$artifact_root" && shasum -a 256 Foliocliq-Beta-0.3.ipa Foliocliq-Beta-0.3.xcarchive.zip ExportOptions-Resolved.plist release-manifest.plist > SHA256SUMS)
           elif [[ -n "${PREFLIGHT_ARCHIVE_PATH:-}" && -d "$PREFLIGHT_ARCHIVE_PATH" ]]; then
-            ditto -c -k --keepParent "$PREFLIGHT_ARCHIVE_PATH" "$artifact_root/LaPluma-Beta-0.3-Preflight.xcarchive.zip"
+            ditto -c -k --keepParent "$PREFLIGHT_ARCHIVE_PATH" "$artifact_root/Foliocliq-Beta-0.3-Preflight.xcarchive.zip"
             /usr/libexec/PlistBuddy -c 'Add :signed bool false' "$manifest"
-            (cd "$artifact_root" && shasum -a 256 LaPluma-Beta-0.3-Preflight.xcarchive.zip release-manifest.plist > SHA256SUMS)
+            (cd "$artifact_root" && shasum -a 256 Foliocliq-Beta-0.3-Preflight.xcarchive.zip release-manifest.plist > SHA256SUMS)
           fi
           echo "BETA_ARTIFACT_ROOT=$artifact_root" >> "$GITHUB_ENV"
 
@@ -327,7 +327,7 @@ jobs:
         if: always() && steps.package_artifacts.outcome == 'success'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: LaPluma-Beta-0.3-${{ github.run_number }}-${{ github.run_attempt }}
+          name: Foliocliq-Beta-0.3-${{ github.run_number }}-${{ github.run_attempt }}
           path: ${{ env.BETA_ARTIFACT_ROOT }}
           if-no-files-found: error
           compression-level: 0

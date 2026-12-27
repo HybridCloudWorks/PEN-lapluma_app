@@ -2,7 +2,7 @@
 
 Current App Store accessibility indication: **Supported across all common tasks (WCAG AA/AAA Audited)**.
 
-LaPluma is designed with a high-contrast, accessibility-first architecture (Mercury "Alpine banking at blue hour" design system):
+Foliocliq is designed with a high-contrast, accessibility-first architecture (Mercury "Alpine banking at blue hour" design system):
 - **Onyx Canvas (`#171721`) & Graphite Cards (`#1e1e2a`)**: Backdrops optimized for visual clarity and reduced eye strain.
 - **Ivory (`#ededf3`) & Ash (`#c3c3cc`) Typography**: Tested text contrast ratios exceeding WCAG AAA standards (14.8:1 on Onyx, 13.5:1 on Graphite).
 - **Cobalt Primary Actions (`#5266eb`)**: 4.7:1 contrast on dark surfaces, exceeding WCAG AA minimums.

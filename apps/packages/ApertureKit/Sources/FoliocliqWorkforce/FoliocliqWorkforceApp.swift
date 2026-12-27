@@ -4,7 +4,7 @@ import ApertureDomain
 import ApertureUI
 
 @main
-struct LaPlumaWorkforceApp: App {
+struct FoliocliqWorkforceApp: App {
     private let api = StubAPIClient()
     var body: some Scene {
         WindowGroup { WorkforceWorkbench(api: api) }
@@ -64,7 +64,7 @@ private struct WorkforceWorkbench: View {
                     }
                 }
                 .searchable(text: $search)
-                .navigationTitle("LaPluma Workforce")
+                .navigationTitle("Foliocliq Workforce")
                 .onChange(of: selectedClient) { _, client in Task { await loadCase(client) } }
                 .onSubmit(of: .search) { Task { await loadDirectory() } }
             } content: {

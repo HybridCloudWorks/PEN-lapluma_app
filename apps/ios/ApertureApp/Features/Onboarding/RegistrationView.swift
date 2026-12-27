@@ -36,14 +36,14 @@ struct RegistrationView: View {
                     }
 
                     VStack(spacing: Aperture.Spacing.s) {
-                        field(icon: "envelope", title: LaPlumaString("Email")) {
+                        field(icon: "envelope", title: FoliocliqString("Email")) {
                             TextField("Email", text: $email)
                                 .textContentType(.emailAddress)
                                 .keyboardType(.emailAddress)
                                 .textInputAutocapitalization(.never)
                         }
                         Divider()
-                        field(icon: "person", title: LaPlumaString("Name")) {
+                        field(icon: "person", title: FoliocliqString("Name")) {
                             TextField("What should we call you?", text: $displayName)
                                 .textContentType(.givenName)
                         }
@@ -52,7 +52,7 @@ struct RegistrationView: View {
 
                     VStack(alignment: .leading, spacing: Aperture.Spacing.s) {
                         Toggle(isOn: $acknowledgedNotALawFirm) {
-                            Text("I understand that LaPluma is not a law firm and cannot give me legal advice.")
+                            Text("I understand that Foliocliq is not a law firm and cannot give me legal advice.")
                                 .font(Aperture.Typography.body)
                         }
                         .accessibilityIdentifier("registration-acknowledgment-toggle")
@@ -79,7 +79,7 @@ struct RegistrationView: View {
                 .apertureGlassButton(prominent: true)
                 .buttonBorderShape(.roundedRectangle(radius: Aperture.Radius.control))
                 .disabled(!canSubmit)
-                .accessibilityHint(LaPlumaString("Uses Face ID or Touch ID. No password is created."))
+                .accessibilityHint(FoliocliqString("Uses Face ID or Touch ID. No password is created."))
 
                     DisclosureFooter()
                 }
@@ -214,8 +214,8 @@ struct SignInView: View {
                             Text("Welcome back")
                                 .font(Aperture.Typography.screenTitle)
                             Text(audience == .applicant
-                                ? LaPlumaString("Sign in with the passkey you created for LaPluma. Any email address works.")
-                                : LaPlumaString("Choose your secure workspace, then sign in with your enterprise provider or passkey."))
+                                ? FoliocliqString("Sign in with the passkey you created for Foliocliq. Any email address works.")
+                                : FoliocliqString("Choose your secure workspace, then sign in with your enterprise provider or passkey."))
                                 .font(Aperture.Typography.body)
                                 .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
                         }
@@ -238,7 +238,7 @@ struct SignInView: View {
                         VStack(spacing: Aperture.Spacing.m) {
                             Label {
                                 TextField(
-                                    audience == .applicant ? LaPlumaString("Email") : LaPlumaString("Work email"),
+                                    audience == .applicant ? FoliocliqString("Email") : FoliocliqString("Work email"),
                                     text: $email
                                 )
                                     .textContentType(.username)
@@ -284,7 +284,7 @@ struct SignInView: View {
                             .apertureGlassButton(prominent: true)
                             .buttonBorderShape(.roundedRectangle(radius: Aperture.Radius.control))
                             .disabled(!canContinue)
-                            .accessibilityHint(LaPlumaString("Uses the face or fingerprint already set up on this iPhone."))
+                            .accessibilityHint(FoliocliqString("Uses the face or fingerprint already set up on this iPhone."))
 
                             Button("Use account recovery") {
                                 // Internal fixture only. Production recovery is email OTP plus
@@ -298,8 +298,8 @@ struct SignInView: View {
 
                         Label(
                             audience == .applicant
-                                ? LaPlumaString("Passwords and SMS codes are never used. Your passkey stays on your devices.")
-                                : LaPlumaString("Passwords and SMS codes are never used. Only approved Google Workspace and Microsoft Entra ID institutional directories can authenticate."),
+                                ? FoliocliqString("Passwords and SMS codes are never used. Your passkey stays on your devices.")
+                                : FoliocliqString("Passwords and SMS codes are never used. Only approved Google Workspace and Microsoft Entra ID institutional directories can authenticate."),
                             systemImage: "lock.shield.fill"
                         )
                         .font(Aperture.Typography.caption)
@@ -470,7 +470,7 @@ private struct AdminApprovalGuidanceSheet: View {
                         }
 
                         VStack(alignment: .leading, spacing: Aperture.Spacing.m) {
-                            Text("Your organization requires an IT administrator to approve LaPluma before users can sign in.")
+                            Text("Your organization requires an IT administrator to approve Foliocliq before users can sign in.")
                                 .font(Aperture.Typography.body)
 
                             Text(organizationDomain)
@@ -481,7 +481,7 @@ private struct AdminApprovalGuidanceSheet: View {
 
                             VStack(alignment: .leading, spacing: Aperture.Spacing.xs) {
                                 Text("1. Contact your Microsoft Entra ID or Google Workspace administrator.")
-                                Text("2. Request approval for the LaPluma enterprise application registration.")
+                                Text("2. Request approval for the Foliocliq enterprise application registration.")
                                 Text("3. Once approved, sign in again with your institutional account.")
                             }
                             .font(Aperture.Typography.caption)
@@ -509,8 +509,8 @@ private struct AdminApprovalGuidanceSheet: View {
 
                                 ShareLink(
                                     item: consentUrl,
-                                    subject: Text("LaPluma Enterprise App Admin Approval"),
-                                    message: Text(verbatim: LaPlumaFormat("sso.adminApprovalMessage", consentUrl.absoluteString))
+                                    subject: Text("Foliocliq Enterprise App Admin Approval"),
+                                    message: Text(verbatim: FoliocliqFormat("sso.adminApprovalMessage", consentUrl.absoluteString))
                                 ) {
                                     Label("Share Approval Link", systemImage: "square.and.arrow.up")
                                         .fontWeight(.semibold)

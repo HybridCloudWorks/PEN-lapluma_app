@@ -89,7 +89,7 @@ jobs:
               successful one look like a failure.
             - Data loss or resurrection: a mutation that is not durable, or an
               erasure that does not erase.
-            - User-visible surfaces must say LaPluma, never Aperture (ADR-015).
+            - User-visible surfaces must say Foliocliq, never Aperture or LaPluma (ADR-020).
             - No third-party dependencies in `ApertureKit`.
 
             Report only findings you can evidence. Say plainly when you find

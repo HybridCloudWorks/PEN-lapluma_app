@@ -727,7 +727,7 @@ struct StubStorage: Codable {
             generatedAt: now.addingTimeInterval(-1_800),
             verification: VerificationReport(passed: true, fieldsVerified: 143, mismatches: 0),
             preparer: PreparerAttribution(
-                organizationName: "Prepared with LaPluma",
+                organizationName: "Prepared with Foliocliq",
                 verificationStatus: "UNREPRESENTED",
                 verificationType: nil
             ),

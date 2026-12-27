@@ -9,7 +9,7 @@ title: "ADR-016: Role-adaptive platform boundaries"
 
 ## Decision
 
-LaPluma uses shared domain and API contracts with three deliberately different surfaces:
+Foliocliq uses shared domain and API contracts with three deliberately different surfaces:
 
 - iPhone/iPad applicant mode retains folder, capture, missing-item, interview, review, and package access allowed to the applicant.
 - iPad reviewer-lite mode exposes assigned review work only when the session contains the reviewer capability.

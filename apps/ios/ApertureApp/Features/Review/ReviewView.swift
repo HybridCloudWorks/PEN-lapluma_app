@@ -237,7 +237,7 @@ struct FieldDetailSheet: View {
             dismiss()
         } catch {
             ApertureHaptics.feedback(.error)
-            confirmationError = LaPlumaString("review.confirmationFailed")
+            confirmationError = FoliocliqString("review.confirmationFailed")
         }
     }
 }

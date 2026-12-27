@@ -6,7 +6,7 @@ import ApertureAPI
 ///
 /// With `--ui-testing-auth-stub` on the launch command line, `EnterpriseSignInFlow` returns this
 /// credential instead of opening the browser or calling the backend, so UI journeys never touch
-/// real authentication. The token is not a JWT and every LaPluma backend rejects it.
+/// real authentication. The token is not a JWT and every Foliocliq backend rejects it.
 ///
 /// The whole file is `#if DEBUG`: it does not exist in a Release build, and
 /// `tools/validate-ios-release.sh` fails the archive if either string below appears in it.
