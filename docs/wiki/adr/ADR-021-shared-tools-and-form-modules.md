@@ -131,6 +131,17 @@ A person using the app on their own, with no clinic, is outside HIPAA but likely
 Until then `dataClass: HEALTH` modules stay `PREVIEW`, use made-up data only, and no screen may say the
 app is ready for patient information.
 
+### The first three health forms
+
+| Form | Built from | Why |
+|---|---|---|
+| Patient intake | USCDI Version 7, July 2026 (HHS) | We found no official US intake form. This is the federal list of data that health systems exchange |
+| Medicine list | Form FDA 3664, "My Medicine Record" | Official, public domain and written for patients |
+| Records release | 45 CFR 164.508(c) | The rule lists what a valid permission must contain |
+
+CMS-1500 and UB-04 are left out because they are copyrighted. Sources, reuse rights and what still needs
+a professional's review are in `blueprints/standard/README.md` in PEN-lapluma_infra.
+
 Module questions collect; they never interpret. No health question scores, screens, warns about a
 combination, or says what an answer means. That is the medical form of the ADR-001 boundary.
 

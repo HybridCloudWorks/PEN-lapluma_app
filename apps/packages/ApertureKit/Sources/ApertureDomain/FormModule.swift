@@ -188,6 +188,8 @@ public struct ModulePackage: Identifiable, Codable, Sendable, Hashable {
     public var id: String { packageCode }
 
     public let packageCode: String
+    /// The Blueprint this package fills, as `namespace/blueprintId`, when it has its own.
+    public let blueprint: String?
     /// Nil means a new case opens empty: the package is listed, but its questions have
     /// not been written yet.
     public let starter: ModuleStarter?

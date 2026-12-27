@@ -15,6 +15,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 MODULES = REPO_ROOT / "apps/packages/ApertureKit/Sources/ApertureDomain/Resources"
 
 PINNED = {
+    "health": "70e12e4897c070fa06d6bb6fa916a68531c4697beff2d03af2f63a5b5501ca0f",
     "immigration": "532c55576f689e44ca1d5a8ba175a7deec35f31b71b2e38def5d5a82a59541d2",
 }
 
@@ -59,6 +60,11 @@ class FormModuleFileTests(unittest.TestCase):
                         text = question["prompt"][language]
                         self.assertIn("{person}", text)
                         self.assertEqual(re.findall(r"\{[^}]*\}", text), ["{person}"], text)
+
+    def test_health_stays_a_preview_until_adr_021_is_met(self):
+        for module_id, module in self.modules.items():
+            if module["dataClass"] == "HEALTH":
+                self.assertEqual(module["status"], "PREVIEW", module_id)
 
     def test_recognizer_patterns_compile(self):
         for module in self.modules.values():

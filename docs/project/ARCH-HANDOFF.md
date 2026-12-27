@@ -235,6 +235,27 @@ platform navigation checks; and a complete synthetic case with every forbidden n
 
 ## Change ledger
 
+### 2026-12-27 — The health module ships as a preview (ADR-021, part 3)
+
+**Implemented in the app and shared packages**
+
+- `Resources/health.json` carries three packages: patient intake, medicine list and records release. Every
+  build decodes and checks it. **No screen shows it and no case can be started from it.**
+- `FormModuleRegistry.module(forPackage:)` and `starter(for:)` now answer for offered modules only.
+- `ModulePackage.blueprint` names the form a package fills.
+
+**Expected cloud behavior**
+
+- None changes. PEN-lapluma_infra carries the same bytes and the three Blueprints. An institution sees a
+  standard form only when it is granted.
+
+**Security, tenancy, data and migration**
+
+- No health information is collected, stored or sent. The registry refuses a `HEALTH` module marked active.
+- C-06 and 06 §6.13 now say that serving a clinic would end the "HIPAA does not apply" conclusion.
+- Unresolved: the interview asks one question for one answer, so lists (medicines, conditions, allergies)
+  are on the forms but cannot be asked yet. Turning health on needs that, and everything ADR-021 lists.
+
 ### 2026-12-27 — Relationships, document types and the scanner read form modules (ADR-021, part 2)
 
 **Implemented in the app and shared packages**

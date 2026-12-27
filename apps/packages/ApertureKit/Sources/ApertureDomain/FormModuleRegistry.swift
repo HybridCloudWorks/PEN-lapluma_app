@@ -26,7 +26,7 @@ public struct FormModuleRegistry: Sendable {
 
     /// Module files shipped inside ApertureDomain. Adding a module means adding its file
     /// and its name here.
-    static let bundledModuleIDs = ["immigration"]
+    static let bundledModuleIDs = ["immigration", "health"]
 
     /// The files are part of the build and every pull request decodes them, so a failure
     /// here is a broken build rather than something a user can recover from.
@@ -186,12 +186,13 @@ public struct FormModuleRegistry: Sendable {
         modules.lazy.flatMap(\.documentTypes).first { $0.code == documentClass.rawValue }
     }
 
+    /// Nil for a preview module's package, so no case can be started from one.
     public func module(forPackage packageCode: String) -> FormModule? {
-        modules.first { module in module.packages.contains { $0.packageCode == packageCode } }
+        offered.first { module in module.packages.contains { $0.packageCode == packageCode } }
     }
 
     public func starter(for packageCode: String) -> ModuleStarter? {
-        modules.lazy.flatMap(\.packages).first { $0.packageCode == packageCode }?.starter
+        offered.lazy.flatMap(\.packages).first { $0.packageCode == packageCode }?.starter
     }
 
     static func loadBundled(_ moduleID: String) throws -> FormModule {

@@ -11,6 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the rel
 - The headless mock token (`lp_saml_mock_token_…`), which the backend now rejects, is gone. UI tests use `UITestingAuthStub`, compiled only into DEBUG builds and activated by `--ui-testing-auth-stub`; `tools/validate-ios-release.sh` fails a Release archive that contains it.
 
 ### Changed
+- The app carries a health module as a hidden preview: patient intake, medicine list and records release, each question with its source. No screen shows it and no case can use it until the requirements in ADR-021 exist.
 - Relationships, document types and the scanner now read form modules too, so none of them is written for immigration in code (ADR-021). The document-type list offers the same choices in a slightly different order, and recognised documents are named in Spanish when the app is in Spanish. A document type the app does not know is kept and never read.
 - Starter questions and roles now come from a form module, a data file with a source for every blank (ADR-021). Immigration is the first module. Interviews for N-400, I-765 and I-131 cases ask that form's questions; they used to ask the I-130's and never finished.
 - New app icon and welcome-screen mark: one bent wire that is both a page with a cut corner and a paperclip, in black on yellow. It replaces the purple feather.
