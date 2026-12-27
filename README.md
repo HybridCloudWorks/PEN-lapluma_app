@@ -9,7 +9,7 @@ Planning navigation: [approved GCP target and Document Library](docs/wiki/adr/AD
 > expected cloud contract, and any security, tenancy, data, API, or migration impact.
 
 **Codename:** Aperture
-**Product name:** Foliocliq (LaPluma until 2026-12-27; live identifiers keep the old name, see [ADR-020](docs/wiki/adr/ADR-020-foliocliq-product-name.md))
+**Product name:** Foliocliq (LaPluma until 2026-12-27; what still has the old name is in [ADR-020](docs/wiki/adr/ADR-020-foliocliq-product-name.md))
 **Document class:** Enterprise Solution Definition (ESD) — **Rev B** (2026-08-01)
 **Status:** Rev B was conditionally signed off by all 18 discipline SMEs and approved for Architecture Review Board (ARB) and Security Review Board (SRB) intake. [ADR-019](docs/wiki/adr/ADR-019-lean-gcp-document-library.md) (2026-09-13) has since replaced its Azure platform choices with GCP; documents 00–14 have not yet been revised to match.
 

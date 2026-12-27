@@ -12,10 +12,10 @@ import ApertureDomain
 
 /// One enterprise sign-in, start to finish (INT-22):
 ///
-/// 1. `GET /auth/saml/login` with the domain, `redirect_uri=lapluma://auth/callback`, a fresh PKCE
+/// 1. `GET /auth/saml/login` with the domain, `redirect_uri=foliocliq://auth/callback`, a fresh PKCE
 ///    S256 challenge, and a fresh `state`, shown in `ASWebAuthenticationSession`.
 /// 2. The backend answers the identity provider's assertion with a `302` to
-///    `lapluma://auth/callback?code=…&state=…`, which the session hands back here.
+///    `foliocliq://auth/callback?code=…&state=…`, which the session hands back here.
 /// 3. The `state` must be the one sent; the code is then redeemed with the verifier at
 ///    `POST /auth/token` for the session token. The token is never in a URL.
 ///

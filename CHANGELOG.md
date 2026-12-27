@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to this repository are documented in this file.
-Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the release line is `lapluma-app-<version>` per ADR-015. Ready-to-copy entries for each recommended fix from the 2026-08-06 review are staged in [`CODE_REVIEW.md`](docs/project/CODE_REVIEW.md) § "Ready-to-copy CHANGELOG entries" — move them here as the fixes land.
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the release line is `foliocliq-app-<version>` per ADR-020. Ready-to-copy entries for each recommended fix from the 2026-08-06 review are staged in [`CODE_REVIEW.md`](docs/project/CODE_REVIEW.md) § "Ready-to-copy CHANGELOG entries" — move them here as the fixes land.
 
 ## [Unreleased]
 
@@ -11,6 +11,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the rel
 - The headless mock token (`lp_saml_mock_token_…`), which the backend now rejects, is gone. UI tests use `UITestingAuthStub`, compiled only into DEBUG builds and activated by `--ui-testing-auth-stub`; `tools/validate-ios-release.sh` fails a Release archive that contains it.
 
 ### Changed
+- Live names are **Foliocliq** too: the `foliocliq://auth/callback` sign-in address, `urn:foliocliq:problem:` types, the `foliocliq-app-0.2` contract version, `FOLIOCLIQ_*` variables, and the review activity. There are no users, so nothing accepts the old values; the matching PEN-lapluma_infra change must merge at the same time. ADR-020 lists what still has the old name.
+- Every backend address and the product domain are set in one place, `BackendHosts.swift`, by `tools/set-backend-hosts.py`; CI fails if a copy differs. Until the new staging environment exists the addresses are stand-ins, and the TestFlight workflow refuses to upload a build that has one.
 - New app icon and welcome-screen mark: one bent wire that is both a page with a cut corner and a paperclip, in black on yellow. It replaces the purple feather.
 - The product is now **Foliocliq** on every screen, in both languages, in the App Store text, the package PDF and exported files, the docs, the Swift helpers (`FoliocliqString`, `FoliocliqFormat`), and the macOS target (`FoliocliqWorkforce`). Live identifiers keep the old name: bundle ID, `lapluma://` sign-in callback, domains, contract problem types, and cloud resources. ADR-020 lists each one and what changing it would cause.
 - App Review and TestFlight access is a real enterprise sign-in: a dedicated Microsoft Entra ID reviewer account assigned to LaPluma Staging, with its password kept only in App Store Connect. `review-account.md`, `reviewer-notes.en-US.txt`, `APP_STORE_SUBMISSION_V1.md`, and the submission checklist no longer describe the removed `lp_test_`, `lp_saml_`, and Google-token sign-ins (REVIEW R-7).

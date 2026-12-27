@@ -63,7 +63,7 @@ struct DirectUploadCoordinatorTests {
 
     @Test("Detects checksum mismatch and fails closed")
     func testChecksumMismatchHandling() async throws {
-        let coreURL = URL(string: "https://lp-gateway-dev-2pou78uy.uc.gateway.dev")!
+        let coreURL = URL(string: "https://gateway.foliocliq.example")!
         let session = makeMockSession()
         let networkClient = NetworkAPIClient(coreBaseURL: coreURL, workflowBaseURL: coreURL, session: session)
         let coordinator = DirectUploadCoordinator(api: networkClient, uploadSession: session)
@@ -117,7 +117,7 @@ struct DirectUploadCoordinatorTests {
 
     @Test("Expired session slot fails with HTTP 410 Gone")
     func testExpiredSessionHandling() async throws {
-        let coreURL = URL(string: "https://lp-gateway-dev-2pou78uy.uc.gateway.dev")!
+        let coreURL = URL(string: "https://gateway.foliocliq.example")!
         let session = makeMockSession()
         let networkClient = NetworkAPIClient(coreBaseURL: coreURL, workflowBaseURL: coreURL, session: session)
         let coordinator = DirectUploadCoordinator(api: networkClient, uploadSession: session)

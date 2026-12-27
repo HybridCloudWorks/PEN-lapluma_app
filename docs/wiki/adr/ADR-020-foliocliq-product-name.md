@@ -15,40 +15,37 @@ two-repository boundary still applies.
 - Internal Swift modules may keep the Aperture codename.
 - Dated records (changelog entries, the change ledger, reviews, earlier ADRs) keep the name they were
   written with.
-- Live identifiers keep the old name until each is changed on purpose. The list follows.
+- Live identifiers change too, in one step and without compatibility code. The product is in alpha with
+  no users, so cloud environments are rebuilt under the new names instead of migrated.
 
-## Live identifiers that keep the old name
+## What changed with the live names
 
-| Identifier | Where | What changing it causes |
+| Was | Now | Where |
 |---|---|---|
-| Bundle ID `app.aperture.mobile` | App project | Apple treats it as a different app: new store record, no updates or saved data for existing installs |
-| `lapluma://auth/callback` | App, core API sign-in allow-list | Sign-in fails until the app and the API accept the new address at the same time |
-| `app.lapluma.finish-together.canvas` | Live review activity | Devices on old and new versions cannot join each other |
-| `lapluma.ai` | Passkey domain, privacy, support | Passkeys are tied to the domain, so existing ones stop working |
-| `api.lapluma.app`, `workflow.lapluma.app` | API hosts and certificate pins | Every request fails until DNS, certificates, and pins move together |
-| `urn:lapluma:problem:*`, `lapluma-app-0.2`, `lapluma-infra-0.0` | API contracts, release lines | Older app versions stop recognizing errors and contract versions |
-| `LAPLUMA_*` | Environment and repository variables | Scripts and workflows stop finding their settings until both sides change |
-| `LaPluma AppStore Distribution Profile` | Apple Developer account | Signing fails until a profile with the new name exists |
-| `LaPluma Staging` | Microsoft Entra enterprise app | Text only, once the owner renames it in Entra |
-| `lp-*` and `lapluma-*` projects, buckets, services, databases, roles | Google Cloud | Most cannot be renamed. Terraform would delete and recreate them, with data loss unless migrated |
-| `LaPluma` in Terraform display names and descriptions | Google Cloud | Mostly text, but the network description forces the VPC to be replaced |
-| Comments in `.sql` migrations | PEN-lapluma_infra | Changes their recorded checksum, so applied migrations look tampered with |
+| `lapluma://auth/callback` | `foliocliq://auth/callback` | App, core API sign-in allow-list |
+| `urn:lapluma:problem:*` | `urn:foliocliq:problem:*` | API contracts and both services |
+| `lapluma-app-0.2`, `lapluma-infra-0.0` | `foliocliq-app-0.2`, `foliocliq-infra-0.0` | Release lines, contract version |
+| `app.lapluma.finish-together.canvas` | `app.foliocliq.finish-together.canvas` | Live review activity |
+| `LAPLUMA_*` | `FOLIOCLIQ_*` | Tool and workflow variables |
+| `lp-*`, `lapluma-*`, `lapluma_*` | `fc-*`, `foliocliq-*`, `foliocliq_*` | Google Cloud resources, databases, roles |
+| `LaPluma Staging` | `Foliocliq Staging` | A new Microsoft Entra enterprise app |
+| Gateway addresses written in many files | One value in `BackendHosts.swift` | App |
 
-## On the day the repositories are renamed
+The app and the backend refuse each other's old values, so both changes merge together. The order for
+rebuilding the backend and pointing the app at it is in PEN-lapluma_infra,
+`docs/runbooks/wipe-and-redeploy.md`.
 
-The new names are `Work-foliocliq_app` and `Work-foliocliq_infra`.
+Until staging is rebuilt, the app's gateway addresses are stand-ins ending in `.invalid`, and the
+TestFlight workflow refuses to upload a build that has one.
 
-1. **Before renaming the infrastructure repository,** update the Google Cloud deploy identity where it
-   is granted by repository name (`github_repository` in Terraform, `-Repository` in
-   `setup-deploy-identity.ps1`). Deploys fail otherwise. A grant by `repository_id` keeps working.
-2. **Never reuse the old names.** GitHub redirects old repository links and git remotes only while
-   the old names stay free.
-3. **Update both GitHub Pages addresses.** `hybridcloudworks.github.io/PEN-lapluma_*` does not redirect.
-4. **Update the text that names the repositories:** READMEs, `_config.yml`, runbooks, and the checks in
-   `tools/verify_design_spec.py` (infrastructure) and `tests/tools/test_mobile_fact_capture_integration.py`
-   (app), which look for the old name.
+## What still has the old name, and why
+
+| Name | Why | When it changes |
+|---|---|---|
+| `lapluma.ai` (passkeys, privacy, support, production API) | `foliocliq.com` isn't owned yet, and an app must not point at a domain someone else could buy | After the purchase: `python tools/set-backend-hosts.py --domain foliocliq.com` |
+| `PEN-lapluma_app`, `PEN-lapluma_infra` | The owner renames the repositories | Step 9 of the same runbook |
+| `lp_test_`, `lp_saml_` | Removed sign-in formats, named only where a document or test says they are refused | Never |
 
 ## Consequences
 
-The product and its live names differ until the owner decides each one. Both repositories need this
-change together, since they carry the same API contracts.
+Old test installs, sessions, passkeys and database copies stop working. Nobody depends on them.

@@ -1,3 +1,4 @@
+import ApertureDomain
 import Foundation
 import CryptoKit
 import Security
@@ -14,12 +15,12 @@ public final class SecurityTrustPolicy: NSObject, URLSessionDelegate, Sendable {
     /// Default SPKI SHA-256 hashes for production and development gateways.
     /// Includes primary certificates and Google Trust Services (GTS) backup root/intermediate keys.
     public static let defaultPinnedHashes: [String: Set<String>] = [
-        "lp-gateway-dev-2pou78uy.uc.gateway.dev": [
+        BackendHosts.development: [
             "h6w/rwvyMaU1bpCnYH760QA27NdGE36Y5nfNrxndUb4=", // Google Trust Services Root R1
             "kIdp6NNEd83U530oGaqUmvhWtQQ25aSuJBccjfQZbhE=", // GTS Root R2
             "p55/p55a6d595b128564e52575a7536768789012345=", // Local test / backup pin
         ],
-        "api.lapluma.app": [
+        BackendHosts.productionAPI: [
             "h6w/rwvyMaU1bpCnYH760QA27NdGE36Y5nfNrxndUb4=", // GTS Root R1
             "kIdp6NNEd83U530oGaqUmvhWtQQ25aSuJBccjfQZbhE=", // GTS Root R2
         ]

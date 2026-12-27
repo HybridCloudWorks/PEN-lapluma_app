@@ -235,6 +235,28 @@ platform navigation checks; and a complete synthetic case with every forbidden n
 
 ## Change ledger
 
+### 2026-12-27 — Live names become Foliocliq, and backend addresses have one source (ADR-020)
+
+**Implemented in the app and shared packages**
+
+- Sign-in uses `foliocliq://auth/callback` and the `foliocliq` scheme. Problem types are
+  `urn:foliocliq:problem:*`, and the package contract version is `foliocliq-app-0.2`.
+- `BackendHosts` (ApertureDomain) holds the development and staging gateways and the product domain.
+  Environments, certificate pins, the passkey relying party, and the Settings links read it.
+  `tools/set-backend-hosts.py` writes it and the copies Xcode and the store files need.
+- Gateway addresses are `.invalid` stand-ins until staging is rebuilt, so a Release build can't reach a
+  backend yet. Debug builds still run on the local stub.
+
+**Expected cloud behavior**
+
+- A rebuilt staging environment with the names in PEN-lapluma_infra, whose core API accepts only
+  `foliocliq://auth/callback`. The old backend refuses this app, and the new one refuses older apps.
+
+**Security, tenancy, data and migration**
+
+- No trust boundary changes. Pins stay on the same Google root keys and follow the host. Nothing is
+  migrated: there are no users, and old sessions and passkeys stop working.
+
 ### 2026-12-27 — The product name becomes Foliocliq (ADR-020)
 
 **Implemented in the app and shared packages**

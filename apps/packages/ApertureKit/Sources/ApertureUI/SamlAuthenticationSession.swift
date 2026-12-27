@@ -9,7 +9,7 @@ import ApertureDomain
 /// Enterprise SAML sign-in for the sign-in screen (INT-22).
 ///
 /// `authenticate` opens `/auth/saml/login` with PKCE and a fresh `state` in
-/// `ASWebAuthenticationSession`; the backend answers with `lapluma://auth/callback?code=…&state=…`,
+/// `ASWebAuthenticationSession`; the backend answers with `foliocliq://auth/callback?code=…&state=…`,
 /// and `handleCallback` checks the state and redeems the code at `POST /auth/token`. The session
 /// token goes to `SessionCredentialStore`, never into a URL. In DEBUG builds launched with
 /// `--ui-testing-auth-stub`, `UITestingAuthStub` stands in for the browser and the backend.

@@ -11,7 +11,7 @@ struct EnterpriseSSOTests {
     func googleWorkspaceHostedDomainScoping() {
         let domain = "hybridcloudworks.com"
         let url = EnterpriseDomainPolicy.constructSamlLoginUrl(
-            baseUrl: "https://api.lapluma.app",
+            baseUrl: "https://api.foliocliq.example",
             domain: domain,
             provider: .googleWorkspace,
             loginHint: "user@hybridcloudworks.com"
@@ -30,7 +30,7 @@ struct EnterpriseSSOTests {
         let domain = "legalaid.org"
         let tenantId = "8f1a2b3c-4d5e-6f7a-8b9c-0d1e2f3a4b5c"
         let url = EnterpriseDomainPolicy.constructSamlLoginUrl(
-            baseUrl: "https://api.lapluma.app",
+            baseUrl: "https://api.foliocliq.example",
             domain: domain,
             provider: .entraID,
             loginHint: "attorney@legalaid.org",
@@ -68,10 +68,10 @@ struct EnterpriseSSOTests {
     @Test("Login URL carries the PKCE challenge, S256, the redirect URI and state")
     func samlLoginUrlCarriesPKCE() {
         let url = EnterpriseDomainPolicy.constructSamlLoginUrl(
-            baseUrl: "https://api.lapluma.app",
+            baseUrl: "https://api.foliocliq.example",
             domain: "hybridcloudworks.com",
             provider: .entraID,
-            redirectUri: "lapluma://auth/callback",
+            redirectUri: "foliocliq://auth/callback",
             codeChallenge: "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM",
             state: "state-0123456789abcdef"
         )
@@ -79,7 +79,7 @@ struct EnterpriseSSOTests {
         let items = URLComponents(url: url!, resolvingAgainstBaseURL: false)?.queryItems ?? []
         func value(_ name: String) -> String? { items.first(where: { $0.name == name })?.value }
         #expect(url?.path == "/auth/saml/login")
-        #expect(value("redirect_uri") == "lapluma://auth/callback")
+        #expect(value("redirect_uri") == "foliocliq://auth/callback")
         #expect(value("code_challenge") == "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM")
         #expect(value("code_challenge_method") == "S256")
         #expect(value("state") == "state-0123456789abcdef")
@@ -90,7 +90,7 @@ struct EnterpriseSSOTests {
     @MainActor
     func samlSessionAdminConsentErrorHandling() async {
         let session = SamlAuthenticationSession()
-        let callback = URL(string: "lapluma://auth?error=consent_required&error_description=AADSTS90094:+The+grant+requires+admin+permission&tenant_id=test-org-123")!
+        let callback = URL(string: "foliocliq://auth?error=consent_required&error_description=AADSTS90094:+The+grant+requires+admin+permission&tenant_id=test-org-123")!
 
         await session.handleCallback(url: callback)
 
@@ -111,7 +111,7 @@ struct EnterpriseSSOTests {
     func samlSessionRedeemsTheCallbackCode() async throws {
         let harness = SignInHarness()
         let session = harness.makeSession { url in
-            harness.callback(answering: url, query: "code=lpc1.test-code")
+            harness.callback(answering: url, query: "code=fcc1.test-code")
         }
 
         session.authenticate(
@@ -132,8 +132,8 @@ struct EnterpriseSSOTests {
         #expect(exchange.httpMethod == "POST")
         let form = SignInHarness.form(exchange)
         #expect(form["grant_type"] == "authorization_code")
-        #expect(form["code"] == "lpc1.test-code")
-        #expect(form["redirect_uri"] == "lapluma://auth/callback")
+        #expect(form["code"] == "fcc1.test-code")
+        #expect(form["redirect_uri"] == "foliocliq://auth/callback")
         // The verifier sent now hashes to the challenge sent through the browser.
         let verifier = try #require(form["code_verifier"])
         #expect(PKCEPair.challenge(for: verifier) == harness.lastChallenge)
@@ -150,7 +150,7 @@ struct EnterpriseSSOTests {
     func samlSessionRefusesAForeignState() async throws {
         let harness = SignInHarness()
         let session = harness.makeSession { _ in
-            URL(string: "lapluma://auth/callback?code=lpc1.injected&state=attacker-chosen-state")!
+            URL(string: "foliocliq://auth/callback?code=fcc1.injected&state=attacker-chosen-state")!
         }
 
         session.authenticate(emailOrDomain: "caseworker@legalaid.org", preferredProvider: .entraID, baseUrl: "https://gateway.example.test")
@@ -182,7 +182,7 @@ struct EnterpriseSSOTests {
     func samlSessionRefusesAnUnsolicitedCallback() async {
         let session = SamlAuthenticationSession(credentialStore: SessionCredentialStore(defaultsSuiteName: SignInHarness.suiteName()))
 
-        await session.handleCallback(url: URL(string: "lapluma://auth/callback?code=lpc1.x&state=whatever-state-value")!)
+        await session.handleCallback(url: URL(string: "foliocliq://auth/callback?code=fcc1.x&state=whatever-state-value")!)
 
         if case .failed = session.state {} else {
             Issue.record("Expected .failed, got \(session.state)")
@@ -226,7 +226,7 @@ final class SignInHarness {
             .first(where: { $0.name == "code_challenge" })?.value
     }
 
-    nonisolated static func suiteName() -> String { "lapluma.tests.\(UUID().uuidString)" }
+    nonisolated static func suiteName() -> String { "foliocliq.tests.\(UUID().uuidString)" }
 
     func makeSession(browser: @escaping @MainActor (URL) -> URL) -> SamlAuthenticationSession {
         let recorder = recorder
@@ -242,7 +242,7 @@ final class SignInHarness {
                 return (body, response)
             },
             webAuthenticator: { [weak self] url, scheme in
-                #expect(scheme == "lapluma")
+                #expect(scheme == "foliocliq")
                 self?.lastLoginURL = url
                 return browser(url)
             }
@@ -253,7 +253,7 @@ final class SignInHarness {
     func callback(answering loginURL: URL, query: String) -> URL {
         let state = URLComponents(url: loginURL, resolvingAgainstBaseURL: false)?.queryItems?
             .first(where: { $0.name == "state" })?.value ?? ""
-        return URL(string: "lapluma://auth/callback?\(query)&state=\(state)")!
+        return URL(string: "foliocliq://auth/callback?\(query)&state=\(state)")!
     }
 
     static func form(_ request: URLRequest) -> [String: String] {

@@ -108,8 +108,8 @@ public enum EnterpriseDomainPolicy {
 
     public static func constructEntraAdminConsentUrl(
         tenantId: String = "organizations",
-        clientId: String = "lapluma-enterprise-app",
-        redirectUri: String = "https://lp-gateway-dev-2pou78uy.uc.gateway.dev/auth/saml/callback",
+        clientId: String = "foliocliq-enterprise-app",
+        redirectUri: String = "https://\(BackendHosts.development)/auth/saml/callback",
         state: String? = nil
     ) -> URL? {
         var components = URLComponents(string: "https://login.microsoftonline.com/\(tenantId)/v2.0/adminconsent")

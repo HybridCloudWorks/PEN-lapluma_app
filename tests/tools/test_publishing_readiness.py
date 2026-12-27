@@ -32,14 +32,15 @@ class PublishingReadinessTests(unittest.TestCase):
         self.assertEqual(exit_code, 0, "validate-store-publishing.py reported failures")
 
     def test_staging_beta_manifest_contract(self):
-        """Staging Beta manifest must declare live API Gateway and Mercury theme."""
+        """Staging Beta manifest must declare an API Gateway; test_set_backend_hosts.py checks which."""
         manifest_path = REPO_ROOT / "apps" / "ios" / "AppStore" / "review" / "submission-manifest.staging.json"
         self.assertTrue(manifest_path.exists(), "Missing submission-manifest.staging.json")
         data = json.loads(manifest_path.read_text(encoding="utf-8"))
         self.assertEqual(data.get("releaseLabel"), "Beta 0.3")
         self.assertEqual(data.get("marketingVersion"), "0.3.0")
         self.assertEqual(data.get("publicSubmissionEligible"), True)
-        self.assertIn("lp-gateway-staging", data.get("apiGatewayEndpoint", ""))
+        self.assertRegex(data.get("apiGatewayEndpoint", ""), r"^https://[a-z0-9.-]+$")
+
     def test_ios_e2e_simulation_sla(self):
         """Simulated iOS client flow must achieve >= 95% SLA across all workflows."""
         live_ios_simulation = importlib.import_module("live_ios_e2e_simulation")

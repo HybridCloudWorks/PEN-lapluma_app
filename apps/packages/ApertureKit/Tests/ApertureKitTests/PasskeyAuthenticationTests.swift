@@ -12,8 +12,8 @@ struct PasskeyAuthenticationTests {
     @Test("Initializes with configured relying party identifier")
     @MainActor
     func testInitialization() {
-        let session = PasskeyAuthenticationSession(relyingPartyIdentifier: "lp-gateway-dev-2pou78uy.uc.gateway.dev")
-        #expect(session.relyingPartyIdentifier == "lp-gateway-dev-2pou78uy.uc.gateway.dev")
+        let session = PasskeyAuthenticationSession(relyingPartyIdentifier: "gateway.foliocliq.example")
+        #expect(session.relyingPartyIdentifier == "gateway.foliocliq.example")
         #expect(session.state == .idle)
     }
 
@@ -21,7 +21,7 @@ struct PasskeyAuthenticationTests {
     @Test("Builds valid ASAuthorization registration request with parameters")
     @MainActor
     func testRegistrationRequestBuilding() {
-        let session = PasskeyAuthenticationSession(relyingPartyIdentifier: "lp-gateway-dev-2pou78uy.uc.gateway.dev")
+        let session = PasskeyAuthenticationSession(relyingPartyIdentifier: "gateway.foliocliq.example")
         let challenge = "mock-challenge-data".data(using: .utf8)!
         let userID = "user-12345".data(using: .utf8)!
         let userName = "applicant@example.com"
@@ -32,7 +32,7 @@ struct PasskeyAuthenticationTests {
             challenge: challenge
         )
 
-        #expect(request.relyingPartyIdentifier == "lp-gateway-dev-2pou78uy.uc.gateway.dev")
+        #expect(request.relyingPartyIdentifier == "gateway.foliocliq.example")
         #expect(request.name == userName)
         #expect(request.userID == userID)
         #expect(request.challenge == challenge)
@@ -41,12 +41,12 @@ struct PasskeyAuthenticationTests {
     @Test("Builds valid ASAuthorization assertion request with parameters")
     @MainActor
     func testAssertionRequestBuilding() {
-        let session = PasskeyAuthenticationSession(relyingPartyIdentifier: "lp-gateway-dev-2pou78uy.uc.gateway.dev")
+        let session = PasskeyAuthenticationSession(relyingPartyIdentifier: "gateway.foliocliq.example")
         let challenge = "mock-assertion-challenge".data(using: .utf8)!
 
         let request = session.makeAssertionRequest(challenge: challenge)
 
-        #expect(request.relyingPartyIdentifier == "lp-gateway-dev-2pou78uy.uc.gateway.dev")
+        #expect(request.relyingPartyIdentifier == "gateway.foliocliq.example")
         #expect(request.challenge == challenge)
     }
     #endif

@@ -31,8 +31,8 @@ final class AppleAppSiteAssociationTests: XCTestCase {
 
     func testAssociatedDomainEntitlementSyntax() {
         let configuredDomains = [
-            "webcredentials:lp-gateway-dev-2pou78uy.uc.gateway.dev?mode=developer",
-            "webcredentials:lapluma.ai"
+            "webcredentials:\(BackendHosts.development)?mode=developer",
+            "webcredentials:\(BackendHosts.domain)"
         ]
 
         for domain in configuredDomains {

@@ -29,13 +29,13 @@ struct SignInCodeExchangeTests {
     func callbackParsing() {
         let expected = "state-0123456789abcdef"
         func parse(_ query: String) -> EnterpriseSignInCallback {
-            EnterpriseSignInCallback.parse(URL(string: "lapluma://auth/callback?\(query)")!, expectedState: expected)
+            EnterpriseSignInCallback.parse(URL(string: "foliocliq://auth/callback?\(query)")!, expectedState: expected)
         }
 
-        #expect(parse("code=lpc1.abc&state=\(expected)") == .code("lpc1.abc"))
+        #expect(parse("code=fcc1.abc&state=\(expected)") == .code("fcc1.abc"))
         #expect(parse("error=access_denied&error_description=invalid-signature&state=\(expected)") == .denied(reason: "invalid-signature"))
-        #expect(parse("code=lpc1.abc&state=someone-else") == .mismatched)
-        #expect(parse("code=lpc1.abc") == .mismatched)
+        #expect(parse("code=fcc1.abc&state=someone-else") == .mismatched)
+        #expect(parse("code=fcc1.abc") == .mismatched)
         #expect(parse("error=access_denied") == .mismatched)
         #expect(parse("state=\(expected)") == .mismatched)
         // A token in the URL is never accepted as a sign-in.
@@ -44,8 +44,8 @@ struct SignInCodeExchangeTests {
 
     @Test("Form encoding percent-encodes everything but unreserved characters")
     func formEncoding() {
-        #expect(SessionTokenExchange.formEncode("lapluma://auth/callback") == "lapluma%3A%2F%2Fauth%2Fcallback")
-        #expect(SessionTokenExchange.formEncode("lpc1.AZaz09-_~") == "lpc1.AZaz09-_~")
+        #expect(SessionTokenExchange.formEncode("foliocliq://auth/callback") == "foliocliq%3A%2F%2Fauth%2Fcallback")
+        #expect(SessionTokenExchange.formEncode("fcc1.AZaz09-_~") == "fcc1.AZaz09-_~")
         #expect(SessionTokenExchange.formEncode("a+b c&d=é") == "a%2Bb%20c%26d%3D%C3%A9")
     }
 
@@ -59,7 +59,7 @@ struct SignInCodeExchangeTests {
             """)
         }
 
-        let credential = try await exchange.redeem(code: "lpc1.c", verifier: PKCEPair.generate().verifier, now: now)
+        let credential = try await exchange.redeem(code: "fcc1.c", verifier: PKCEPair.generate().verifier, now: now)
 
         #expect(credential.accessToken == "a.b.c")
         #expect(credential.tenantID == "tenant_x")
@@ -73,15 +73,15 @@ struct SignInCodeExchangeTests {
     func redeemRefused() async {
         let exchange = SessionTokenExchange(baseURL: URL(string: "https://gateway.example.test")!) { request in
             Self.response(request, status: 400, body: """
-            {"type":"urn:lapluma:problem:auth-code-replayed","title":"x","status":400}
+            {"type":"urn:foliocliq:problem:auth-code-replayed","title":"x","status":400}
             """)
         }
 
         do {
-            _ = try await exchange.redeem(code: "lpc1.c", verifier: PKCEPair.generate().verifier)
+            _ = try await exchange.redeem(code: "fcc1.c", verifier: PKCEPair.generate().verifier)
             Issue.record("Expected the exchange to fail")
         } catch {
-            #expect(error as? EnterpriseSignInError == .exchangeFailed(status: 400, type: "urn:lapluma:problem:auth-code-replayed"))
+            #expect(error as? EnterpriseSignInError == .exchangeFailed(status: 400, type: "urn:foliocliq:problem:auth-code-replayed"))
         }
     }
 
@@ -94,7 +94,7 @@ struct SignInCodeExchangeTests {
         }
 
         await #expect(throws: EnterpriseSignInError.malformedResponse) {
-            _ = try await exchange.redeem(code: "lpc1.c", verifier: PKCEPair.generate().verifier)
+            _ = try await exchange.redeem(code: "fcc1.c", verifier: PKCEPair.generate().verifier)
         }
     }
 
@@ -110,7 +110,7 @@ struct SessionCredentialStoreTests {
     }
 
     private static func makeStore() -> SessionCredentialStore {
-        SessionCredentialStore(defaultsSuiteName: "lapluma.tests.\(UUID().uuidString)")
+        SessionCredentialStore(defaultsSuiteName: "foliocliq.tests.\(UUID().uuidString)")
     }
 
     @Test("A usable token is sent without renewing")
@@ -162,7 +162,7 @@ struct SessionCredentialStoreTests {
     @Test("A declined renewal is not retried until the cooldown passes")
     func failedRenewalCoolsDown() async {
         let clock = MutableClock()
-        let store = SessionCredentialStore(defaultsSuiteName: "lapluma.tests.\(UUID().uuidString)", clock: { clock.now })
+        let store = SessionCredentialStore(defaultsSuiteName: "foliocliq.tests.\(UUID().uuidString)", clock: { clock.now })
         let calls = Counter()
         await store.setRenewalHandler { calls.increment(); return .failed }
 
@@ -279,7 +279,7 @@ struct EnterpriseSessionRenewerTests {
     @MainActor
     func noContextIsUnavailable() async {
         let renewer = EnterpriseSessionRenewer(
-            store: SessionCredentialStore(defaultsSuiteName: "lapluma.tests.\(UUID().uuidString)"),
+            store: SessionCredentialStore(defaultsSuiteName: "foliocliq.tests.\(UUID().uuidString)"),
             flow: EnterpriseSignInFlow(webAuthenticator: { _, _ in
                 Issue.record("The browser must not open")
                 throw EnterpriseSignInError.mismatchedCallback
@@ -293,7 +293,7 @@ struct EnterpriseSessionRenewerTests {
     @Test("No sign-in sheet while the app is in the background")
     @MainActor
     func backgroundIsUnavailable() async {
-        let store = SessionCredentialStore(defaultsSuiteName: "lapluma.tests.\(UUID().uuidString)")
+        let store = SessionCredentialStore(defaultsSuiteName: "foliocliq.tests.\(UUID().uuidString)")
         await store.store(Self.credential, context: Self.context)
         let renewer = EnterpriseSessionRenewer(
             store: store,
@@ -310,7 +310,7 @@ struct EnterpriseSessionRenewerTests {
     @Test("Renewal signs in again against the saved domain and provider")
     @MainActor
     func renewsWithSavedContext() async throws {
-        let store = SessionCredentialStore(defaultsSuiteName: "lapluma.tests.\(UUID().uuidString)")
+        let store = SessionCredentialStore(defaultsSuiteName: "foliocliq.tests.\(UUID().uuidString)")
         await store.store(Self.credential, context: Self.context)
         let opened = RequestRecorder()
         let flow = EnterpriseSignInFlow(
@@ -323,7 +323,7 @@ struct EnterpriseSessionRenewerTests {
                 opened.record(URLRequest(url: url))
                 let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
                 let state = items.first(where: { $0.name == "state" })?.value ?? ""
-                return URL(string: "lapluma://auth/callback?code=lpc1.renewal&state=\(state)")!
+                return URL(string: "foliocliq://auth/callback?code=fcc1.renewal&state=\(state)")!
             }
         )
         let renewer = EnterpriseSessionRenewer(store: store, flow: flow, isForeground: { true })
@@ -346,7 +346,7 @@ struct EnterpriseSessionRenewerTests {
     @Test("A cancelled sign-in sheet is a failed renewal")
     @MainActor
     func cancelledIsFailed() async {
-        let store = SessionCredentialStore(defaultsSuiteName: "lapluma.tests.\(UUID().uuidString)")
+        let store = SessionCredentialStore(defaultsSuiteName: "foliocliq.tests.\(UUID().uuidString)")
         await store.store(Self.credential, context: Self.context)
         let renewer = EnterpriseSessionRenewer(
             store: store,

@@ -144,7 +144,7 @@ struct StubIdempotencyTests {
     @Test("Replay records survive a stub relaunch")
     func replayPersists() async throws {
         let url = FileManager.default.temporaryDirectory
-            .appending(path: "lapluma-idempotency-\(UUID().uuidString).json")
+            .appending(path: "foliocliq-idempotency-\(UUID().uuidString).json")
         defer { try? FileManager.default.removeItem(at: url) }
 
         let firstClient = StubAPIClient(persistenceURL: url)

@@ -5,7 +5,7 @@ final class ApertureEnvironmentTests: XCTestCase {
 
     func testDevelopmentEnvironmentPointsToUnifiedGoogleApiGateway() {
         let env = ApertureEnvironment.development
-        let expectedGatewayUrl = "https://lp-gateway-dev-2pou78uy.uc.gateway.dev"
+        let expectedGatewayUrl = "https://\(BackendHosts.development)"
 
         XCTAssertEqual(env.coreApiBaseUrl, expectedGatewayUrl)
         XCTAssertEqual(env.workflowApiBaseUrl, expectedGatewayUrl)
@@ -14,7 +14,7 @@ final class ApertureEnvironmentTests: XCTestCase {
 
     func testStagingEnvironmentPointsToUnifiedGoogleApiGateway() {
         let env = ApertureEnvironment.staging
-        let expectedGatewayUrl = "https://lp-gateway-staging-am9yq93d.uc.gateway.dev"
+        let expectedGatewayUrl = "https://\(BackendHosts.staging)"
 
         XCTAssertEqual(env.coreApiBaseUrl, expectedGatewayUrl)
         XCTAssertEqual(env.workflowApiBaseUrl, expectedGatewayUrl)
@@ -48,7 +48,7 @@ final class ApertureEnvironmentTests: XCTestCase {
         XCTAssertNotNil(googleUrl)
         XCTAssertEqual(
             googleUrl?.absoluteString,
-            "https://lp-gateway-dev-2pou78uy.uc.gateway.dev/auth/saml/login?domain=hybridcloudworks.com&provider=google&hd=hybridcloudworks.com"
+            "https://\(BackendHosts.development)/auth/saml/login?domain=hybridcloudworks.com&provider=google&hd=hybridcloudworks.com"
         )
 
         let entraUrl = EnterpriseDomainPolicy.constructSamlLoginUrl(
@@ -59,7 +59,7 @@ final class ApertureEnvironmentTests: XCTestCase {
         XCTAssertNotNil(entraUrl)
         XCTAssertEqual(
             entraUrl?.absoluteString,
-            "https://lp-gateway-dev-2pou78uy.uc.gateway.dev/auth/saml/login?domain=berkeley.edu&provider=entra&prompt=select_account"
+            "https://\(BackendHosts.development)/auth/saml/login?domain=berkeley.edu&provider=entra&prompt=select_account"
         )
 
         let domainOnlyUrl = EnterpriseDomainPolicy.constructSamlLoginUrl(
@@ -70,7 +70,7 @@ final class ApertureEnvironmentTests: XCTestCase {
         XCTAssertNotNil(domainOnlyUrl)
         XCTAssertEqual(
             domainOnlyUrl?.absoluteString,
-            "https://lp-gateway-dev-2pou78uy.uc.gateway.dev/auth/saml/login?domain=example.org"
+            "https://\(BackendHosts.development)/auth/saml/login?domain=example.org"
         )
     }
 }

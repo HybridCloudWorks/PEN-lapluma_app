@@ -85,6 +85,7 @@ jobs:
               echo "APP_STORE_CONNECT_API_KEY_ID is missing or malformed." >&2
               exit 1
             }
+            python3 tools/set-backend-hosts.py --check --require-built staging
           else
             echo "Preflight verification mode: verifying code validity, tests, and archive generation."
           fi
@@ -98,6 +99,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/check-swift-static.py apps
+          python3 tools/set-backend-hosts.py --check
           python3 tools/validate-store-publishing.py
           python3 -m unittest discover -s tests/tools
           python3 tools/live_ios_e2e_simulation.py --dry-run --iterations=10
@@ -269,7 +271,7 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :marketingVersion string $BETA_MARKETING_VERSION" "$manifest"
           /usr/libexec/PlistBuddy -c "Add :buildNumber string $BETA_BUILD_NUMBER" "$manifest"
           /usr/libexec/PlistBuddy -c 'Add :distribution string testflight-external' "$manifest"
-          /usr/libexec/PlistBuddy -c 'Add :gatewayEndpoint string https://lp-gateway-staging-am9yq93d.uc.gateway.dev' "$manifest"
+          /usr/libexec/PlistBuddy -c "Add :gatewayEndpoint string https://$(python3 tools/set-backend-hosts.py --print staging)" "$manifest"
 
           if [[ -n "${BETA_IPA_PATH:-}" && -f "$BETA_IPA_PATH" ]]; then
             cp "$BETA_IPA_PATH" "$artifact_root/Foliocliq-Beta-0.3.ipa"

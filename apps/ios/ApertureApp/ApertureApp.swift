@@ -350,7 +350,7 @@ final class AppSession {
     func enterDemoWorkspace() {
         clearScopedState()
         isDemoWorkspace = true
-        currentWorkspaceCode = "LP-SANDBOX"
+        currentWorkspaceCode = "FC-SANDBOX"
         activePersona = .workforce
         dataDidChange()
     }

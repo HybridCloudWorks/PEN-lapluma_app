@@ -3,7 +3,7 @@
 ## Context
 Foliocliq Staging Environment runs in GCP (`<gcp-project-id>`) under strict cost governance (ADR-019, <$100/mo).
 Cloud SQL PostgreSQL (`<cloud-sql-instance>`) can be paused when idle to reduce the run rate to ~$0.05/day.
-Take the real values from the environment (`LAPLUMA_GCP_PROJECT`, `LAPLUMA_CLOUD_SQL_INSTANCE`); never write them into the repository.
+Take the real values from the environment (`FOLIOCLIQ_GCP_PROJECT`, `FOLIOCLIQ_CLOUD_SQL_INSTANCE`); never write them into the repository.
 
 ## Agent Protocol
 

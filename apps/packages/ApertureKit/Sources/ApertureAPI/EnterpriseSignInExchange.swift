@@ -55,7 +55,7 @@ public enum EnterpriseSignInCallback: Sendable, Equatable {
     /// The callback is not an answer to the sign-in this app started.
     case mismatched
 
-    /// Reads `lapluma://auth/callback?code=…&state=…` or `?error=…&error_description=…&state=…`.
+    /// Reads `foliocliq://auth/callback?code=…&state=…` or `?error=…&error_description=…&state=…`.
     /// A callback whose `state` is not `expectedState` is refused before anything else is read.
     public static func parse(_ url: URL, expectedState: String) -> EnterpriseSignInCallback {
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
@@ -89,8 +89,8 @@ public struct SessionTokenExchange: Sendable {
 
     /// The app's ASWebAuthenticationSession callback. It must match the backend's
     /// `SignIn__RedirectUris` entry exactly.
-    public static let redirectURI = "lapluma://auth/callback"
-    public static let callbackScheme = "lapluma"
+    public static let redirectURI = "foliocliq://auth/callback"
+    public static let callbackScheme = "foliocliq"
 
     public static let urlSessionTransport: Transport = { request in
         try await URLSession.shared.data(for: request)

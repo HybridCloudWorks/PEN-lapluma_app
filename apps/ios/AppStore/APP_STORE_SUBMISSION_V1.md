@@ -78,7 +78,7 @@ documentos,formularios,trámites,organizador,papeles,escáner,archivos,solicitud
 
 ### Sign-in Information
 - **Sign-in required**: [x] Checked
-- **User name**: `reviewer@hybridcloudworks.com`, a dedicated Microsoft Entra ID user in the hybridcloudworks.com tenant, assigned only to the **LaPluma Staging** enterprise application and signing in through SAML (INT-22).
+- **User name**: `reviewer@hybridcloudworks.com`, a dedicated Microsoft Entra ID user in the hybridcloudworks.com tenant, assigned only to the **Foliocliq Staging** enterprise application and signing in through SAML (INT-22).
 - **Password**: Entered in App Store Connect only; never kept in this repository.
 - **Where**: App Review Information > Sign-In Information for the version, and TestFlight > Test Information > Beta App Review Information for external testing.
 - **Owner setup**: create, assign, exempt from MFA, and rotate the account by following PEN-lapluma_infra `docs/runbooks/session-tokens-and-saml-identity-providers.md`, section 6. See also `review/review-account.md`.

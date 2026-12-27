@@ -177,7 +177,7 @@ extension StubAPIClient {
         return ScopedDownloadGrant(
             packageID: packageID,
             caseID: caseID,
-            downloadURL: URL(string: "https://storage.googleapis.com/lapluma-documents-pilot/packages/\(packageID.rawValue).pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Expires=900")!,
+            downloadURL: URL(string: "https://storage.googleapis.com/foliocliq-documents-pilot/packages/\(packageID.rawValue).pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Expires=900")!,
             expiresAt: now().addingTimeInterval(900),
             contentSHA256: "sha256-\(packageID.rawValue)",
             sizeBytes: 1048576
