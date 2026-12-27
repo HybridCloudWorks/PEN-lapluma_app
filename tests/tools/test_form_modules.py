@@ -15,7 +15,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
 MODULES = REPO_ROOT / "apps/packages/ApertureKit/Sources/ApertureDomain/Resources"
 
 PINNED = {
-    "immigration": "bc5ea0fedd20efd77ee79e6568d5b034a6ba088ce17bf27957498f09979c6bb4",
+    "immigration": "532c55576f689e44ca1d5a8ba175a7deec35f31b71b2e38def5d5a82a59541d2",
 }
 
 

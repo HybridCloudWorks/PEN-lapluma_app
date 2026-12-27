@@ -235,6 +235,33 @@ platform navigation checks; and a complete synthetic case with every forbidden n
 
 ## Change ledger
 
+### 2026-12-27 — Relationships, document types and the scanner read form modules (ADR-021, part 2)
+
+**Implemented in the app and shared packages**
+
+- `Relationship.Kind` and `DocumentClass` are codes instead of closed lists. The family relationships and
+  the general document types stay in code. "Petitioner for", "Sealed medical exam" and the like come from
+  `immigration.json`, with their names, their inverse and how the file may be handled.
+- A document type says `READ`, `DO_NOT_READ` or `SEALED`, and carries the notice shown with it. The
+  screens no longer mention the I-693. **A type the app does not know is kept and never read.**
+- `SmartLoupeVocabulary` compiles the numbers and recognisers of the offered modules. Without a module the
+  scanner knows passports, driver licenses and SSNs only. `SmartLoupeClassification` replaces its two
+  immigration cases with `moduleDocument`.
+- Pickers offer the shared choices, then each offered module's, with "Other document" last.
+- The registry also refuses a code used twice, an inverse that does not point back, a number pattern that
+  does not compile, and a recogniser for a type that does not exist.
+
+**Expected cloud behavior**
+
+- None changes. The codes on the wire are the same strings. A server may now send a document type or
+  relationship code from a newer module without breaking decoding.
+- `documentTypes[].notice` is new in the module format. PEN-lapluma_infra carries the same bytes and pin.
+
+**Security, tenancy, data and migration**
+
+- Sealed handling (C-06) is unchanged and now comes from the module; the invariant tests still cover it.
+- No stored shape changes.
+
 ### 2026-12-27 — Starter questions and roles come from a form module (ADR-021, part 1)
 
 **Implemented in the app and shared packages**
@@ -247,7 +274,7 @@ platform navigation checks; and a complete synthetic case with every forbidden n
 - The interview builds its questions from the case's own module, for the person in the session. Before,
   every case was asked three I-130 questions, so N-400, I-765 and I-131 interviews repeated a question
   whose answer had nowhere to go and never finished. The seeded I-130 interview is unchanged.
-- The module file also carries relationships, document types and scanner rules. Nothing reads those yet.
+- The module file also carries relationships, document types and scanner rules, read from part 2 on.
 
 **Expected cloud behavior**
 

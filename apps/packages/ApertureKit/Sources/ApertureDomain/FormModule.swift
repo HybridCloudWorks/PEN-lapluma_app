@@ -134,6 +134,8 @@ public struct ModuleDocumentType: Identifiable, Codable, Sendable, Hashable {
     public let code: String
     public let label: ModuleText
     public let handling: Handling
+    /// Shown with the document when it is not read, to say why and what to do.
+    public let notice: ModuleText?
 }
 
 /// A number the scanner looks for on the device.
@@ -151,6 +153,19 @@ public struct ModuleIdentifier: Identifiable, Codable, Sendable, Hashable {
     public let ignoresCase: Bool
     /// Present when the number is private and must be masked on screen.
     public let masked: Masked?
+
+    /// A private number on any kind of form, so it does not belong to a module.
+    public static let socialSecurityNumber = ModuleIdentifier(
+        code: "SSN",
+        label: "SSN",
+        pattern: #"\b(\d{3})[- ]?(\d{2})[- ]?(\d{4})\b"#,
+        ignoresCase: false,
+        masked: Masked(prefix: "•••-••-", keepLast: 4)
+    )
+
+    public func expression() throws -> NSRegularExpression {
+        try NSRegularExpression(pattern: pattern, options: ignoresCase ? .caseInsensitive : [])
+    }
 }
 
 /// How the scanner recognises one document. Every signal is optional; any one matching

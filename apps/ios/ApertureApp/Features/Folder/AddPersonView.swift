@@ -28,10 +28,8 @@ struct AddPersonView: View {
     @State private var isSaving = false
     @State private var errorMessage: String?
 
-    /// Only the kinds whose other side the model can also express, so a folder never
-    /// ends up with a relationship that reads correctly from one direction only.
     private var offeredKinds: [Relationship.Kind] {
-        Relationship.Kind.allCases.filter { $0.inverse != nil }
+        FormModuleRegistry.bundled.offeredRelationships
     }
 
     private var trimmedLabel: String {
@@ -111,7 +109,7 @@ struct AddPersonView: View {
             Picker(ApertureString("person.add.relationshipKind"), selection: $relationshipKind) {
                 Text(aperture: "person.add.noRelationship").tag(Relationship.Kind?.none)
                 ForEach(offeredKinds, id: \.self) { kind in
-                    Text(ApertureString(String.LocalizationValue(kind.localizationKey)))
+                    Text(kind.displayName())
                         .tag(Relationship.Kind?.some(kind))
                 }
             }

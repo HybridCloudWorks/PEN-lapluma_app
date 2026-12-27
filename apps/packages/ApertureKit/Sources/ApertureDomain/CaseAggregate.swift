@@ -69,16 +69,20 @@ public struct Person: Identifiable, Codable, Sendable, Hashable {
 }
 
 public struct Relationship: Codable, Sendable, Hashable {
-    public enum Kind: String, Codable, Sendable, CaseIterable {
-        case spouseOf = "SPOUSE_OF"
-        case parentOf = "PARENT_OF"
-        case childOf = "CHILD_OF"
-        case siblingOf = "SIBLING_OF"
-        case guardianOf = "GUARDIAN_OF"
-        case petitionerFor = "PETITIONER_FOR"
-        case beneficiaryOf = "BENEFICIARY_OF"
-        case sponsorFor = "SPONSOR_FOR"
-        case derivativeOf = "DERIVATIVE_OF"
+    /// A relationship code. The family ones below exist for every kind of form; the rest
+    /// belong to a module, so a new subject adds its own without a change here (ADR-021).
+    public struct Kind: RawRepresentable, Codable, Sendable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+
+        public static let spouseOf = Kind(rawValue: "SPOUSE_OF")
+        public static let parentOf = Kind(rawValue: "PARENT_OF")
+        public static let childOf = Kind(rawValue: "CHILD_OF")
+        public static let siblingOf = Kind(rawValue: "SIBLING_OF")
+        public static let guardianOf = Kind(rawValue: "GUARDIAN_OF")
+
+        /// In the order they are offered.
+        public static let shared: [Kind] = [.spouseOf, .parentOf, .childOf, .siblingOf, .guardianOf]
     }
 
     public let kind: Kind
@@ -91,6 +95,7 @@ public struct Relationship: Codable, Sendable, Hashable {
 }
 
 extension Relationship.Kind {
+    /// Resolves for the shared kinds only. A module's kinds carry their own label.
     public var localizationKey: String { "relationship.\(rawValue)" }
 
     /// The same relationship read from the other person's side, where the model can
@@ -107,9 +112,8 @@ extension Relationship.Kind {
         case .siblingOf: .siblingOf
         case .parentOf: .childOf
         case .childOf: .parentOf
-        case .petitionerFor: .beneficiaryOf
-        case .beneficiaryOf: .petitionerFor
-        case .guardianOf, .sponsorFor, .derivativeOf: nil
+        case .guardianOf: nil
+        default: FormModuleRegistry.bundled.relationship(self)?.inverse.map { Relationship.Kind(rawValue: $0) }
         }
     }
 }

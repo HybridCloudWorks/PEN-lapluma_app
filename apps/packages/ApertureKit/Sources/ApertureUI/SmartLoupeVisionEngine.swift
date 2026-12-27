@@ -14,9 +14,9 @@ import ApertureDomain
 public enum SmartLoupeClassification: Equatable, Sendable {
     case unknown
     case passport(country: String, documentNumber: String, surname: String, givenNames: String)
-    case usPermanentResidentCard(alienNumber: String, category: String?)
     case driverLicense(state: String?, documentNumber: String?)
-    case uscisNotice(formType: String, receiptNumber: String)
+    /// A document one of the form modules describes (ADR-021).
+    case moduleDocument(ModuleDocumentMatch)
 
     public var displayName: String {
         switch self {
@@ -24,13 +24,11 @@ public enum SmartLoupeClassification: Equatable, Sendable {
             return "Aligning Document..."
         case .passport(let country, _, _, _):
             return "Passport (\(country))"
-        case .usPermanentResidentCard:
-            return "US Permanent Resident Card (I-551)"
         case .driverLicense(let state, _):
             if let state = state { return "Driver License (\(state))" }
             return "Driver License"
-        case .uscisNotice(let formType, _):
-            return "USCIS Notice (\(formType))"
+        case .moduleDocument(let match):
+            return match.title.text(for: AperturePreferredLocale().identifier)
         }
     }
 
@@ -38,35 +36,50 @@ public enum SmartLoupeClassification: Equatable, Sendable {
         switch self {
         case .unknown: return "viewfinder"
         case .passport: return "person.text.rectangle"
-        case .usPermanentResidentCard: return "person.crop.rectangle.badge.plus"
         case .driverLicense: return "car.fill"
-        case .uscisNotice: return "doc.text.fill"
+        case .moduleDocument: return "doc.text.fill"
         }
+    }
+}
+
+/// What a module's recogniser found: which document, and the number that identified it.
+public struct ModuleDocumentMatch: Equatable, Sendable {
+    public let recognizerID: String
+    public let documentClass: DocumentClass
+    public let title: ModuleText
+    /// Nil when the document was recognised by its wording and no number was readable.
+    public let identifier: String?
+
+    public init(recognizerID: String, documentClass: DocumentClass, title: ModuleText, identifier: String?) {
+        self.recognizerID = recognizerID
+        self.documentClass = documentClass
+        self.title = title
+        self.identifier = identifier
     }
 }
 
 /// A detected PII token in the camera frame with its normalized bounding box for zero-cloud-leakage redaction.
 public struct PIIRedactionMatch: Equatable, Sendable, Identifiable {
-    public enum PIIType: String, Sendable {
-        case ssn = "SSN"
-        case alienRegistrationNumber = "A-Number"
-    }
-
     public let id: UUID
-    public let type: PIIType
+    /// The identifier's code: `SSN`, or one a module defines.
+    public let code: String
+    /// What the number is called on screen.
+    public let label: String
     public let rawValue: String
     public let redactedValue: String
     public let normalizedBoundingBox: CGRect
 
     public init(
         id: UUID = UUID(),
-        type: PIIType,
+        code: String,
+        label: String,
         rawValue: String,
         redactedValue: String,
         normalizedBoundingBox: CGRect
     ) {
         self.id = id
-        self.type = type
+        self.code = code
+        self.label = label
         self.rawValue = rawValue
         self.redactedValue = redactedValue
         self.normalizedBoundingBox = normalizedBoundingBox
@@ -124,21 +137,6 @@ public struct MRZPayload: Equatable, Sendable {
         self.givenNames = givenNames
         self.rawLines = rawLines
     }
-}
-
-private enum SmartLoupeRegexes: @unchecked Sendable {
-    static let ssn: NSRegularExpression = {
-        try! NSRegularExpression(pattern: #"\b(\d{3})[- ]?(\d{2})[- ]?(\d{4})\b"#)
-    }()
-    static let aNumber: NSRegularExpression = {
-        try! NSRegularExpression(pattern: #"\b(?:A|USCIS#?)[- ]?(?:\d{4,5})(\d{4})\b"#, options: .caseInsensitive)
-    }()
-    static let aNumberFull: NSRegularExpression = {
-        try! NSRegularExpression(pattern: #"\b(?:A|USCIS#?)[- ]?(\d{8,9})\b"#, options: .caseInsensitive)
-    }()
-    static let receiptNumber: NSRegularExpression = {
-        try! NSRegularExpression(pattern: #"\b([A-Z]{3})[- ]?(\d{10})\b"#)
-    }()
 }
 
 /// One OCR line from the on-device Vision text recogniser, in Vision's normalized
@@ -319,35 +317,33 @@ public final class SmartLoupeVisionEngine: ObservableObject {
 
     /// Parses recognized text lines from the on-device Vision OCR stream.
     ///
-    /// Pure and `nonisolated`: the same three regex passes per line, MRZ decode and
-    /// fallback heuristics the main-actor implementation ran, now callable from any
-    /// executor. `mrzPayload` is nil when this frame has no decodable MRZ.
-    nonisolated public static func analyze(_ lines: [SmartLoupeTextLine]) -> SmartLoupeAnalysis {
+    /// Pure and `nonisolated`, so it is callable from any executor. Passports, driver
+    /// licenses and SSNs are recognised for every kind of form; everything else comes from
+    /// `vocabulary`. `mrzPayload` is nil when this frame has no decodable MRZ.
+    nonisolated public static func analyze(
+        _ lines: [SmartLoupeTextLine],
+        vocabulary: SmartLoupeVocabulary = .bundled
+    ) -> SmartLoupeAnalysis {
         var piiMatches: [PIIRedactionMatch] = []
-        var detectedMRZLines: [String] = []
+        var mrzLines: [String] = []
+        var firstFound: [String: String] = [:]
+        var sawDriverLicense = false
+        let texts = lines.map { $0.text.trimmingCharacters(in: .whitespacesAndNewlines) }
 
-        var detectedUSCISHeader = false
-        var detectedReceiptNumber: String?
-        var detectedDL: (state: String?, number: String?)?
-        var detectedGreenCardANumber: String?
-
-        for line in lines {
-            let text = line.text.trimmingCharacters(in: .whitespacesAndNewlines)
-
+        for (line, text) in zip(lines, texts) {
             // Detect MRZ potential line (contains uppercase letters, digits, '<' filler)
             let mrzSanitized = text.replacingOccurrences(of: " ", with: "").uppercased()
             if mrzSanitized.contains("<") && mrzSanitized.count >= 28 {
-                detectedMRZLines.append(mrzSanitized)
+                mrzLines.append(mrzSanitized)
             }
 
-            // Detect SSN for zero-cloud-leakage redaction
-            let ssnMatches = SmartLoupeRegexes.ssn.matches(in: text, range: NSRange(text.startIndex..., in: text))
-            for match in ssnMatches {
-                if let range = Range(match.range, in: text) {
-                    let raw = String(text[range])
-                    let redacted = "•••-••-" + raw.suffix(4)
+            for identifier in vocabulary.identifiers {
+                for raw in identifier.matches(in: text) {
+                    if firstFound[identifier.code] == nil { firstFound[identifier.code] = raw }
+                    guard let redacted = identifier.redacted(raw) else { continue }
                     piiMatches.append(PIIRedactionMatch(
-                        type: .ssn,
+                        code: identifier.code,
+                        label: identifier.label,
                         rawValue: raw,
                         redactedValue: redacted,
                         normalizedBoundingBox: line.boundingBox
@@ -355,62 +351,26 @@ public final class SmartLoupeVisionEngine: ObservableObject {
                 }
             }
 
-            // Detect Alien Registration Number
-            let aMatches = SmartLoupeRegexes.aNumberFull.matches(in: text, range: NSRange(text.startIndex..., in: text))
-            for match in aMatches {
-                if let range = Range(match.range, in: text) {
-                    let raw = String(text[range])
-                    let redacted = "A••••" + raw.suffix(4)
-                    piiMatches.append(PIIRedactionMatch(
-                        type: .alienRegistrationNumber,
-                        rawValue: raw,
-                        redactedValue: redacted,
-                        normalizedBoundingBox: line.boundingBox
-                    ))
-                    if detectedGreenCardANumber == nil {
-                        detectedGreenCardANumber = raw
-                    }
-                }
-            }
-
-            // Detect USCIS Form Notices (e.g., I-797, I-797C)
-            if text.localizedCaseInsensitiveContains("I-797") || text.localizedCaseInsensitiveContains("USCIS") {
-                detectedUSCISHeader = true
-            }
-            let receiptMatches = SmartLoupeRegexes.receiptNumber.matches(in: text, range: NSRange(text.startIndex..., in: text))
-            if let first = receiptMatches.first, let range = Range(first.range, in: text) {
-                detectedReceiptNumber = String(text[range])
-            }
-
-            // Detect Driver License
             if text.localizedCaseInsensitiveContains("DRIVER LICENSE") || text.localizedCaseInsensitiveContains("DL") {
-                detectedDL = (state: nil, number: nil)
+                sawDriverLicense = true
             }
         }
 
         var result = SmartLoupeAnalysis(detectedPII: piiMatches)
 
-        // Check if MRZ can be decoded
-        if let parsedMRZ = parseMRZ(lines: detectedMRZLines) {
-            result.mrzPayload = parsedMRZ
-            if parsedMRZ.documentType.hasPrefix("P") {
-                result.classification = .passport(
-                    country: parsedMRZ.issuingCountry,
-                    documentNumber: parsedMRZ.documentNumber,
-                    surname: parsedMRZ.surname,
-                    givenNames: parsedMRZ.givenNames
-                )
-            } else if parsedMRZ.documentType.hasPrefix("C") || parsedMRZ.documentType.hasPrefix("I") {
-                result.classification = .usPermanentResidentCard(
-                    alienNumber: parsedMRZ.documentNumber,
-                    category: nil
-                )
+        if let mrz = parseMRZ(lines: mrzLines) {
+            result.mrzPayload = mrz
+            // "P" is a passport in every country. Other codes are a module's to name; one
+            // that no module names is still a travel document.
+            if !mrz.documentType.hasPrefix("P"),
+               let recognizer = vocabulary.recognizer(forMRZDocumentType: mrz.documentType) {
+                result.classification = .moduleDocument(recognizer.match(identifier: mrz.documentNumber))
             } else {
                 result.classification = .passport(
-                    country: parsedMRZ.issuingCountry,
-                    documentNumber: parsedMRZ.documentNumber,
-                    surname: parsedMRZ.surname,
-                    givenNames: parsedMRZ.givenNames
+                    country: mrz.issuingCountry,
+                    documentNumber: mrz.documentNumber,
+                    surname: mrz.surname,
+                    givenNames: mrz.givenNames
                 )
             }
             result.isAligned = true
@@ -418,18 +378,12 @@ public final class SmartLoupeVisionEngine: ObservableObject {
             return result
         }
 
-        // Fallback classification heuristics
-        if detectedUSCISHeader || detectedReceiptNumber != nil {
-            let rNum = detectedReceiptNumber ?? "Pending Scan"
-            result.classification = .uscisNotice(formType: "I-797 Notice of Action", receiptNumber: rNum)
+        if let (recognizer, identifier) = vocabulary.firstRecognizer(in: texts, found: firstFound) {
+            result.classification = .moduleDocument(recognizer.match(identifier: identifier))
             result.isAligned = true
-            result.confidenceScore = 0.92
-        } else if let gcNumber = detectedGreenCardANumber {
-            result.classification = .usPermanentResidentCard(alienNumber: gcNumber, category: nil)
-            result.isAligned = true
-            result.confidenceScore = 0.88
-        } else if let dl = detectedDL {
-            result.classification = .driverLicense(state: dl.state, documentNumber: dl.number)
+            result.confidenceScore = Float(recognizer.score)
+        } else if sawDriverLicense {
+            result.classification = .driverLicense(state: nil, documentNumber: nil)
             result.isAligned = true
             result.confidenceScore = 0.85
         } else {
@@ -622,19 +576,11 @@ public final class SmartLoupeVisionEngine: ObservableObject {
     }
 
     /// Local zero-cloud-leakage PII redaction on plain text strings.
-    nonisolated public static func redactPII(from text: String) -> String {
-        var result = text
-        result = SmartLoupeRegexes.ssn.stringByReplacingMatches(
-            in: result,
-            range: NSRange(result.startIndex..., in: result),
-            withTemplate: "•••-••-$3"
-        )
-        result = SmartLoupeRegexes.aNumber.stringByReplacingMatches(
-            in: result,
-            range: NSRange(result.startIndex..., in: result),
-            withTemplate: "A••••$1"
-        )
-        return result
+    nonisolated public static func redactPII(
+        from text: String,
+        vocabulary: SmartLoupeVocabulary = .bundled
+    ) -> String {
+        vocabulary.identifiers.reduce(text) { $1.redactingMatches(in: $0) }
     }
 
     /// Clears the readout. An analysis still in flight is discarded when it lands.
@@ -664,7 +610,7 @@ public struct SmartLoupeHUDView: View {
                     HStack(spacing: Aperture.Spacing.xs) {
                         Image(systemName: "lock.shield.fill")
                             .font(.system(size: 10))
-                        Text(pii.type.rawValue)
+                        Text(pii.label)
                             .font(.system(size: 10, weight: .bold))
                     }
                     .foregroundStyle(.white)

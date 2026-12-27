@@ -14,6 +14,14 @@ public struct FormModuleRegistry: Sendable {
         case unknownFallbackRole(package: String, role: String)
         case questionWithoutField(package: String, question: String)
         case fieldWithoutQuestion(package: String, path: String)
+        case duplicateRelationship(String)
+        case unpairedRelationship(String)
+        case unknownRelationship(role: String, relationship: String)
+        case duplicateDocumentType(String)
+        case duplicateIdentifier(String)
+        case unreadablePattern(String)
+        case unknownDocumentType(recognizer: String, documentType: String)
+        case unknownIdentifier(recognizer: String, identifier: String)
     }
 
     /// Module files shipped inside ApertureDomain. Adding a module means adding its file
@@ -35,11 +43,14 @@ public struct FormModuleRegistry: Sendable {
     public let modules: [FormModule]
 
     /// Refuses modules that would leave a case half-built: two modules claiming one
-    /// package, a blank nobody asks about, a question with no blank to fill, or a field
-    /// whose role or source does not exist.
+    /// package or code, a blank nobody asks about, a question with no blank to fill, or
+    /// anything that points at a role, source or type which does not exist.
     public init(modules: [FormModule]) throws {
         var moduleIDs: Set<String> = []
         var packageCodes: Set<String> = []
+        // A code means one thing on a person or a document, whichever module added it.
+        var relationshipCodes = Set(Relationship.Kind.shared.map(\.rawValue))
+        var documentTypeCodes = Set((DocumentClass.shared + [.other]).map(\.rawValue))
         for module in modules {
             guard moduleIDs.insert(module.moduleId).inserted else {
                 throw LoadError.duplicateModule(module.moduleId)
@@ -57,6 +68,16 @@ public struct FormModuleRegistry: Sendable {
             for source in module.sources where !sources.insert(source.sourceId).inserted {
                 throw LoadError.duplicateSource(source.sourceId)
             }
+            for relationship in module.relationships
+            where !relationshipCodes.insert(relationship.code).inserted {
+                throw LoadError.duplicateRelationship(relationship.code)
+            }
+            for documentType in module.documentTypes
+            where !documentTypeCodes.insert(documentType.code).inserted {
+                throw LoadError.duplicateDocumentType(documentType.code)
+            }
+            try Self.checkRelationships(in: module)
+            try Self.checkScanner(in: module)
             for package in module.packages {
                 guard packageCodes.insert(package.packageCode).inserted else {
                     throw LoadError.duplicatePackage(package.packageCode)
@@ -66,6 +87,46 @@ public struct FormModuleRegistry: Sendable {
             }
         }
         self.modules = modules
+    }
+
+    private static func checkRelationships(in module: FormModule) throws {
+        for relationship in module.relationships {
+            guard let inverse = relationship.inverse else { continue }
+            let other = module.relationships.first { $0.code == inverse }
+            guard other?.inverse == relationship.code else {
+                throw LoadError.unpairedRelationship(relationship.code)
+            }
+        }
+        let known = Set(Relationship.Kind.shared.map(\.rawValue) + module.relationships.map(\.code))
+        for role in module.roles {
+            guard let match = role.matchesRelationship, !known.contains(match) else { continue }
+            throw LoadError.unknownRelationship(role: role.code, relationship: match)
+        }
+    }
+
+    private static func checkScanner(in module: FormModule) throws {
+        var identifiers: Set<String> = [ModuleIdentifier.socialSecurityNumber.code]
+        for identifier in module.identifiers {
+            guard identifiers.insert(identifier.code).inserted else {
+                throw LoadError.duplicateIdentifier(identifier.code)
+            }
+            guard (try? identifier.expression()) != nil else {
+                throw LoadError.unreadablePattern(identifier.code)
+            }
+        }
+        let documentTypes = Set(module.documentTypes.map(\.code))
+        for recognizer in module.recognizers {
+            guard documentTypes.contains(recognizer.documentType) else {
+                throw LoadError.unknownDocumentType(
+                    recognizer: recognizer.recognizerId, documentType: recognizer.documentType
+                )
+            }
+            for identifier in recognizer.anyIdentifier ?? [] where !identifiers.contains(identifier) {
+                throw LoadError.unknownIdentifier(
+                    recognizer: recognizer.recognizerId, identifier: identifier
+                )
+            }
+        }
     }
 
     private static func check(
@@ -101,6 +162,29 @@ public struct FormModuleRegistry: Sendable {
 
     /// Modules a person can be offered. Preview modules are checked, and stay out of sight.
     public var offered: [FormModule] { modules.filter { $0.status == .active } }
+
+    /// The relationships a person can pick when adding someone: only those whose other side
+    /// can also be recorded, so a folder never reads correctly from one direction only.
+    public var offeredRelationships: [Relationship.Kind] {
+        let paired = offered.flatMap(\.relationships).filter { $0.inverse != nil }
+        return Relationship.Kind.shared.filter { $0.inverse != nil }
+            + paired.map { Relationship.Kind(rawValue: $0.code) }
+    }
+
+    /// The document types a person can pick, with "other" last.
+    public var offeredDocumentClasses: [DocumentClass] {
+        DocumentClass.shared
+            + offered.flatMap(\.documentTypes).map { DocumentClass(rawValue: $0.code) }
+            + [.other]
+    }
+
+    public func relationship(_ kind: Relationship.Kind) -> ModuleRelationship? {
+        modules.lazy.flatMap(\.relationships).first { $0.code == kind.rawValue }
+    }
+
+    public func documentType(_ documentClass: DocumentClass) -> ModuleDocumentType? {
+        modules.lazy.flatMap(\.documentTypes).first { $0.code == documentClass.rawValue }
+    }
 
     public func module(forPackage packageCode: String) -> FormModule? {
         modules.first { module in module.packages.contains { $0.packageCode == packageCode } }
