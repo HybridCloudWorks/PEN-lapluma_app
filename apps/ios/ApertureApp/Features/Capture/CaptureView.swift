@@ -498,10 +498,8 @@ struct DocumentScannerView: View {
                 switch classification {
                 case .passport(let country, _, _, _):
                     detectedDocumentTitle = "Passport (\(country))"
-                case .usPermanentResidentCard:
-                    detectedDocumentTitle = "Permanent Resident Card (I-551)"
-                case .uscisNotice(let formType, _):
-                    detectedDocumentTitle = formType
+                case .moduleDocument:
+                    detectedDocumentTitle = classification.displayName
                 case .driverLicense(let state, _):
                     detectedDocumentTitle = state.map { "Driver License (\($0))" } ?? "Driver License"
                 case .unknown:

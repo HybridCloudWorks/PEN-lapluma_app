@@ -121,7 +121,6 @@
 "You chose this type" = "Usted eligió este tipo";
 "You can always correct the suggested type. Your choice is recorded and will not be replaced automatically." = "Siempre puede corregir el tipo sugerido. Su elección queda registrada y no se reemplazará automáticamente.";
 "Choose the type that best describes this document. This does not decide what forms you should file." = "Elija el tipo que mejor describa este documento. Esto no decide qué formularios debe presentar.";
-"This appears to be an opened I-693. We will not read or extract it. Ask the civil surgeon what to do next." = "Parece ser un I-693 abierto. No lo leeremos ni extraeremos información. Pregunte al cirujano civil qué debe hacer.";
 "A document stored as sealed medical cannot be made readable later." = "Un documento guardado como examen médico sellado no puede hacerse legible después.";
 "Keep this document sealed?" = "¿Mantener este documento sellado?";
 "Keep sealed" = "Mantener sellado";

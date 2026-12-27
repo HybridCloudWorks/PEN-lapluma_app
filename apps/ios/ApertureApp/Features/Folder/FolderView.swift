@@ -119,7 +119,7 @@ struct FolderView: View {
                     VStack(alignment: .leading, spacing: Aperture.Spacing.xs) {
                         Text(document.originalName).font(Aperture.Typography.body)
                         if let documentClass = document.documentClass {
-                            Text(ApertureString(String.LocalizationValue(documentClass.localizationKey)))
+                            Text(documentClass.displayName())
                                 .font(Aperture.Typography.caption)
                                 .foregroundStyle(Aperture.Palette.onSurfaceSecondary)
                         }
@@ -213,13 +213,16 @@ struct DocumentDetailView: View {
         List {
             if document.isOpaque {
                 Section {
-                    Label(ApertureString("document.sealed.notice"), systemImage: "lock.doc")
+                    Label(
+                        document.documentClass?.handlingNotice() ?? ApertureString("document.sealed.notice"),
+                        systemImage: "lock.doc"
+                    )
                         .font(Aperture.Typography.body)
                         .foregroundStyle(Aperture.Palette.warning)
                 }
-            } else if document.documentClass == .openedMedicalExam {
+            } else if let notice = document.documentClass?.handlingNotice() {
                 Section {
-                    Label("This appears to be an opened I-693. We will not read or extract it. Ask the civil surgeon what to do next.", systemImage: "exclamationmark.triangle")
+                    Label(notice, systemImage: "exclamationmark.triangle")
                         .font(Aperture.Typography.body)
                         .foregroundStyle(Aperture.Palette.critical)
                 }
@@ -237,9 +240,7 @@ struct DocumentDetailView: View {
             Section("Details") {
                 LabeledContent(
                     "Type",
-                    value: document.documentClass.map {
-                        ApertureString(String.LocalizationValue($0.localizationKey))
-                    } ?? FoliocliqString("Not yet classified")
+                    value: document.documentClass?.displayName() ?? FoliocliqString("Not yet classified")
                 )
                 if let band = document.classificationBand {
                     Label(
@@ -333,7 +334,7 @@ private struct DocumentClassificationView: View {
 
     @Environment(AppSession.self) private var session
     @Environment(\.dismiss) private var dismiss
-    @State private var pendingSealedSelection = false
+    @State private var pendingSealedSelection: DocumentClass?
     @State private var isSaving = false
     @State private var errorMessage: String?
 
@@ -352,16 +353,16 @@ private struct DocumentClassificationView: View {
             }
 
             Section("Document type") {
-                ForEach(DocumentClass.allCases, id: \.self) { documentClass in
+                ForEach(FormModuleRegistry.bundled.offeredDocumentClasses, id: \.self) { documentClass in
                     Button {
-                        if documentClass == .sealedMedical {
-                            pendingSealedSelection = true
+                        if documentClass.isOpaqueByPolicy {
+                            pendingSealedSelection = documentClass
                         } else {
                             save(documentClass)
                         }
                     } label: {
                         HStack {
-                            Text(ApertureString(String.LocalizationValue(documentClass.localizationKey)))
+                            Text(documentClass.displayName())
                             Spacer()
                             if document.documentClass == documentClass {
                                 Image(systemName: "circle.inset.filled")
@@ -386,10 +387,17 @@ private struct DocumentClassificationView: View {
         }
         .navigationTitle("Document type")
         .navigationBarTitleDisplayMode(.inline)
-        .alert("Keep this document sealed?", isPresented: $pendingSealedSelection) {
+        .alert(
+            "Keep this document sealed?",
+            isPresented: Binding(
+                get: { pendingSealedSelection != nil },
+                set: { if !$0 { pendingSealedSelection = nil } }
+            ),
+            presenting: pendingSealedSelection
+        ) { documentClass in
             Button("Cancel", role: .cancel) {}
-            Button("Keep sealed", role: .destructive) { save(.sealedMedical) }
-        } message: {
+            Button("Keep sealed", role: .destructive) { save(documentClass) }
+        } message: { _ in
             Text("We will store possession only. Foliocliq will never preview, read, or extract this document, and this cannot be undone.")
         }
     }

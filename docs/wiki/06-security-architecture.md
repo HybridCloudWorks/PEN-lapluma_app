@@ -617,7 +617,7 @@ prerequisites.
 | **GDPR** | Data subjects in the EEA/UK | DPIA, DPAs, sub-processor register, EU data plane, rights as product features |
 | **CCPA / CPRA** | California residents | Rights implemented; **no sale or sharing of personal information, ever**, stated in the notice |
 | **State privacy laws** (VA, CO, CT, UT, TX, OR, and successors) | US residents | Handled uniformly by applying the strictest standard everywhere rather than by jurisdiction branching |
-| **HIPAA** | **Not a covered entity or business associate** in the modeled flows | Conclusion documented and re-tested at every scope change; HIPAA-equivalent handling applied to `MEDICAL` and `SEALED_MEDICAL` as policy |
+| **HIPAA** | **Not a covered entity or business associate** in the modeled flows | Conclusion documented and re-tested at every scope change; HIPAA-equivalent handling applied to `MEDICAL` and `SEALED_MEDICAL` as policy. **Serving a clinic changes this**; [ADR-021](adr/ADR-021-shared-tools-and-form-modules.md) lists what must exist first |
 | **BIPA / CUBI / WA biometric laws** | Illinois, Texas, Washington | **No biometric identifiers are created or stored.** Structural, not procedural |
 | **State wiretap / all-party consent** | Voice interviews | Explicit recorded consent with jurisdiction basis before any capture |
 | **UPL statutes and rules** (all 50 states) | The scrivener boundary | Architecture + classifier + blocking gate + Compliance veto + per-jurisdiction outside-counsel opinions |

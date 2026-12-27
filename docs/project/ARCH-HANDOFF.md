@@ -235,6 +235,79 @@ platform navigation checks; and a complete synthetic case with every forbidden n
 
 ## Change ledger
 
+### 2026-12-27 — The health module ships as a preview (ADR-021, part 3)
+
+**Implemented in the app and shared packages**
+
+- `Resources/health.json` carries three packages: patient intake, medicine list and records release. Every
+  build decodes and checks it. **No screen shows it and no case can be started from it.**
+- `FormModuleRegistry.module(forPackage:)` and `starter(for:)` now answer for offered modules only.
+- `ModulePackage.blueprint` names the form a package fills.
+
+**Expected cloud behavior**
+
+- None changes. PEN-lapluma_infra carries the same bytes and the three Blueprints. An institution sees a
+  standard form only when it is granted.
+
+**Security, tenancy, data and migration**
+
+- No health information is collected, stored or sent. The registry refuses a `HEALTH` module marked active.
+- C-06 and 06 §6.13 now say that serving a clinic would end the "HIPAA does not apply" conclusion.
+- Unresolved: the interview asks one question for one answer, so lists (medicines, conditions, allergies)
+  are on the forms but cannot be asked yet. Turning health on needs that, and everything ADR-021 lists.
+
+### 2026-12-27 — Relationships, document types and the scanner read form modules (ADR-021, part 2)
+
+**Implemented in the app and shared packages**
+
+- `Relationship.Kind` and `DocumentClass` are codes instead of closed lists. The family relationships and
+  the general document types stay in code. "Petitioner for", "Sealed medical exam" and the like come from
+  `immigration.json`, with their names, their inverse and how the file may be handled.
+- A document type says `READ`, `DO_NOT_READ` or `SEALED`, and carries the notice shown with it. The
+  screens no longer mention the I-693. **A type the app does not know is kept and never read.**
+- `SmartLoupeVocabulary` compiles the numbers and recognisers of the offered modules. Without a module the
+  scanner knows passports, driver licenses and SSNs only. `SmartLoupeClassification` replaces its two
+  immigration cases with `moduleDocument`.
+- Pickers offer the shared choices, then each offered module's, with "Other document" last.
+- The registry also refuses a code used twice, an inverse that does not point back, a number pattern that
+  does not compile, and a recogniser for a type that does not exist.
+
+**Expected cloud behavior**
+
+- None changes. The codes on the wire are the same strings. A server may now send a document type or
+  relationship code from a newer module without breaking decoding.
+- `documentTypes[].notice` is new in the module format. PEN-lapluma_infra carries the same bytes and pin.
+
+**Security, tenancy, data and migration**
+
+- Sealed handling (C-06) is unchanged and now comes from the module; the invariant tests still cover it.
+- No stored shape changes.
+
+### 2026-12-27 — Starter questions and roles come from a form module (ADR-021, part 1)
+
+**Implemented in the app and shared packages**
+
+- `FormModule` and `FormModuleRegistry` (`ApertureDomain`) load `Resources/immigration.json`. It holds
+  the roles, starter fields, questions and sources that `CaseInitializationTemplate` held in code. That
+  type is gone; `createCase` and `initializeCase` read the module.
+- The registry refuses a module that claims a package twice, has a blank with no question, or names a
+  role or source that does not exist.
+- The interview builds its questions from the case's own module, for the person in the session. Before,
+  every case was asked three I-130 questions, so N-400, I-765 and I-131 interviews repeated a question
+  whose answer had nowhere to go and never finished. The seeded I-130 interview is unchanged.
+- The module file also carries relationships, document types and scanner rules, read from part 2 on.
+
+**Expected cloud behavior**
+
+- None changes. PEN-lapluma_infra carries the same module bytes in `contracts/modules/` with a schema and
+  the same SHA-256 pin. Module changes merge in both repositories together.
+
+**Security, tenancy, data and migration**
+
+- No trust boundary, permission or stored shape changes. Module files hold no personal data and no code.
+- Unresolved, for the owner: ADR-021 lists what must exist before a clinic's real patient information may
+  be used. The health module stays a preview until then.
+
 ### 2026-12-27 — The product name becomes Foliocliq (ADR-020)
 
 **Implemented in the app and shared packages**

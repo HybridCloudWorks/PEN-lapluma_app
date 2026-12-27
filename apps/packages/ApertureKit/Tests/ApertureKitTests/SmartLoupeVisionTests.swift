@@ -93,7 +93,7 @@ struct SmartLoupeVisionTests {
         #expect(engine.isAligned == true)
         #expect(engine.confidenceScore > 0.9)
         #expect(engine.detectedPII.count == 1)
-        #expect(engine.detectedPII.first?.type == .ssn)
+        #expect(engine.detectedPII.first?.code == "SSN")
         #expect(engine.detectedPII.first?.redactedValue == "•••-••-4321")
 
         if case .passport(let country, let docNum, let surname, _) = engine.classification {
@@ -121,12 +121,71 @@ struct SmartLoupeVisionTests {
         await engine.processRecognizedLines(lines)
 
         #expect(engine.isAligned == true)
-        if case .uscisNotice(let formType, let receipt) = engine.classification {
-            #expect(formType.contains("I-797"))
-            #expect(receipt == "IOE1234567890")
+        if case .moduleDocument(let match) = engine.classification {
+            #expect(match.recognizerID == "uscis-notice")
+            #expect(match.documentClass == .immigrationIssued)
+            #expect(match.title.en.contains("I-797"))
+            #expect(match.identifier == "IOE1234567890")
         } else {
-            Issue.record("Expected uscisNotice classification, got \(engine.classification)")
+            Issue.record("Expected a USCIS notice classification, got \(engine.classification)")
         }
+    }
+
+    // MARK: - ADR-021: documents and numbers come from the form modules
+
+    private static func lines(_ texts: String...) -> [SmartLoupeTextLine] {
+        texts.map { SmartLoupeTextLine(text: $0, boundingBox: .zero) }
+    }
+
+    @Test("A Permanent Resident Card is recognised by its number and by its machine-readable zone")
+    func permanentResidentCardFromModule() throws {
+        let printed = SmartLoupeVisionEngine.analyze(Self.lines("UNITED STATES OF AMERICA", "USCIS# 123-456-789", "A123456789"))
+        // "USCIS" on the card reads as a notice, as it always has: notices are tried first.
+        guard case .moduleDocument(let notice) = printed.classification else {
+            Issue.record("Expected a module document, got \(printed.classification)")
+            return
+        }
+        #expect(notice.recognizerID == "uscis-notice")
+
+        let numberOnly = SmartLoupeVisionEngine.analyze(Self.lines("A123456789"))
+        guard case .moduleDocument(let card) = numberOnly.classification else {
+            Issue.record("Expected a module document, got \(numberOnly.classification)")
+            return
+        }
+        #expect(card.recognizerID == "permanent-resident-card")
+        #expect(card.identifier == "A123456789")
+        #expect(numberOnly.confidenceScore == 0.88)
+        #expect(numberOnly.detectedPII.map(\.redactedValue) == ["A••••6789"])
+        #expect(numberOnly.detectedPII.map(\.label) == ["A-Number"])
+
+        let zone = SmartLoupeVisionEngine.analyze(Self.lines(
+            "C1USA1234567897<<<<<<<<<<<<<<<", "8001014M3001015USA<<<<<<<<<<<8", "DOE<<JOHN<<<<<<<<<<<<<<<<<<<<<"
+        ))
+        guard case .moduleDocument(let scanned) = zone.classification else {
+            Issue.record("Expected a module document, got \(zone.classification)")
+            return
+        }
+        #expect(scanned.recognizerID == "permanent-resident-card")
+        #expect(scanned.identifier == "123456789")
+    }
+
+    @Test("Without modules the scanner still knows passports, driver licenses and SSNs, and nothing else")
+    func sharedScannerKnowsNoSubject() {
+        let shared = SmartLoupeVocabulary(modules: [])
+
+        #expect(SmartLoupeVisionEngine.analyze(
+            Self.lines("USCIS Form I-797C", "IOE1234567890", "A123456789"), vocabulary: shared
+        ).classification == .unknown)
+        #expect(SmartLoupeVisionEngine.analyze(Self.lines("DRIVER LICENSE"), vocabulary: shared).classification
+            == .driverLicense(state: nil, documentNumber: nil))
+        #expect(SmartLoupeVisionEngine.redactPII(from: "123-45-6789 and A123456789", vocabulary: shared)
+            == "•••-••-6789 and A123456789")
+    }
+
+    @Test("Every private number in a line is masked, and public ones are left alone")
+    func redactionMasksEveryPrivateNumber() {
+        #expect(SmartLoupeVisionEngine.redactPII(from: "A123456789, IOE1234567890, A987654321.")
+            == "A••••6789, IOE1234567890, A••••4321.")
     }
 
     // MARK: - APP-17: off-main parsing, throttling, one coalesced update
@@ -236,8 +295,10 @@ struct SmartLoupeVisionTests {
             ("USCIS Form I-797C Notice of Action", CGRect(x: 0.1, y: 0.1, width: 0.8, height: 0.05))
         ])
 
-        if case .uscisNotice = engine.classification {} else {
-            Issue.record("Expected uscisNotice classification, got \(engine.classification)")
+        if case .moduleDocument(let match) = engine.classification {
+            #expect(match.recognizerID == "uscis-notice")
+        } else {
+            Issue.record("Expected a USCIS notice classification, got \(engine.classification)")
         }
         #expect(engine.mrzPayload?.documentNumber == "L898902C3")
 

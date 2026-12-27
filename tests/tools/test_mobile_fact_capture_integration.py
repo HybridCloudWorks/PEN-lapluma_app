@@ -2,7 +2,7 @@
 Mobile client fact capture integration test suite (Phase 4).
 
 Verifies the integration between mobile client fact capture models
-(CaseInitializationTemplate, CanonicalPath, ReviewableField, StubAPIClient)
+(the immigration module's I-130 starter, CanonicalPath, ReviewableField, StubAPIClient)
 and the Cloud Run AcroForm generation worker contracts.
 """
 
@@ -42,7 +42,7 @@ class MobileFactCaptureIntegrationTests(unittest.TestCase):
         ))
 
     def test_mobile_client_canonical_paths_resolve_to_blueprint_fields(self) -> None:
-        """Verify canonical paths defined in CaseInitializationTemplate.familyI130 resolve to blueprint."""
+        """Verify canonical paths defined in the immigration module's I-130 starter resolve to blueprint."""
         i130_path = INFRA_BLUEPRINTS_DIR / "official" / "uscis" / "i-130" / "blueprint.json"
         if not i130_path.exists():
             self.skipTest(f"Infrastructure blueprint not found at {i130_path}")
