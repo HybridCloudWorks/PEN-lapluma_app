@@ -57,6 +57,7 @@ sign-off.
 
 **[Architecture Decision Records](adr/README.md)**
 
+- [021 Shared Form Tools and Modules](adr/ADR-021-shared-tools-and-form-modules.md)
 - [019 Approved GCP and Document Library](adr/ADR-019-lean-gcp-document-library.md)
 - [001 Scrivener Boundary](adr/ADR-001-scrivener-boundary.md)
 - [002 No E-Filing](adr/ADR-002-no-efiling.md)
