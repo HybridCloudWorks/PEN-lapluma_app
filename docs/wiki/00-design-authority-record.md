@@ -198,6 +198,10 @@ PHI is not received from or on behalf of a covered entity. That conclusion is do
 re-tested at every scope change; the platform nonetheless applies HIPAA-equivalent handling to the
 `SEALED_MEDICAL` and `MEDICAL` classes as a matter of policy.
 
+**Scope change, 2026-12-27.** The health module ([ADR-021](adr/ADR-021-shared-tools-and-form-modules.md))
+would end that conclusion as soon as a clinic uses it. It stays a preview with made-up data until the
+requirements in ADR-021 exist.
+
 **Status:** Closed. FR-DOC-014, control SEC-DLP-004.
 
 ---

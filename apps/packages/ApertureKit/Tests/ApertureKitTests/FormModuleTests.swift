@@ -172,6 +172,33 @@ struct FormModuleTests {
         }
     }
 
+    @Test("The bundled health forms are carried, and nobody can start one")
+    func bundledHealthIsOutOfSight() async throws {
+        let registry = FormModuleRegistry.bundled
+        let health = try #require(registry.modules.first { $0.moduleId == "health" })
+        #expect(health.dataClass == .health)
+        #expect(health.status == .preview)
+        #expect(health.packages.map(\.blueprint) == [
+            "health/patient-intake", "health/medicine-list", "health/records-release"
+        ])
+        #expect(!registry.offered.contains(health))
+        #expect(!registry.offeredDocumentClasses.contains(DocumentClass(rawValue: "INSURANCE_CARD")))
+
+        let api = StubAPIClient(persistenceURL: nil)
+        await api.setDelay(.zero)
+        for package in health.packages {
+            #expect(registry.module(forPackage: package.packageCode) == nil)
+            #expect(registry.starter(for: package.packageCode) == nil)
+            await #expect(throws: ProblemDetails.self) {
+                try await api.createCase(
+                    folderID: FolderID("f_ramirez"), packageCode: package.packageCode, roleAssignments: [:],
+                    attestation: SelectionAttestation(attested: true, attestationVersion: "2026.03", text: "I chose these forms."),
+                    idempotencyKey: "health-\(package.packageCode)"
+                )
+            }
+        }
+    }
+
     @Test("The interview asks about the case it belongs to, and finishes", arguments: [
         ("NATURALIZATION_N400", 7), ("EAD_I765", 8), ("TRAVEL_I131", 7)
     ])
