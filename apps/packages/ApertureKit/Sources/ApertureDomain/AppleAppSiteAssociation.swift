@@ -19,7 +19,7 @@ public struct AppleAppSiteAssociation: Codable, Sendable, Equatable {
     }
 
     /// Convenience initializer binding an Apple Development Team ID to the primary bundle identifier.
-    public init(teamId: String, bundleId: String = "app.aperture.mobile") {
+    public init(teamId: String, bundleId: String = "com.foliocliq.app") {
         self.webcredentials = WebCredentials(apps: ["\(teamId).\(bundleId)"])
     }
 

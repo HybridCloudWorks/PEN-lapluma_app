@@ -10,8 +10,8 @@ This document tracks all version-bound metadata, review account credentials, tes
 - **Subtitle**: `Immigration Paperwork & Forms` *(or Leave Empty)*
 - **Primary Language**: `English (U.S.)`
 - **Secondary Language**: `Spanish (Mexico)` / `Spanish (Latin America)`
-- **Bundle Identifier**: `app.aperture.mobile`
-- **SKU**: `lapluma-ios-v1`
+- **Bundle Identifier**: `com.foliocliq.app`
+- **SKU**: `foliocliq-ios-v1`
 - **Primary Category**: `Productivity`
 - **Secondary Category**: `Utilities`
 

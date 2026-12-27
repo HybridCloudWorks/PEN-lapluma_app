@@ -12,6 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the rel
 
 ### Changed
 - Live names are **Foliocliq** too: the `foliocliq://auth/callback` sign-in address, `urn:foliocliq:problem:` types, the `foliocliq-app-0.2` contract version, `FOLIOCLIQ_*` variables, and the review activity. There are no users, so nothing accepts the old values; the matching PEN-lapluma_infra change must merge at the same time. ADR-020 lists what still has the old name.
+- The bundle ID is `com.foliocliq.app`, so Apple sees a new app: installed test builds don't update to it. The Apple steps are in ADR-020.
 - Every backend address and the product domain are set in one place, `BackendHosts.swift`, by `tools/set-backend-hosts.py`; CI fails if a copy differs. Until the new staging environment exists the addresses are stand-ins, and the TestFlight workflow refuses to upload a build that has one.
 - New app icon and welcome-screen mark: one bent wire that is both a page with a cut corner and a paperclip, in black on yellow. It replaces the purple feather.
 - The product is now **Foliocliq** on every screen, in both languages, in the App Store text, the package PDF and exported files, the docs, the Swift helpers (`FoliocliqString`, `FoliocliqFormat`), and the macOS target (`FoliocliqWorkforce`). Live identifiers keep the old name: bundle ID, `lapluma://` sign-in callback, domains, contract problem types, and cloud resources. ADR-020 lists each one and what changing it would cause.

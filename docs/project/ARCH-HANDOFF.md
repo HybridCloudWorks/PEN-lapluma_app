@@ -241,6 +241,8 @@ platform navigation checks; and a complete synthetic case with every forbidden n
 
 - Sign-in uses `foliocliq://auth/callback` and the `foliocliq` scheme. Problem types are
   `urn:foliocliq:problem:*`, and the package contract version is `foliocliq-app-0.2`.
+- The bundle ID is `com.foliocliq.app`, a new app to Apple. It needs its own App ID, profile and store
+  record (ADR-020), and it doesn't share keychain items or data with the old install.
 - `BackendHosts` (ApertureDomain) holds the development and staging gateways and the product domain.
   Environments, certificate pins, the passkey relying party, and the Settings links read it.
   `tools/set-backend-hosts.py` writes it and the copies Xcode and the store files need.

@@ -28,6 +28,8 @@ two-repository boundary still applies.
 | `app.lapluma.finish-together.canvas` | `app.foliocliq.finish-together.canvas` | Live review activity |
 | `LAPLUMA_*` | `FOLIOCLIQ_*` | Tool and workflow variables |
 | `lp-*`, `lapluma-*`, `lapluma_*` | `fc-*`, `foliocliq-*`, `foliocliq_*` | Google Cloud resources, databases, roles |
+| Bundle ID `app.aperture.mobile` | `com.foliocliq.app` | App project, signing, store record |
+| `LaPluma AppStore Distribution Profile` | `Foliocliq AppStore Distribution Profile` | Apple Developer account |
 | `LaPluma Staging` | `Foliocliq Staging` | A new Microsoft Entra enterprise app |
 | Gateway addresses written in many files | One value in `BackendHosts.swift` | App |
 
@@ -37,6 +39,22 @@ rebuilding the backend and pointing the app at it is in PEN-lapluma_infra,
 
 Until staging is rebuilt, the app's gateway addresses are stand-ins ending in `.invalid`, and the
 TestFlight workflow refuses to upload a build that has one.
+
+## Apple steps, before the next TestFlight upload
+
+Apple treats a new bundle ID as a new app, so these are the owner's, once:
+
+1. In the Apple Developer account, **Identifiers > +**, register the App ID `com.foliocliq.app` with
+   *Associated Domains* and *App Attest*.
+2. In App Store Connect, **Apps > +**, create **Foliocliq** with that bundle ID and SKU
+   `foliocliq-ios-v1`. The LaPluma record can't be renamed to it; remove that one when you no longer
+   want its builds.
+3. Create a new App Store profile named `Foliocliq AppStore Distribution Profile` for the App ID, and
+   replace the `APPLE_PROVISIONING_PROFILE_BASE64` secret in the `internal-testflight` environment.
+4. If the `PRODUCT_BUNDLE_IDENTIFIER` variable is set in GitHub, change it to `com.foliocliq.app`.
+5. Add testers again. They delete the old app; it doesn't update into the new one.
+
+Simulator builds and the pull request checks need none of this.
 
 ## What still has the old name, and why
 

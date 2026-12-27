@@ -62,7 +62,7 @@ short_version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' 
 build_number="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app_info")"
 runtime_mode="$(/usr/libexec/PlistBuddy -c 'Print :ApertureRuntimeMode' "$app_info")"
 
-if [[ "$bundle_identifier" != "app.aperture.mobile" ]]; then
+if [[ "$bundle_identifier" != "com.foliocliq.app" ]]; then
     echo "Unexpected bundle identifier: $bundle_identifier" >&2
     exit 1
 fi

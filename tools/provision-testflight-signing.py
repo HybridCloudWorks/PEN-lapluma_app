@@ -14,7 +14,7 @@ KEY_ID = "VMMAK69ZDV"
 ISSUER_ID = "59aa37d6-2ee3-402c-ab08-262ccaf7ffa7"
 PRIVATE_KEY_PATH = r"C:\Users\saulp\Downloads\AuthKey_VMMAK69ZDV.p8"
 TEAM_ID = "Z25PQY5FWY"
-BUNDLE_ID = "app.aperture.mobile"
+BUNDLE_ID = "com.foliocliq.app"
 BUNDLE_ID_RESOURCE_ID = "L579T39S9Y"
 ENVIRONMENT_NAME = "internal-testflight"
 
@@ -89,12 +89,12 @@ cert_id = cert_data["id"]
 cert_content_b64 = cert_data["attributes"]["certificateContent"]
 print(f"Certificate created successfully! ID: {cert_id}")
 
-# Check and remove stale profiles for app.aperture.mobile
+# Check and remove stale profiles for com.foliocliq.app
 print("--- 5. Checking existing profiles ---")
 r = requests.get("https://api.appstoreconnect.apple.com/v1/profiles", headers=auth_headers)
 if r.status_code == 200:
     for p in r.json().get("data", []):
-        if p.get("attributes", {}).get("name") == "LaPluma AppStore Distribution Profile":
+        if p.get("attributes", {}).get("name") == "Foliocliq AppStore Distribution Profile":
             p_id = p.get("id")
             print(f"Deleting stale profile: {p_id}")
             requests.delete(f"https://api.appstoreconnect.apple.com/v1/profiles/{p_id}", headers=auth_headers)
@@ -105,7 +105,7 @@ body_profile = {
     "data": {
         "type": "profiles",
         "attributes": {
-            "name": "LaPluma AppStore Distribution Profile",
+            "name": "Foliocliq AppStore Distribution Profile",
             "profileType": "IOS_APP_STORE"
         },
         "relationships": {
