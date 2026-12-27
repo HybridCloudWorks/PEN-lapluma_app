@@ -4,7 +4,7 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>webcredentials:lp-gateway-dev-2pou78uy.uc.gateway.dev?mode=developer</string>
+		<string>webcredentials:dev.pending.invalid?mode=developer</string>
 		<string>webcredentials:lapluma.ai</string>
 	</array>
 	<key>com.apple.developer.devicecheck.appattest-environment</key>

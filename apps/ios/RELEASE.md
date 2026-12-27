@@ -117,7 +117,7 @@ with Xcode's `altool`; no second export can silently change the delivered bytes.
 accepting an upload does not mean App Store Connect has finished processing it.
 
 Alpha 0.2 remains `0.2.0`, `internal-demo`, and internal-TestFlight-only. Tag the merge
-commit as `lapluma-app-0.2` only after PR review and merge; never tag the feature branch.
+commit as `foliocliq-app-0.2` only after PR review and merge; never tag the feature branch.
 
 ## App Store Connect checklist
 

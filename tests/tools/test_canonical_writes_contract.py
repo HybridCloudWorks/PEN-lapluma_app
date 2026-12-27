@@ -73,7 +73,7 @@ class CanonicalCaseWritesContractTests(unittest.TestCase):
                 target_rev = if_match if if_match is not None else base_revision
                 if target_rev != self.current_revision:
                     return 412, {
-                        "type": "urn:lapluma:problem:version-conflict",
+                        "type": "urn:foliocliq:problem:version-conflict",
                         "title": "This section changed on another device",
                         "status": 412,
                     }
@@ -89,7 +89,7 @@ class CanonicalCaseWritesContractTests(unittest.TestCase):
         # Stale revision 1 -> 412
         status, body = handler.commit(base_revision=1, if_match=None)
         self.assertEqual(status, 412)
-        self.assertEqual(body["type"], "urn:lapluma:problem:version-conflict")
+        self.assertEqual(body["type"], "urn:foliocliq:problem:version-conflict")
 
         # If-Match overrides baseRevision
         status, body = handler.commit(base_revision=1, if_match=2)
@@ -109,7 +109,7 @@ class CanonicalCaseWritesContractTests(unittest.TestCase):
                     if prev_hash == payload_hash:
                         return 200, prev_result
                     return 409, {
-                        "type": "urn:lapluma:problem:idempotency-key-conflict",
+                        "type": "urn:foliocliq:problem:idempotency-key-conflict",
                         "title": "Idempotency key was already used with a different payload",
                         "status": 409,
                     }
@@ -133,7 +133,7 @@ class CanonicalCaseWritesContractTests(unittest.TestCase):
         # Replay with mutated payload
         status3, body3 = tracker.commit(key, {"first_name": "Elena"})
         self.assertEqual(status3, 409)
-        self.assertEqual(body3["type"], "urn:lapluma:problem:idempotency-key-conflict")
+        self.assertEqual(body3["type"], "urn:foliocliq:problem:idempotency-key-conflict")
 
     def test_review_reopen_and_approval_invalidation_semantics(self) -> None:
         """Section commits reopen reviews in reviewable states, and invalidate approvals in approved states."""

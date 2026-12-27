@@ -56,7 +56,7 @@ public final class PasskeyAuthenticationSession: NSObject, ObservableObject {
     private var registrationContinuation: CheckedContinuation<PasskeyRegistrationResult, any Error>?
     private var assertionContinuation: CheckedContinuation<PasskeyAssertionResult, any Error>?
 
-    public init(relyingPartyIdentifier: String = "lp-gateway-dev-2pou78uy.uc.gateway.dev") {
+    public init(relyingPartyIdentifier: String = BackendHosts.development) {
         self.relyingPartyIdentifier = relyingPartyIdentifier
         super.init()
     }

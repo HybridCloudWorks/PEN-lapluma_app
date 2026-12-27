@@ -454,7 +454,7 @@ extension StubAPIClient: EvidenceRelayRecipientClient {
     private func relayUploadSession(id: String, metadata: StubRelayUploadSession) -> RelayUploadSession {
         RelayUploadSession(
             id: id,
-            uploadURL: URL(string: "https://upload.lapluma.example/relay/\(Self.digest("upload|\(id)"))")!,
+            uploadURL: URL(string: "https://upload.foliocliq.example/relay/\(Self.digest("upload|\(id)"))")!,
             expiresAt: metadata.expiresAt,
             expectedContentSHA256: metadata.contentSHA256
         )
@@ -548,7 +548,7 @@ extension StubAPIClient: EvidenceRelayRecipientClient {
     }
 
     private static func shareURL(token: String) -> URL {
-        URL(string: "https://relay.lapluma.example/r/\(token)")!
+        URL(string: "https://relay.foliocliq.example/r/\(token)")!
     }
 
     private func requireRelayKey(_ key: String) throws {

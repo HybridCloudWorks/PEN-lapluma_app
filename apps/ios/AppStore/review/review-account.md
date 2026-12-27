@@ -7,7 +7,7 @@ token, bypass, or reviewer-only code path in the submitted binary (INT-22).
 ## 1. Review Credentials & Authentication
 
 - **Review account**: `reviewer@hybridcloudworks.com`, a dedicated user in the hybridcloudworks.com
-  Microsoft Entra ID tenant, assigned only to the **LaPluma Staging** enterprise application.
+  Microsoft Entra ID tenant, assigned only to the **Foliocliq Staging** enterprise application.
 - **Password**: stored in App Store Connect only (App Review Information > Sign-In Information,
   and TestFlight > Test Information > Beta App Review Information). Never kept in this repository.
 - **Sign-in path**: **Sign in** > **Organization** (when the screen asks for an account type) >
@@ -17,7 +17,7 @@ token, bypass, or reviewer-only code path in the submitted binary (INT-22).
   expires the app signs in again through the same Microsoft session, with no password, after the
   system prompt.
 - **No MFA prompt (required before submitting)**: the account must be excluded from multifactor
-  authentication for LaPluma Staging, so a reviewer never needs the owner's phone. This needs
+  authentication for Foliocliq Staging, so a reviewer never needs the owner's phone. This needs
   Conditional Access; security defaults cannot exclude a user.
 - **Instant local workspace (alternative)**: **Create account** with any email and name still
   opens a local, synthetic workspace on the device without contacting the backend.
@@ -29,7 +29,7 @@ TestFlight reviewer account"), which also says where each value goes in App Stor
 ## 2. Review Environment & Live Ingress
 
 - **Ingress Gateway**: Google Cloud API Gateway staging deployment
-  (`https://lp-gateway-staging-am9yq93d.uc.gateway.dev`).
+  (`https://staging.pending.invalid`).
 - **Sign-in endpoints**: `GET /auth/saml/login` (PKCE, S256), `POST /auth/saml/acs/{tenantId}`,
   and `POST /auth/token`. The session token never appears in a URL.
 - **Availability**: staging must be deployed with the INT-22 backend (PEN-lapluma_infra) before a

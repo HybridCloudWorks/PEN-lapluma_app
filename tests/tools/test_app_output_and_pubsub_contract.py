@@ -154,7 +154,7 @@ class AppOutputAndPubSubContractTests(unittest.TestCase):
     def test_problem_details_rfc9457_properties(self):
         """Verifies RFC 9457 payload decoding with correlationId and budget guidance without PII."""
         sample_json = json.dumps({
-            "type": "https://api.lapluma.net/errors/rate-limit-exceeded",
+            "type": "https://api.foliocliq.net/errors/rate-limit-exceeded",
             "title": "Rate Limit Exceeded",
             "status": 429,
             "detail": "Institution quota reached for this billing window.",
@@ -203,7 +203,7 @@ class AppOutputAndPubSubContractTests(unittest.TestCase):
                     else:
                         redacted_payload[k] = v
                 return {
-                    "dlqDestination": "projects/lapluma-prod/topics/dead-letter-workflow",
+                    "dlqDestination": "projects/foliocliq-prod/topics/dead-letter-workflow",
                     "originalEventId": event["eventId"],
                     "failureReason": "EXCEEDED_MAX_DELIVERY_ATTEMPTS",
                     "attempts": event["deliveryAttempt"],

@@ -30,7 +30,7 @@ struct ContractCompatibilityTests {
             ($0.packageCode, $0.forms.map(\.formNumber))
         })
 
-        #expect(contract.contractVersion == "lapluma-app-0.2")
+        #expect(contract.contractVersion == "foliocliq-app-0.2")
         #expect(expected.count == 7)
         #expect(actual == expected)
     }

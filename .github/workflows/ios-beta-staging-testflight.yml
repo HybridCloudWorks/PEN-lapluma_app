@@ -17,10 +17,10 @@ on:
         required: false
         type: string
       product_bundle_identifier:
-        description: 'Bundle Identifier (e.g. app.aperture.mobile; overrides vars)'
+        description: 'Bundle Identifier (e.g. com.foliocliq.app; overrides vars)'
         required: false
         type: string
-        default: 'app.aperture.mobile'
+        default: 'com.foliocliq.app'
       app_store_connect_api_key_id:
         description: 'App Store Connect API Key ID (10 chars; overrides vars)'
         required: false
@@ -46,7 +46,7 @@ jobs:
       BETA_MARKETING_VERSION: 0.3.0
       BETA_BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
       APPLE_DEVELOPMENT_TEAM: ${{ inputs.apple_development_team || vars.APPLE_DEVELOPMENT_TEAM }}
-      PRODUCT_BUNDLE_IDENTIFIER: ${{ inputs.product_bundle_identifier || vars.PRODUCT_BUNDLE_IDENTIFIER || 'app.aperture.mobile' }}
+      PRODUCT_BUNDLE_IDENTIFIER: ${{ inputs.product_bundle_identifier || vars.PRODUCT_BUNDLE_IDENTIFIER || 'com.foliocliq.app' }}
       APP_STORE_CONNECT_API_ISSUER_ID: ${{ inputs.app_store_connect_api_issuer_id || vars.APP_STORE_CONNECT_API_ISSUER_ID }}
       APP_STORE_CONNECT_API_KEY_ID: ${{ inputs.app_store_connect_api_key_id || vars.APP_STORE_CONNECT_API_KEY_ID }}
 
@@ -85,6 +85,7 @@ jobs:
               echo "APP_STORE_CONNECT_API_KEY_ID is missing or malformed." >&2
               exit 1
             }
+            python3 tools/set-backend-hosts.py --check --require-built staging
           else
             echo "Preflight verification mode: verifying code validity, tests, and archive generation."
           fi
@@ -98,6 +99,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 tools/check-swift-static.py apps
+          python3 tools/set-backend-hosts.py --check
           python3 tools/validate-store-publishing.py
           python3 -m unittest discover -s tests/tools
           python3 tools/live_ios_e2e_simulation.py --dry-run --iterations=10
@@ -216,7 +218,7 @@ jobs:
           /usr/libexec/PlistBuddy -c 'Set :signingStyle manual' "$export_plist" || /usr/libexec/PlistBuddy -c 'Add :signingStyle string manual' "$export_plist"
           /usr/libexec/PlistBuddy -c 'Add :signingCertificate string "Apple Distribution"' "$export_plist"
           /usr/libexec/PlistBuddy -c 'Add :provisioningProfiles dict' "$export_plist"
-          /usr/libexec/PlistBuddy -c "Add :provisioningProfiles:$PRODUCT_BUNDLE_IDENTIFIER string \"LaPluma AppStore Distribution Profile\"" "$export_plist"
+          /usr/libexec/PlistBuddy -c "Add :provisioningProfiles:$PRODUCT_BUNDLE_IDENTIFIER string \"Foliocliq AppStore Distribution Profile\"" "$export_plist"
           plutil -lint "$export_plist"
           xcodebuild \
             -exportArchive \
@@ -269,7 +271,7 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :marketingVersion string $BETA_MARKETING_VERSION" "$manifest"
           /usr/libexec/PlistBuddy -c "Add :buildNumber string $BETA_BUILD_NUMBER" "$manifest"
           /usr/libexec/PlistBuddy -c 'Add :distribution string testflight-external' "$manifest"
-          /usr/libexec/PlistBuddy -c 'Add :gatewayEndpoint string https://lp-gateway-staging-am9yq93d.uc.gateway.dev' "$manifest"
+          /usr/libexec/PlistBuddy -c "Add :gatewayEndpoint string https://$(python3 tools/set-backend-hosts.py --print staging)" "$manifest"
 
           if [[ -n "${BETA_IPA_PATH:-}" && -f "$BETA_IPA_PATH" ]]; then
             cp "$BETA_IPA_PATH" "$artifact_root/Foliocliq-Beta-0.3.ipa"

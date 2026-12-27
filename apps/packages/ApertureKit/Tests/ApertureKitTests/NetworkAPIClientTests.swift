@@ -44,7 +44,7 @@ struct NetworkAPIClientTests {
 
     @Test("Builds correct URL, method, and standard headers")
     func testBuildRequest() async throws {
-        let coreURL = URL(string: "https://lp-gateway-dev-2pou78uy.uc.gateway.dev")!
+        let coreURL = URL(string: "https://gateway.foliocliq.example")!
         let client = NetworkAPIClient(
             coreBaseURL: coreURL,
             session: makeMockSession(),
@@ -60,7 +60,7 @@ struct NetworkAPIClientTests {
             idempotencyKey: "idem-key-12345"
         )
 
-        #expect(request.url?.host == "lp-gateway-dev-2pou78uy.uc.gateway.dev")
+        #expect(request.url?.host == "gateway.foliocliq.example")
         #expect(request.url?.path == "/v1/catalog/packages")
         #expect(request.url?.query == "query=i-130")
         #expect(request.httpMethod == "GET")
@@ -73,7 +73,7 @@ struct NetworkAPIClientTests {
 
     @Test("Decodes RFC 9457 Problem Details on HTTP 404/400 errors")
     func testProblemDetailsHandling() async throws {
-        let coreURL = URL(string: "https://lp-gateway-dev-2pou78uy.uc.gateway.dev")!
+        let coreURL = URL(string: "https://gateway.foliocliq.example")!
         let session = makeMockSession()
         let client = NetworkAPIClient(coreBaseURL: coreURL, session: session)
 
@@ -86,7 +86,7 @@ struct NetworkAPIClientTests {
             )!
             let body = """
             {
-                "type": "https://api.lapluma.app/problems/not-found",
+                "type": "https://api.foliocliq.example/problems/not-found",
                 "title": "Catalog package not found",
                 "status": 404,
                 "correlationId": "corr-404-xyz"
@@ -108,7 +108,7 @@ struct NetworkAPIClientTests {
 
     @Test("Maps URLError offline error to TransportError.offline")
     func testOfflineTransportMapping() async throws {
-        let coreURL = URL(string: "https://lp-gateway-dev-2pou78uy.uc.gateway.dev")!
+        let coreURL = URL(string: "https://gateway.foliocliq.example")!
         let session = makeMockSession()
         let client = NetworkAPIClient(coreBaseURL: coreURL, session: session, fallbackClient: nil)
 
@@ -130,7 +130,7 @@ struct NetworkAPIClientTests {
 
     @Test("Falls back to fallback client on transport error when configured")
     func testFallbackClientIntegration() async throws {
-        let coreURL = URL(string: "https://lp-gateway-dev-2pou78uy.uc.gateway.dev")!
+        let coreURL = URL(string: "https://gateway.foliocliq.example")!
         let session = makeMockSession()
         let stub = StubAPIClient()
         let client = NetworkAPIClient(coreBaseURL: coreURL, session: session, fallbackClient: stub)
@@ -146,7 +146,7 @@ struct NetworkAPIClientTests {
 
     @Test("Decodes direct catalog array response correctly")
     func testCatalogDirectArrayDecoding() async throws {
-        let coreURL = URL(string: "https://lp-gateway-dev-2pou78uy.uc.gateway.dev")!
+        let coreURL = URL(string: "https://gateway.foliocliq.example")!
         let session = makeMockSession()
         let client = NetworkAPIClient(coreBaseURL: coreURL, session: session)
 
@@ -173,7 +173,7 @@ struct NetworkAPIClientTests {
 
     @Test("Decodes wrapped data catalog response envelope")
     func testCatalogEnvelopeDecoding() async throws {
-        let coreURL = URL(string: "https://lp-gateway-dev-2pou78uy.uc.gateway.dev")!
+        let coreURL = URL(string: "https://gateway.foliocliq.example")!
         let session = makeMockSession()
         let client = NetworkAPIClient(coreBaseURL: coreURL, session: session)
 
@@ -202,7 +202,7 @@ struct NetworkAPIClientTests {
 
     @Test("createFolder dispatches POST /v1/clients to workflow base URL")
     func testCreateFolderCallsWorkflowApiClientsEndpoint() async throws {
-        let workflowURL = URL(string: "https://lp-gateway-staging-am9yq93d.uc.gateway.dev")!
+        let workflowURL = URL(string: "https://workflow.foliocliq.example")!
         let session = makeMockSession()
         let client = NetworkAPIClient(workflowBaseURL: workflowURL, session: session)
 
@@ -233,7 +233,7 @@ struct NetworkAPIClientTests {
 
     @Test("commitSection dispatches POST with If-Match revision header")
     func testCommitSectionSendsOptimisticConcurrencyHeader() async throws {
-        let workflowURL = URL(string: "https://lp-gateway-staging-am9yq93d.uc.gateway.dev")!
+        let workflowURL = URL(string: "https://workflow.foliocliq.example")!
         let session = makeMockSession()
         let client = NetworkAPIClient(workflowBaseURL: workflowURL, session: session)
 

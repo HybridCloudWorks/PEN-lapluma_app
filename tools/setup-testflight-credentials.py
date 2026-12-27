@@ -6,7 +6,7 @@ Helps configure GitHub repository or environment variables and secrets
 for automated TestFlight builds in PEN-lapluma_app:
 
 1. APPLE_DEVELOPMENT_TEAM (10-character team ID from developer.apple.com/account)
-2. PRODUCT_BUNDLE_IDENTIFIER (default: app.aperture.mobile)
+2. PRODUCT_BUNDLE_IDENTIFIER (default: com.foliocliq.app)
 3. APP_STORE_CONNECT_API_KEY_ID (10-character key ID from App Store Connect)
 4. APP_STORE_CONNECT_API_ISSUER_ID (UUID from App Store Connect Keys page)
 5. APP_STORE_CONNECT_API_PRIVATE_KEY_BASE64 (Base64-encoded contents of AuthKey_*.p8)
@@ -27,7 +27,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 ENVIRONMENT_NAME = "internal-testflight"
-DEFAULT_BUNDLE_ID = "app.aperture.mobile"
+DEFAULT_BUNDLE_ID = "com.foliocliq.app"
 
 
 def run_gh(cmd: list[str], input_str: str | None = None) -> tuple[int, str, str]:

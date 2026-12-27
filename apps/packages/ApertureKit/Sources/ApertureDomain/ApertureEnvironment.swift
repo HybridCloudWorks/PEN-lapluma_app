@@ -17,11 +17,11 @@ public enum ApertureEnvironment: String, Sendable, CaseIterable, Codable {
         case .local:
             return "http://localhost:8080"
         case .development:
-            return "https://lp-gateway-dev-2pou78uy.uc.gateway.dev"
+            return "https://\(BackendHosts.development)"
         case .staging:
-            return "https://lp-gateway-staging-am9yq93d.uc.gateway.dev"
+            return "https://\(BackendHosts.staging)"
         case .production:
-            return "https://api.lapluma.app"
+            return "https://\(BackendHosts.productionAPI)"
         }
     }
 
@@ -35,11 +35,11 @@ public enum ApertureEnvironment: String, Sendable, CaseIterable, Codable {
         case .local:
             return "http://localhost:8081"
         case .development:
-            return "https://lp-gateway-dev-2pou78uy.uc.gateway.dev"
+            return "https://\(BackendHosts.development)"
         case .staging:
-            return "https://lp-gateway-staging-am9yq93d.uc.gateway.dev"
+            return "https://\(BackendHosts.staging)"
         case .production:
-            return "https://workflow.lapluma.app"
+            return "https://\(BackendHosts.productionWorkflowAPI)"
         }
     }
 

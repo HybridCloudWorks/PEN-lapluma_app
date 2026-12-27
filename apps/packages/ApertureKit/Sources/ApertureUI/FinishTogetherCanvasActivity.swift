@@ -78,7 +78,7 @@ public struct CanvasStroke: Codable, Sendable, Identifiable, Equatable {
 #if canImport(GroupActivities)
 /// GroupActivity enabling synchronous caseworker-applicant "Finish Together" live session over FaceTime.
 public struct FinishTogetherCanvasActivity: GroupActivity {
-    public static let activityIdentifier = "app.lapluma.finish-together.canvas"
+    public static let activityIdentifier = "app.foliocliq.finish-together.canvas"
 
     public let caseID: String
     public let packageTitle: String

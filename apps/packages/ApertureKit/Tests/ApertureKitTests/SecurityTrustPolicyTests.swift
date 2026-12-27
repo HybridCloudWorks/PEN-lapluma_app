@@ -2,6 +2,7 @@ import Testing
 import Foundation
 import Security
 import ApertureAPI
+import ApertureDomain
 
 @Suite("Security Trust Policy & Pinning Tests (NFR-SEC-001)")
 struct SecurityTrustPolicyTests {
@@ -20,8 +21,8 @@ struct SecurityTrustPolicyTests {
     @Test("Default configuration includes production and development gateway pins")
     func testDefaultPins() {
         let policy = SecurityTrustPolicy()
-        let devHost = "lp-gateway-dev-2pou78uy.uc.gateway.dev"
-        let prodHost = "api.lapluma.app"
+        let devHost = BackendHosts.development
+        let prodHost = BackendHosts.productionAPI
 
         #expect(policy.pinnedHashesByHost[devHost] != nil)
         #expect(policy.pinnedHashesByHost[prodHost] != nil)

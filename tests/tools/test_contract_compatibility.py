@@ -2,7 +2,7 @@
 Cross-repository contract compatibility test (INT-01, INT-03, INT-14, APP-01, APP-04).
 
 Ensures contracts/catalog-package-compatibility.json is valid, conforms to its
-schema, retains backward compatibility with lapluma-app-0.2 packages, links
+schema, retains backward compatibility with foliocliq-app-0.2 packages, links
 all 7 packages to versioned collections and pinned blueprints, and validates
 the Document Library OpenAPI 3.1 contract.
 """
@@ -38,7 +38,7 @@ class ContractCompatibilityTests(unittest.TestCase):
             self.schema = json.load(f)
 
     def test_legacy_snapshot_intact(self):
-        self.assertEqual(self.contract.get("contractVersion"), "lapluma-app-0.2")
+        self.assertEqual(self.contract.get("contractVersion"), "foliocliq-app-0.2")
         packages = self.contract.get("packages", [])
         self.assertEqual(len(packages), 7)
         actual = {pkg["packageCode"]: pkg["formNumbers"] for pkg in packages}

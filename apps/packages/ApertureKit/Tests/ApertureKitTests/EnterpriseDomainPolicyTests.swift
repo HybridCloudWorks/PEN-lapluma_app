@@ -58,14 +58,14 @@ final class EnterpriseDomainPolicyTests: XCTestCase {
 
     func testConstructSamlLoginUrl() {
         let url = EnterpriseDomainPolicy.constructSamlLoginUrl(
-            baseUrl: "https://api.lapluma.app",
+            baseUrl: "https://api.foliocliq.example",
             domain: "hybridcloudworks.com",
             provider: .googleWorkspace
         )
 
         XCTAssertNotNil(url)
         XCTAssertEqual(url?.scheme, "https")
-        XCTAssertEqual(url?.host, "api.lapluma.app")
+        XCTAssertEqual(url?.host, "api.foliocliq.example")
         XCTAssertEqual(url?.path, "/auth/saml/login")
 
         let components = URLComponents(url: url!, resolvingAgainstBaseURL: false)

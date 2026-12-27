@@ -7,7 +7,7 @@
   "publicSubmissionEligible": true,
   "supportedDeviceFamilies": ["iPhone", "iPad"],
   "locales": ["en-US", "es-MX"],
-  "apiGatewayEndpoint": "https://lp-gateway-staging-am9yq93d.uc.gateway.dev",
+  "apiGatewayEndpoint": "https://staging.pending.invalid",
   "theme": {
     "name": "Mercury",
     "aesthetic": "Alpine banking at blue hour",

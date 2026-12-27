@@ -19,10 +19,10 @@ Usage:
 
 Live runs read the target environment from environment variables, so no staging
 identifiers or credentials live in the repository. A dry run needs none of them.
-    LAPLUMA_GATEWAY_URL         API Gateway base URL (or pass --gateway-url)    required for --live
+    FOLIOCLIQ_GATEWAY_URL         API Gateway base URL (or pass --gateway-url)    required for --live
     APERTURE_AUTH_TOKEN         Bearer token for the gateway (or pass --token)  required for --live
-    LAPLUMA_GCP_PROJECT         GCP project ID that hosts Cloud SQL            required for --with-cloud-sql
-    LAPLUMA_CLOUD_SQL_INSTANCE  Cloud SQL instance name                        required for --with-cloud-sql
+    FOLIOCLIQ_GCP_PROJECT         GCP project ID that hosts Cloud SQL            required for --with-cloud-sql
+    FOLIOCLIQ_CLOUD_SQL_INSTANCE  Cloud SQL instance name                        required for --with-cloud-sql
 """
 
 import argparse
@@ -39,9 +39,9 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 # Environment-specific values come from the environment; see the module docstring.
-STAGING_GATEWAY = os.environ.get("LAPLUMA_GATEWAY_URL", "")
-CLOUD_SQL_INSTANCE = os.environ.get("LAPLUMA_CLOUD_SQL_INSTANCE", "")
-GCP_PROJECT = os.environ.get("LAPLUMA_GCP_PROJECT", "")
+STAGING_GATEWAY = os.environ.get("FOLIOCLIQ_GATEWAY_URL", "")
+CLOUD_SQL_INSTANCE = os.environ.get("FOLIOCLIQ_CLOUD_SQL_INSTANCE", "")
+GCP_PROJECT = os.environ.get("FOLIOCLIQ_GCP_PROJECT", "")
 TARGET_SLA_PERCENT = 95.0
 
 
@@ -187,7 +187,7 @@ class IOSClientSimulation:
             expected_rev = body.get("baseRevision") if body else None
             if str(expected_rev) != str(self.simulated_case_revision) or if_match != str(self.simulated_case_revision):
                 return 412, {
-                    "type": "https://api.lapluma.app/problems/version-conflict",
+                    "type": "https://api.foliocliq.example/problems/version-conflict",
                     "title": "Version Conflict",
                     "status": 412,
                     "detail": f"Expected revision {self.simulated_case_revision}, got {expected_rev}"
@@ -308,7 +308,7 @@ def main():
     parser.add_argument("--with-cloud-sql", action="store_true", help="Temporarily activate Cloud SQL instance during live tests")
     parser.add_argument("--dry-run", action="store_true", help="Simulate offline native Aperture engine")
     parser.add_argument("--iterations", type=int, default=10, help="Number of test iterations to execute (default: 10)")
-    parser.add_argument("--gateway-url", default=STAGING_GATEWAY, help="API Gateway URL (default: $LAPLUMA_GATEWAY_URL)")
+    parser.add_argument("--gateway-url", default=STAGING_GATEWAY, help="API Gateway URL (default: $FOLIOCLIQ_GATEWAY_URL)")
     parser.add_argument("--token", default=os.environ.get("APERTURE_AUTH_TOKEN", ""), help="Bearer auth token (default: $APERTURE_AUTH_TOKEN)")
     args = parser.parse_args()
 
@@ -316,14 +316,14 @@ def main():
     if live:
         missing = []
         if not args.gateway_url:
-            missing.append("LAPLUMA_GATEWAY_URL (or --gateway-url)")
+            missing.append("FOLIOCLIQ_GATEWAY_URL (or --gateway-url)")
         if not args.token:
             missing.append("APERTURE_AUTH_TOKEN (or --token)")
         if args.with_cloud_sql:
             if not GCP_PROJECT:
-                missing.append("LAPLUMA_GCP_PROJECT")
+                missing.append("FOLIOCLIQ_GCP_PROJECT")
             if not CLOUD_SQL_INSTANCE:
-                missing.append("LAPLUMA_CLOUD_SQL_INSTANCE")
+                missing.append("FOLIOCLIQ_CLOUD_SQL_INSTANCE")
         if missing:
             print("[FATAL] A live run needs these settings, and none of them are stored in the repository:", file=sys.stderr)
             for name in missing:

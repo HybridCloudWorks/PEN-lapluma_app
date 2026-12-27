@@ -5,7 +5,7 @@ final class AppleAppSiteAssociationTests: XCTestCase {
 
     func testAppleAppSiteAssociationJsonStructure() throws {
         let teamId = "9ABCDE1234"
-        let bundleId = "app.aperture.mobile"
+        let bundleId = "com.foliocliq.app"
         let aasa = AppleAppSiteAssociation(teamId: teamId, bundleId: bundleId)
 
         let data = try aasa.toJsonData()
@@ -21,7 +21,7 @@ final class AppleAppSiteAssociationTests: XCTestCase {
 
     func testAppleAppSiteAssociationRoundTripDecoding() throws {
         let original = AppleAppSiteAssociation(
-            webcredentials: .init(apps: ["XYZ1234567.app.aperture.mobile", "XYZ1234567.app.aperture.enterprise"])
+            webcredentials: .init(apps: ["XYZ1234567.com.foliocliq.app", "XYZ1234567.com.foliocliq.enterprise"])
         )
         let data = try JSONEncoder().encode(original)
         let decoded = try JSONDecoder().decode(AppleAppSiteAssociation.self, from: data)
@@ -31,8 +31,8 @@ final class AppleAppSiteAssociationTests: XCTestCase {
 
     func testAssociatedDomainEntitlementSyntax() {
         let configuredDomains = [
-            "webcredentials:lp-gateway-dev-2pou78uy.uc.gateway.dev?mode=developer",
-            "webcredentials:lapluma.ai"
+            "webcredentials:\(BackendHosts.development)?mode=developer",
+            "webcredentials:\(BackendHosts.domain)"
         ]
 
         for domain in configuredDomains {

@@ -86,7 +86,7 @@ class TestScopedStorageContract(unittest.TestCase):
 
     def test_token_suppression_rule(self) -> None:
         """Verify sensitive query parameters (e.g. X-Goog-Signature) are masked in telemetry and logs."""
-        url = "https://storage.googleapis.com/lapluma/doc.pdf?X-Goog-Signature=secretSig123&X-Goog-Expires=900"
+        url = "https://storage.googleapis.com/foliocliq/doc.pdf?X-Goog-Signature=secretSig123&X-Goog-Expires=900"
         masked = re.sub(r"(X-Goog-Signature=)[^&\s]+", r"\1[REDACTED]", url)
         self.assertNotIn("secretSig123", masked)
         self.assertIn("[REDACTED]", masked)
