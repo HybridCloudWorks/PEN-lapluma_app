@@ -21,10 +21,11 @@ struct FormModuleTests {
         return try #require(module.roles.first { $0.code == code })
     }
 
-    /// A one-field module. `edit` breaks it in one place.
+    /// A one-field module. `edit` breaks its form in one place, `parts` replaces its lists.
     private func sample(
         status: String = "PREVIEW",
         dataClass: String = "PERSONAL",
+        parts: [String: Any] = [:],
         _ edit: (inout [String: Any]) -> Void = { _ in }
     ) throws -> FormModule {
         var starter: [String: Any] = [
@@ -54,7 +55,8 @@ struct FormModuleTests {
             "packages": [["packageCode": "SAMPLE", "starter": starter]]
         ]
         return try JSONDecoder().decode(
-            FormModule.self, from: JSONSerialization.data(withJSONObject: module)
+            FormModule.self,
+            from: JSONSerialization.data(withJSONObject: module.merging(parts) { _, new in new })
         )
     }
 
@@ -109,6 +111,54 @@ struct FormModuleTests {
         )) {
             _ = try FormModuleRegistry(modules: [unasked])
         }
+    }
+
+    @Test("A code that means two things, or points at nothing, is refused")
+    func looseCodesAreRefused() throws {
+        typealias LoadError = FormModuleRegistry.LoadError
+        let label = ["en": "Label", "es": "Etiqueta"]
+        let card: [String: Any] = ["code": "CARD", "label": label, "handling": "READ"]
+        let cases: [(String, [[String: Any]], LoadError)] = [
+            ("relationships", [["code": "SPOUSE_OF", "label": label]], .duplicateRelationship("SPOUSE_OF")),
+            ("relationships", [["code": "PAYS_FOR", "label": label, "inverse": "PAID_BY"]],
+             .unpairedRelationship("PAYS_FOR")),
+            ("roles", [["code": "MEMBER", "label": label, "whenUnclear": "ASK", "matchesRelationship": "PAID_BY"]],
+             .unknownRelationship(role: "MEMBER", relationship: "PAID_BY")),
+            ("documentTypes", [["code": "OTHER", "label": label, "handling": "SEALED"]],
+             .duplicateDocumentType("OTHER")),
+            ("documentTypes", [card, card], .duplicateDocumentType("CARD")),
+            ("identifiers", [["code": "SSN", "label": "SSN", "pattern": "x", "ignoresCase": false]],
+             .duplicateIdentifier("SSN")),
+            ("identifiers", [["code": "MEMBER_ID", "label": "ID", "pattern": "*", "ignoresCase": false]],
+             .unreadablePattern("MEMBER_ID")),
+            ("recognizers", [["recognizerId": "card", "documentType": "CARD", "title": label, "score": 0.5]],
+             .unknownDocumentType(recognizer: "card", documentType: "CARD"))
+        ]
+        for (list, items, expected) in cases {
+            let broken = try sample(parts: [list: items])
+            #expect(throws: expected) { _ = try FormModuleRegistry(modules: [broken]) }
+        }
+    }
+
+    @Test("The choices a person sees are the shared ones and the offered modules', and no preview's")
+    func offeredChoices() throws {
+        let bundled = FormModuleRegistry.bundled
+        #expect(bundled.offeredRelationships == [
+            .spouseOf, .parentOf, .childOf, .siblingOf, .petitionerFor, .beneficiaryOf
+        ])
+        #expect(bundled.offeredDocumentClasses == [
+            .identity, .civil, .financial, .employment, .medical, .translation, .correspondence,
+            .immigrationIssued, .openedMedicalExam, .sealedMedical, .other
+        ])
+
+        let label = ["en": "Card", "es": "Tarjeta"]
+        let parts: [String: Any] = ["documentTypes": [["code": "CARD", "label": label, "handling": "READ"]]]
+        let card = DocumentClass(rawValue: "CARD")
+        let preview = try FormModuleRegistry(modules: [sample(parts: parts)])
+        #expect(!preview.offeredDocumentClasses.contains(card))
+        #expect(preview.documentType(card)?.handling == .read)
+        let active = try FormModuleRegistry(modules: [sample(status: "ACTIVE", parts: parts)])
+        #expect(active.offeredDocumentClasses.suffix(2) == [card, .other])
     }
 
     @Test("A health module loads as a preview, and is refused once marked active")

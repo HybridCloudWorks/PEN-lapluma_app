@@ -48,6 +48,7 @@ changes shapes directly and carries no compatibility layer for old cases.
 | Working out who holds a role, and asking when two people fit | Which roles exist and which relationship identifies each |
 | Family relationships: spouse, parent, child, sibling, guardian | Relationships only its forms use |
 | Reading a page, passports, driver licenses, masking SSNs | Documents and numbers only its forms use |
+| Keeping a file sealed or unread, and refusing to read a type nobody describes | Which types are sealed or unread, and the notice that explains why |
 | Review, evidence, packages, drift, refusals, languages | Which packages it owns and what a new case starts with |
 
 A module file is `immigration.json`, `health.json` and so on. It is never code. It carries no

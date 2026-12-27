@@ -46,6 +46,26 @@ struct LocalizationTests {
         }
     }
 
+    @Test("Every relationship and document type offered has a name in both languages")
+    func moduleAndSharedNamesResolve() {
+        let en = Locale(identifier: "en_US"), es = Locale(identifier: "es_MX")
+        for kind in FormModuleRegistry.bundled.offeredRelationships + [.guardianOf, .sponsorFor, .derivativeOf] {
+            #expect(!kind.displayName(locale: en).contains(kind.rawValue))
+            #expect(kind.displayName(locale: en) != kind.displayName(locale: es), "\(kind)")
+        }
+        for type in FormModuleRegistry.bundled.offeredDocumentClasses {
+            #expect(!type.displayName(locale: en).contains(type.rawValue))
+            #expect(type.displayName(locale: en) != type.displayName(locale: es), "\(type)")
+            #expect((type.handlingNotice(locale: es) != nil) == type.refusesExtractionByPolicy)
+        }
+        #expect(DocumentClass.sealedMedical.displayName(locale: es) == "Examen médico sellado")
+        #expect(DocumentClass.openedMedicalExam.handlingNotice(locale: en)?.contains("civil surgeon") == true)
+
+        let unknown = DocumentClass(rawValue: "SOMETHING_NEW")
+        #expect(unknown.displayName(locale: en) == "Other document")
+        #expect(unknown.handlingNotice(locale: en) == "We keep this document but do not read it.")
+    }
+
     @Test("Localized count formatting never exposes a printf token")
     func countFormatDoesNotLeakRawToken() {
         for locale in [Locale(identifier: "en"), Locale(identifier: "es")] {

@@ -76,16 +76,14 @@
 "discrepancy.chooseCorrect" = "Which one is right?";
 
 /* Sealed documents */
-"document.sealed.notice" = "This looks like a sealed medical exam. We store it but we never open, read, or analyse it. Do not open the envelope — the agency requires it to arrive sealed.";
+"document.sealed.notice" = "This document is stored sealed. We never open, read, or analyse it.";
+"document.notRead.notice" = "We keep this document but do not read it.";
 "document.sealed.badge" = "Sealed — we never open this";
 "documentClass.IDENTITY" = "Identity document";
 "documentClass.CIVIL" = "Civil record";
 "documentClass.FINANCIAL" = "Financial document";
-"documentClass.IMMIGRATION_ISSUED" = "Immigration-issued document";
 "documentClass.EMPLOYMENT" = "Employment document";
 "documentClass.MEDICAL" = "Medical document";
-"documentClass.OPENED_MEDICAL_EXAM" = "Opened I-693 medical exam";
-"documentClass.SEALED_MEDICAL" = "Sealed medical exam";
 "documentClass.TRANSLATION" = "Translation";
 "documentClass.CORRESPONDENCE" = "Correspondence";
 "documentClass.OTHER" = "Other document";
@@ -242,10 +240,6 @@
 "relationship.CHILD_OF" = "Child of";
 "relationship.SIBLING_OF" = "Sibling of";
 "relationship.GUARDIAN_OF" = "Guardian of";
-"relationship.PETITIONER_FOR" = "Petitioner for";
-"relationship.BENEFICIARY_OF" = "Beneficiary of";
-"relationship.SPONSOR_FOR" = "Sponsor for";
-"relationship.DERIVATIVE_OF" = "Derivative of";
 "folder.documentsEmpty" = "No documents have been added to this folder.";
 "folder.casesEmpty" = "No form packages have been added to this folder.";
 "review.personFallback" = "Person";

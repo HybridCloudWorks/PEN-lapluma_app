@@ -23,7 +23,7 @@ public struct CaseDocument: Identifiable, Codable, Sendable, Hashable {
     /// Server-computed digest returned after upload and compared with the client's
     /// pre-upload digest before protected local bytes are released.
     public let contentSHA256: String?
-    /// True for `SEALED_MEDICAL`. Stored encrypted, never opened.
+    /// True for a type its module marks as sealed. Stored encrypted, never opened.
     public let isOpaque: Bool
     public let captureQualityOverridden: Bool
 
@@ -66,7 +66,9 @@ public struct CaseDocument: Identifiable, Codable, Sendable, Hashable {
     /// Sealed medical documents are never previewed, never OCR'd, never sent to a model.
     /// The checklist records possession only.
     public var allowsPreview: Bool { !isOpaque }
-    public var allowsExtraction: Bool { !isOpaque && documentClass != .openedMedicalExam }
+    public var allowsExtraction: Bool {
+        !isOpaque && documentClass?.refusesExtractionByPolicy != true
+    }
 }
 
 public enum DocumentClassificationBand: String, Codable, Sendable, CaseIterable {
@@ -89,25 +91,36 @@ public struct DocumentClassificationOverride: Codable, Sendable, Hashable {
     }
 }
 
-public enum DocumentClass: String, Codable, Sendable, CaseIterable {
-    case identity = "IDENTITY"
-    case civil = "CIVIL"
-    case financial = "FINANCIAL"
-    case immigrationIssued = "IMMIGRATION_ISSUED"
-    case employment = "EMPLOYMENT"
-    case medical = "MEDICAL"
-    /// An opened I-693 is visible only to explain the problem; OCR/extraction is refused.
-    case openedMedicalExam = "OPENED_MEDICAL_EXAM"
-    /// Form I-693 arrives in a sealed envelope; opening it invalidates it (C-06).
-    case sealedMedical = "SEALED_MEDICAL"
-    case translation = "TRANSLATION"
-    case correspondence = "CORRESPONDENCE"
-    case other = "OTHER"
+/// What a document is. The types below exist for every kind of form; the rest belong to a
+/// module, which also says whether they may be read at all (ADR-021).
+public struct DocumentClass: RawRepresentable, Codable, Sendable, Hashable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
 
-    public var isOpaqueByPolicy: Bool { self == .sealedMedical }
-    public var refusesExtractionByPolicy: Bool {
-        self == .sealedMedical || self == .openedMedicalExam
+    public static let identity = DocumentClass(rawValue: "IDENTITY")
+    public static let civil = DocumentClass(rawValue: "CIVIL")
+    public static let financial = DocumentClass(rawValue: "FINANCIAL")
+    public static let employment = DocumentClass(rawValue: "EMPLOYMENT")
+    public static let medical = DocumentClass(rawValue: "MEDICAL")
+    public static let translation = DocumentClass(rawValue: "TRANSLATION")
+    public static let correspondence = DocumentClass(rawValue: "CORRESPONDENCE")
+    public static let other = DocumentClass(rawValue: "OTHER")
+
+    /// In the order they are offered. `other` is separate, so it can stay last.
+    public static let shared: [DocumentClass] = [
+        .identity, .civil, .financial, .employment, .medical, .translation, .correspondence
+    ]
+
+    /// What may be done with the file. A type nobody describes is kept and not read:
+    /// guessing that it is readable is the mistake that cannot be taken back.
+    public var handling: ModuleDocumentType.Handling {
+        if DocumentClass.shared.contains(self) || self == .other { return .read }
+        return FormModuleRegistry.bundled.documentType(self)?.handling ?? .doNotRead
     }
+
+    public var isOpaqueByPolicy: Bool { handling == .sealed }
+    public var refusesExtractionByPolicy: Bool { handling != .read }
+    /// Resolves for the shared types only. A module's types carry their own label.
     public var localizationKey: String { "documentClass.\(rawValue)" }
 }
 

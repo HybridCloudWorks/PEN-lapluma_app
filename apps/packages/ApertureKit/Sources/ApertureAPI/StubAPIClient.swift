@@ -787,7 +787,7 @@ public actor StubAPIClient: ApertureAPIClient {
                                  title: "Not found", status: 404)
         }
         let existing = storage.documents[index]
-        guard !existing.isOpaque || documentClass == .sealedMedical else {
+        guard !existing.isOpaque || documentClass.isOpaqueByPolicy else {
             throw ProblemDetails(
                 type: "https://api.aperture.app/problems/sealed-document-immutable",
                 title: "A sealed medical document cannot be reopened or reprocessed",
@@ -813,7 +813,7 @@ public actor StubAPIClient: ApertureAPIClient {
             ),
             processingState: documentClass.isOpaqueByPolicy
                 ? .opaqueStored
-                : documentClass == .openedMedicalExam
+                : documentClass.refusesExtractionByPolicy
                     ? .extractionFailed
                     : existing.processingState == .needsClassification ? .extracted : existing.processingState,
             detectedLanguage: existing.detectedLanguage,

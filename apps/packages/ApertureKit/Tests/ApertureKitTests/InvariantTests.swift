@@ -200,9 +200,12 @@ struct InvariantTests {
         #expect(!sealed.allowsExtraction)
 
         // No other class is opaque by policy.
-        for documentClass in DocumentClass.allCases where documentClass != .sealedMedical {
+        for documentClass in FormModuleRegistry.bundled.offeredDocumentClasses where documentClass != .sealedMedical {
             #expect(!documentClass.isOpaqueByPolicy, "\(documentClass) should not be opaque")
         }
+
+        // A type this build does not know is kept, and never read on a guess.
+        #expect(DocumentClass(rawValue: "SOMETHING_NEW").refusesExtractionByPolicy)
     }
 
     // MARK: ADR-003 — form fidelity
