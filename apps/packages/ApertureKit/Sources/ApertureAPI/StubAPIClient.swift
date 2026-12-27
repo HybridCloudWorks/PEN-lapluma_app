@@ -450,9 +450,10 @@ public actor StubAPIClient: ApertureAPIClient {
         // Explicit assignments win; unassigned roles fall back to the folder's
         // recorded relationships; a role nobody fills fails creation closed,
         // because a case whose required fields belong to no one is a dead end.
-        let template = CaseInitializationTemplate.template(for: packageCode)
+        let module = FormModuleRegistry.bundled.module(forPackage: packageCode)
+        let starter = FormModuleRegistry.bundled.starter(for: packageCode)
         var personsForRoles: [String: Person] = [:]
-        if let template {
+        if let module, let starter {
             let folderPersons = storage.folders.first { $0.id == folderID }?.persons ?? []
             for (personID, role) in roleAssignments {
                 guard let person = folderPersons.first(where: { $0.id == personID }) else {
@@ -473,15 +474,14 @@ public actor StubAPIClient: ApertureAPIClient {
                 }
                 personsForRoles[role] = person
             }
-            for role in template.requiredRoles where personsForRoles[role] == nil {
+            for role in starter.requiredRoles where personsForRoles[role] == nil {
                 let assigned = Set(personsForRoles.values.map(\.id))
-                if let inferred = CaseInitializationTemplate.inferredPerson(
-                    for: role, among: folderPersons, excluding: assigned
-                ) {
+                if let inferred = module.roles.first(where: { $0.code == role })?
+                    .inferredPerson(among: folderPersons, excluding: assigned) {
                     personsForRoles[role] = inferred
                 }
             }
-            let unresolved = template.requiredRoles.filter { personsForRoles[$0] == nil }
+            let unresolved = starter.requiredRoles.filter { personsForRoles[$0] == nil }
             guard unresolved.isEmpty else {
                 throw ProblemDetails(
                     type: "https://api.aperture.app/problems/role-assignments-incomplete",
@@ -527,10 +527,11 @@ public actor StubAPIClient: ApertureAPIClient {
                 cases: folder.cases + [summary]
             )
         }
-        if let template {
+        if let module, let starter {
             storage.initializeCase(
                 summary,
-                template: template,
+                starter: starter,
+                module: module,
                 personsForRoles: personsForRoles,
                 requirementSet: storage.requirements[packageCode]
             )

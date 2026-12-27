@@ -235,6 +235,31 @@ platform navigation checks; and a complete synthetic case with every forbidden n
 
 ## Change ledger
 
+### 2026-12-27 — Starter questions and roles come from a form module (ADR-021, part 1)
+
+**Implemented in the app and shared packages**
+
+- `FormModule` and `FormModuleRegistry` (`ApertureDomain`) load `Resources/immigration.json`. It holds
+  the roles, starter fields, questions and sources that `CaseInitializationTemplate` held in code. That
+  type is gone; `createCase` and `initializeCase` read the module.
+- The registry refuses a module that claims a package twice, has a blank with no question, or names a
+  role or source that does not exist.
+- The interview builds its questions from the case's own module, for the person in the session. Before,
+  every case was asked three I-130 questions, so N-400, I-765 and I-131 interviews repeated a question
+  whose answer had nowhere to go and never finished. The seeded I-130 interview is unchanged.
+- The module file also carries relationships, document types and scanner rules. Nothing reads those yet.
+
+**Expected cloud behavior**
+
+- None changes. PEN-lapluma_infra carries the same module bytes in `contracts/modules/` with a schema and
+  the same SHA-256 pin. Module changes merge in both repositories together.
+
+**Security, tenancy, data and migration**
+
+- No trust boundary, permission or stored shape changes. Module files hold no personal data and no code.
+- Unresolved, for the owner: ADR-021 lists what must exist before a clinic's real patient information may
+  be used. The health module stays a preview until then.
+
 ### 2026-12-27 — The product name becomes Foliocliq (ADR-020)
 
 **Implemented in the app and shared packages**

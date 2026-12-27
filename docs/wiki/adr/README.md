@@ -30,6 +30,7 @@ mind produces a new ADR that supersedes it.
 | [ADR-018](ADR-018-public-evidence-relay-capability.md) | Public evidence relay as an upload-only capability | Accepted | — |
 | [ADR-019](ADR-019-lean-gcp-document-library.md) | Lean GCP and reusable Document Library | Accepted target; implementation planned | Supersedes ADR-005/006 placement and conflicting cloud assumptions |
 | [ADR-020](ADR-020-foliocliq-product-name.md) | Foliocliq is the product name | Accepted | The product name in ADR-015 |
+| [ADR-021](ADR-021-shared-tools-and-form-modules.md) | Shared form tools, with one module per subject | Proposed | Extends ADR-019 |
 
 ## Template
 

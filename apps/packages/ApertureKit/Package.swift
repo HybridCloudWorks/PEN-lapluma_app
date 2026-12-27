@@ -16,7 +16,8 @@ let package = Package(
     // Security approval and updates to the SBOM gate.
     dependencies: [],
     targets: [
-        .target(name: "ApertureDomain"),
+        // Resources: the form modules, as data (ADR-021).
+        .target(name: "ApertureDomain", resources: [.process("Resources")]),
         .target(name: "ApertureAPI", dependencies: ["ApertureDomain"]),
         .target(
             name: "ApertureUI",

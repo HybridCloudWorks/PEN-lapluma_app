@@ -1175,60 +1175,50 @@ struct StubStorage: Codable {
             isDeterministic: true, timestamp: Date())]
     }
 
-    /// The finite question script for a batch. Every question targets a canonical
-    /// path the case actually requires, so a saved answer is a real confirmation.
-    private func questionScript(for session: InterviewSession) -> [InterviewQuestion] {
-        let isSpanish = session.locale.lowercased().hasPrefix("es")
-        let sample = marketingSafeCopy == true
-        return [
-            InterviewQuestion(
-                id: "q_birth_city",
-                canonicalPath: CanonicalPath("person.birth.city"),
+    /// The questions still open for the person this session is with, in the order the
+    /// case's module asks them. Each targets a canonical path the case actually
+    /// requires, so a saved answer is a real confirmation and the interview ends.
+    private func openQuestions(for session: InterviewSession) -> [InterviewQuestion] {
+        guard let packageCode = allCases.first(where: { $0.id == session.caseID })?.packageCode,
+              let starter = FormModuleRegistry.bundled.starter(for: packageCode) else { return [] }
+        let name = interviewName(for: session)
+        return starter.questions.compactMap { question in
+            guard let field = (reviewable[session.caseID] ?? []).first(where: {
+                $0.subjectPersonID == session.personID && $0.canonicalPath == question.canonicalPath
+            }), field.confirmed == nil else { return nil }
+            return InterviewQuestion(
+                id: question.questionId,
+                canonicalPath: question.canonicalPath,
                 subjectPersonID: session.personID,
-                prompt: isSpanish
-                    ? (sample ? "¿En qué ciudad nació la persona de ejemplo?" : "¿En qué ciudad nació Carlos?")
-                    : (sample ? "What city was the sample person born in?" : "In what city was Carlos born?"),
-                englishFormLabel: "City/Town/Village of Birth",
-                formReference: "I-130 Part 2, Item 9",
-                inputKind: .text,
-                maxLength: 40
-            ),
-            InterviewQuestion(
-                id: "q_family_name",
-                canonicalPath: CanonicalPath("person.name.family"),
-                subjectPersonID: session.personID,
-                prompt: isSpanish
-                    ? (sample ? "¿Cuál es el apellido de la persona de ejemplo?" : "¿Cuál es el apellido de Carlos?")
-                    : (sample ? "What is the sample person's family name?" : "What is Carlos's family name?"),
-                englishFormLabel: "Family Name (Last Name)",
-                formReference: "I-130 Part 2, Item 1.a",
-                inputKind: .text,
-                maxLength: 40
-            ),
-            InterviewQuestion(
-                id: "q_last_entry_date",
-                canonicalPath: CanonicalPath("person.entry.lastDate"),
-                subjectPersonID: session.personID,
-                prompt: isSpanish
-                    ? (sample ? "¿En qué fecha entró la persona de ejemplo por última vez a los Estados Unidos?" : "¿En qué fecha entró Carlos por última vez a los Estados Unidos?")
-                    : (sample ? "On what date did the sample person last enter the United States?" : "On what date did Carlos last enter the United States?"),
-                englishFormLabel: "Date of Last Arrival",
-                formReference: "I-130 Part 4, Item 46.a",
-                inputKind: .date,
-                maxLength: 20
+                prompt: question.text(about: name, locale: session.locale),
+                englishFormLabel: field.englishFormLabel,
+                formReference: field.formReference,
+                inputKind: question.inputKind,
+                choices: question.choices,
+                maxLength: question.maxLength
             )
-        ]
+        }
+    }
+
+    /// How a question refers to the person: "Carlos R." is a folder label, and reads as
+    /// "Carlos" in a sentence.
+    private func interviewName(for session: InterviewSession) -> String {
+        if marketingSafeCopy == true {
+            return session.locale.lowercased().hasPrefix("es") ? "la persona de ejemplo" : "the sample person"
+        }
+        let label = folders.lazy.flatMap(\.persons).first { $0.id == session.personID }?.displayLabel ?? ""
+        var words = label.split(separator: " ")
+        if words.count > 1, let last = words.last, last.count == 2, last.hasSuffix(".") {
+            words.removeLast()
+        }
+        return words.joined(separator: " ")
     }
 
     /// Returns the next unconfirmed question for this session's batch.
     ///
     /// When all questions have been answered and confirmed, returns nil.
     func nextQuestion(for session: InterviewSession) -> InterviewQuestion? {
-        let script = questionScript(for: session)
-        let confirmedPaths = Set((reviewable[session.caseID] ?? []).compactMap { field in
-            field.confirmed == nil ? nil : field.canonicalPath
-        })
-        return script.first { !confirmedPaths.contains($0.canonicalPath) }
+        openQuestions(for: session).first
     }
 
     func nextPrompt(for session: InterviewSession) -> String {
