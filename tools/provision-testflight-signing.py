@@ -15,7 +15,6 @@ ISSUER_ID = "59aa37d6-2ee3-402c-ab08-262ccaf7ffa7"
 PRIVATE_KEY_PATH = r"C:\Users\saulp\Downloads\AuthKey_VMMAK69ZDV.p8"
 TEAM_ID = "Z25PQY5FWY"
 BUNDLE_ID = "com.foliocliq.app"
-BUNDLE_ID_RESOURCE_ID = "L579T39S9Y"
 ENVIRONMENT_NAME = "internal-testflight"
 
 print("--- 1. Authenticating with App Store Connect API ---")
@@ -35,6 +34,15 @@ auth_headers = {
     "Authorization": f"Bearer {token}",
     "Content-Type": "application/json"
 }
+
+# Apple gives each App ID its own internal ID; look it up so the profile can't be made for
+# another app. First, because the next step deletes certificates.
+r = requests.get("https://api.appstoreconnect.apple.com/v1/bundleIds", headers=auth_headers, params={"filter[identifier]": BUNDLE_ID})
+matching = [entry["id"] for entry in r.json().get("data", []) if entry["attributes"]["identifier"] == BUNDLE_ID] if r.status_code == 200 else []
+if len(matching) != 1:
+    print(f"App ID {BUNDLE_ID} isn't registered yet ({r.status_code}). Register it first; see ADR-020.")
+    sys.exit(1)
+BUNDLE_ID_RESOURCE_ID = matching[0]
 
 # Check existing distribution certificates
 print("--- 2. Checking existing distribution certificates ---")
